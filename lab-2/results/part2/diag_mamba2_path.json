@@ -1,0 +1,63 @@
+{
+ "status": {
+  "torch": "2.10.0+cu128",
+  "torch_cuda": "12.8",
+  "cuda_available": true,
+  "device": "NVIDIA L4",
+  "kernels_available": true,
+  "kernels_error": null,
+  "mamba_ssm": "2.3.2.post1",
+  "causal_conv1d": "1.7.0",
+  "triton": "3.6.0",
+  "transformers": "5.27.0"
+ },
+ "resolved": {
+  "mamba2_split_conv1d_scan_combined": "not inspectable: Func() is not a Python function",
+  "causal_conv1d_fn": "not inspectable: Func() is not a Python function",
+  "mamba2_chunk_scan": "not inspectable: Func() is not a Python function",
+  "mamba2_selective_state_update": "not inspectable: Func() is not a Python function",
+  "causal_conv1d_update": "not inspectable: Func() is not a Python function"
+ },
+ "train_step": {
+  "kernel_calls": {},
+  "mamba_like_cuda_kernels": {
+   "_bmm_chunk_bwd_kernel": 72,
+   "_bmm_chunk_fwd_kernel": 72,
+   "_chunk_cumsum_bwd_kernel": 36,
+   "_chunk_cumsum_fwd_kernel": 72,
+   "_chunk_scan_bwd_dc_kernel": 36,
+   "_chunk_scan_bwd_dcb_kernel": 36,
+   "_chunk_scan_bwd_ddAcs_stable_kernel": 36,
+   "_chunk_scan_bwd_dstates_kernel": 36,
+   "_chunk_scan_chunk_state_bwd_dx_kernel": 36,
+   "_chunk_scan_fwd_kernel": 36,
+   "_chunk_state_bwd_db_kernel": 36,
+   "_chunk_state_fwd_kernel": 72,
+   "_layer_norm_bwd_kernel": 36,
+   "_layer_norm_fwd_1pass_kernel": 36,
+   "_state_passing_bwd_kernel": 36,
+   "_state_passing_fwd_kernel": 72,
+   "void at::native::tensor_kernel_scan_innermost_dim<float, std::plus<float> >(float*, float const*, unsigned int, unsigned int, unsigned int, float, std::plus<float>)": 72,
+   "void at_cuda_detail::cub::DeviceCompactInitKernel<at_cuda_detail::cub::ScanTileState<int, true>, int*>(at_cuda_detail::cub::ScanTileState<int, true>, int, int*)": 3,
+   "void at_cuda_detail::cub::DeviceSelectSweepKernel<at_cuda_detail::cub::detail::device_select_policy_hub<long, bool, int, false, false>::Policy900, at_cuda_detail::cub::CountingInputIterator<long, long>, at_cuda_detail::cub::TransformInputIterator<bool, at::native::(anonymous namespace)::NonZeroOp<bool>, bool const*, long>, long*, int*, at_cuda_detail::cub::ScanTileState<int, true>, at_cuda_detail::cub::NullType, at_cuda_detail::cub::NullType, int, false, false>(at_cuda_detail::cub::CountingInputIterator<long, long>, at_cuda_detail::cub::TransformInputIterator<bool, at::native::(anonymous namespace)::NonZeroOp<bool>, bool const*, long>, long*, int*, at_cuda_detail::cub::ScanTileState<int, true>, at_cuda_detail::cub::NullType, at_cuda_detail::cub::NullType, int, int, at_cuda_detail::cub::detail::vsmem_t)": 3,
+   "void causal_conv1d_channellast_bwd_kernel<Causal_conv1d_channellast_bwd_kernel_traits<128, 4, 128, true, true, c10::Half, c10::Half>, false, false>(ConvParamsBwd)": 36,
+   "void causal_conv1d_channellast_fwd_kernel<Causal_conv1d_channellast_fwd_kernel_traits<128, 4, 64, true, c10::Half, c10::Half>, false>(ConvParamsBase)": 72
+  },
+  "n_cuda_kernel_types": 93
+ },
+ "eval_forward": {
+  "kernel_calls": {},
+  "mamba_like_cuda_kernels": {
+   "_bmm_chunk_fwd_kernel": 36,
+   "_chunk_cumsum_fwd_kernel": 36,
+   "_chunk_scan_fwd_kernel": 36,
+   "_chunk_state_fwd_kernel": 36,
+   "_state_passing_fwd_kernel": 36,
+   "void at_cuda_detail::cub::DeviceCompactInitKernel<at_cuda_detail::cub::ScanTileState<int, true>, int*>(at_cuda_detail::cub::ScanTileState<int, true>, int, int*)": 2,
+   "void at_cuda_detail::cub::DeviceSelectSweepKernel<at_cuda_detail::cub::detail::device_select_policy_hub<long, bool, int, false, false>::Policy900, at_cuda_detail::cub::CountingInputIterator<long, long>, at_cuda_detail::cub::TransformInputIterator<bool, at::native::(anonymous namespace)::NonZeroOp<bool>, bool const*, long>, long*, int*, at_cuda_detail::cub::ScanTileState<int, true>, at_cuda_detail::cub::NullType, at_cuda_detail::cub::NullType, int, false, false>(at_cuda_detail::cub::CountingInputIterator<long, long>, at_cuda_detail::cub::TransformInputIterator<bool, at::native::(anonymous namespace)::NonZeroOp<bool>, bool const*, long>, long*, int*, at_cuda_detail::cub::ScanTileState<int, true>, at_cuda_detail::cub::NullType, at_cuda_detail::cub::NullType, int, int, at_cuda_detail::cub::detail::vsmem_t)": 2,
+   "void causal_conv1d_channellast_fwd_kernel<Causal_conv1d_channellast_fwd_kernel_traits<128, 4, 64, true, c10::Half, c10::Half>, false>(ConvParamsBase)": 36
+  },
+  "n_cuda_kernel_types": 60
+ },
+ "mamba_layer_training_flag_in_train": false
+}

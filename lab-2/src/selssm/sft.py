@@ -87,6 +87,41 @@ def adapter_grad_status(model) -> dict:
     return out
 
 
+def cuda_kernels_launched(fn):
+    """Run fn under the PyTorch profiler; return its result and the count of every CUDA kernel it launched."""
+    from collections import Counter
+
+    from torch.profiler import ProfilerActivity, profile
+
+    with profile(activities=[ProfilerActivity.CUDA]) as prof:
+        result = fn()
+        torch.cuda.synchronize()
+    names = Counter(e.name for e in prof.events() if e.device_type.name == "CUDA")
+    return result, dict(sorted(names.items()))
+
+
+def fused_mamba2_evidence(launched: dict, n_layers: int) -> dict:
+    """Which Mamba-2 path a training micro-batch took, from the kernels it launched.
+
+    The fused training function of mamba-ssm (mamba_split_conv1d_scan_combined) runs the gated RMSNorm as a
+    Triton kernel (_layer_norm_fwd_1pass_kernel) and the SSD backward kernels once per Mamba-2 layer; the
+    unfused path of transformers runs the gated norm in PyTorch, and the PyTorch fallback launches none of these.
+    """
+    def count(sub):
+        return sum(v for k, v in launched.items() if sub in k)
+
+    ev = {
+        "gated_rmsnorm_triton_fwd": count("_layer_norm_fwd_1pass_kernel"),
+        "ssd_chunk_scan_fwd": count("_chunk_scan_fwd_kernel"),
+        "ssd_chunk_scan_bwd_dx": count("_chunk_scan_chunk_state_bwd_dx_kernel"),
+        "causal_conv1d_fwd": count("causal_conv1d") - count("causal_conv1d_channellast_bwd") - count("causal_conv1d_bwd"),
+        "causal_conv1d_bwd": count("causal_conv1d_channellast_bwd") + count("causal_conv1d_bwd"),
+        "mamba2_layers": n_layers,
+    }
+    ev["fused_training_path"] = ev["gated_rmsnorm_triton_fwd"] == n_layers and ev["ssd_chunk_scan_bwd_dx"] == n_layers
+    return ev
+
+
 def lr_at(step: int, total: int, warmup: int, lr: float, min_ratio: float) -> float:
     if step < warmup:
         return lr * (step + 1) / warmup

@@ -22,8 +22,8 @@ import torch
 from selssm import kernels
 from selssm.chat import IGNORE, assistant_loss, collate, load_tokenizer, token_budget_batches
 from selssm.common import git_rev, gpu_info, load_config, seed_all, write_json
-from selssm.sft import (adapter_grad_status, add_lora, count_params, load_model, lr_at, read_jsonl,
-                        val_loss)
+from selssm.sft import (adapter_grad_status, add_lora, count_params, cuda_kernels_launched,
+                        fused_mamba2_evidence, load_model, lr_at, read_jsonl, val_loss)
 
 
 def main():
@@ -110,16 +110,21 @@ def main():
         for mb, b in enumerate(group):
             batch = collate([(train[i]["input_ids"], train[i]["labels"]) for i in b], tok.pad_token_id)
             batch = {k: v.cuda(non_blocking=True) for k, v in batch.items()}
+            def fwd_bwd():
+                with torch.autocast("cuda", dtype=torch.float16):
+                    loss, k = assistant_loss(model, batch, "sum")
+                scaler.scale(loss / n_lab).backward()
+                return loss
+
             if step == 0 and mb == 0:
-                kernels.reset_counters()
-            with torch.autocast("cuda", dtype=torch.float16):
-                loss, k = assistant_loss(model, batch, "sum")
-            scaler.scale(loss / n_lab).backward()
-            if step == 0 and mb == 0:
-                calls = kernels.snapshot()
-                print("kernel calls, first micro-batch:", calls, flush=True)
-                write_json(out / "kernel_calls_first_microbatch.json", calls)
-                assert calls.get("ssd_chunk_scan.bwd", 0) == 36, "the fused Mamba-2 training kernel did not run"
+                # evidence of the kernel path: the CUDA kernels launched by the first micro-batch
+                loss, launched = cuda_kernels_launched(fwd_bwd)
+                evidence = fused_mamba2_evidence(launched, n_layers=36)
+                print("kernel evidence, first micro-batch:", evidence, flush=True)
+                write_json(out / "kernels_first_microbatch.json", {"evidence": evidence, "all_cuda_kernels": launched})
+                assert evidence["fused_training_path"], "the fused Mamba-2 training kernel did not run"
+            else:
+                loss = fwd_bwd()
             loss_sum += float(loss)
             tok_step += int(batch["attention_mask"].sum())
             pad_step += batch["input_ids"].numel()
