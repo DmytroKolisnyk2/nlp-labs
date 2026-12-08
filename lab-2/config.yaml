@@ -16,7 +16,7 @@ part1:
     seeds: [0]                 # a second seed is added for the two closest variants after recovery
     steps: 920                 # 920 x 16 x 2048 = 30,146,560 tokens (>= 30M)
     micro_batch: 4
-    grad_accum: 8
+    grad_accum: 4              # 4 x 4 x 2048 = 32,768 tokens per step (16 sequences)
     lr: 3.0e-4
     min_lr_ratio: 0.1
     warmup: 50
