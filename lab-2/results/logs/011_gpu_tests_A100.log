@@ -1,0 +1,60 @@
+WARNING  transformers.integrations.hub_kernels:logging.py:340 `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+WARNING  transformers.integrations.hub_kernels:logging.py:340 `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+_____________________ test_v4_reproduces_stock_logits_cpu ______________________
+----------------------------- Captured stderr call -----------------------------
+[transformers] `selective_scan_fn` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+------------------------------ Captured log call -------------------------------
+WARNING  transformers.integrations.hub_kernels:logging.py:340 `selective_scan_fn` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+______________________ test_token_byte_lengths_are_exact _______________________
+----------------------------- Captured stderr call -----------------------------
+------------------------------ Captured log call -------------------------------
+_____________________ test_v4_reproduces_stock_logits_gpu ______________________
+---------------------------- Captured stderr setup -----------------------------
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]Loading weights: 100%|██████████| 242/242 [00:00<00:00, 6262.94it/s]
+______________________ test_train_and_eval_mode_agree[V1] ______________________
+----------------------------- Captured stderr call -----------------------------
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:  15%|█▌        | 3/20 [00:00<00:00, 29.89it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:00<00:00, 94.63it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 89.17it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:  21%|██        | 9/43 [00:00<00:00, 74.70it/s]Fetching 43 files:  47%|████▋     | 20/43 [00:00<00:00, 93.63it/s]Fetching 43 files:  72%|███████▏  | 31/43 [00:00<00:00, 93.13it/s]Fetching 43 files:  98%|█████████▊| 42/43 [00:00<00:00, 96.39it/s]Fetching 43 files: 100%|██████████| 43/43 [00:07<00:00,  5.98it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1562.42it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1707.03it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1462.70it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1585.23it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1501.56it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1684.62it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1568.73it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1696.26it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:00<00:00, 47.26it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 19.07it/s]
+=========================== short test summary info ============================
+PASSED tests/test_chat.py::test_segments_match_template
+PASSED tests/test_chat.py::test_label_mask_is_assistant_content_and_eot
+PASSED tests/test_chat.py::test_token_budget_batches_are_deterministic_and_bounded
+PASSED tests/test_chat.py::test_collate_pads_right_with_ignored_labels
+PASSED tests/test_chat.py::test_lr_schedule
+PASSED tests/test_chat.py::test_lora_targets_and_every_adapter_gets_gradient[.*\\.mamba\\.in_proj-2]
+PASSED tests/test_chat.py::test_lora_targets_and_every_adapter_gets_gradient[regex1-12]
+PASSED tests/test_chat.py::test_assistant_loss_equals_full_logits_loss
+PASSED tests/test_chat.py::test_right_padding_does_not_change_the_loss_of_a_sequence
+PASSED tests/test_chat.py::test_left_padded_batched_generation_equals_single
+PASSED tests/test_selection.py::test_v4_reproduces_stock_logits_cpu
+PASSED tests/test_selection.py::test_static_quantities_do_not_depend_on_input[V1]
+PASSED tests/test_selection.py::test_static_quantities_do_not_depend_on_input[V2]
+PASSED tests/test_selection.py::test_static_quantities_do_not_depend_on_input[V3]
+PASSED tests/test_selection.py::test_parameters_of_variant[V1]
+PASSED tests/test_selection.py::test_parameters_of_variant[V2]
+PASSED tests/test_selection.py::test_parameters_of_variant[V3]
+PASSED tests/test_selection.py::test_parameters_of_variant[V4]
+PASSED tests/test_selection.py::test_calibration_matches_manual_computation
+PASSED tests/test_selection.py::test_calibration_excludes_padding
+PASSED tests/test_selection.py::test_static_ssm_is_a_convolution
+PASSED tests/test_selection.py::test_token_byte_lengths_are_exact
+PASSED tests/test_selection.py::test_v4_reproduces_stock_logits_gpu
+PASSED tests/test_selection.py::test_train_and_eval_mode_agree[V1]
+PASSED tests/test_selection.py::test_train_and_eval_mode_agree[V2]
+PASSED tests/test_selection.py::test_train_and_eval_mode_agree[V3]
+PASSED tests/test_selection.py::test_train_and_eval_mode_agree[V4]
+PASSED tests/test_selection.py::test_static_quantities_do_not_depend_on_input_gpu
+PASSED tests/test_selection.py::test_backward_is_finite_and_repeatable[V1]
+PASSED tests/test_selection.py::test_backward_is_finite_and_repeatable[V3]
+PASSED tests/test_selection.py::test_backward_is_finite_and_repeatable[V4]
+PASSED tests/test_selection.py::test_kernel_scan_matches_torch_reference_with_static_B_C
+32 passed in 38.64s
