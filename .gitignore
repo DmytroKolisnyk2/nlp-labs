@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+lab-1/data/
+lab-1/checkpoints/
+lab-1/runs/
+lab-1/remote/.pod.json
+lab-1/remote/.known_hosts
+lab-1/results/**/*.npy
+lab-1/results/**/*.pt
+.ipynb_checkpoints/

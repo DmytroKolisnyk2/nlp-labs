@@ -1,0 +1,88 @@
+seed: 0
+model: utter-project/EuroMoE-2.6B-A0.6B-2512
+dtype: bfloat16
+
+data:
+  raw_long_docs: data/raw/malyuk_long_docs.parquet
+  raw_general: data/raw/malyuk_general_sample.parquet
+  raw_flores: data/raw/flores_devtest_uk_en.parquet
+  processed: data/processed
+
+part1:
+  train_len: 4096
+  scale: 4
+  eval_docs: 100
+  eval_fiction_share: 0.6
+  bin_size: 1024
+  methods: [none, pi, ntk, dynamic_ntk, yarn]
+  passkey:
+    length_multiples: [1, 2, 4]
+    depths: [0.1, 0.5, 0.9]
+    trials: 10
+    langs: [uk, en]
+    seed: 1234
+  finetune:
+    method: pi
+    train_windows: 400
+    steps: 200
+    lr: 1.0e-4
+    warmup: 20
+    lora_r: 16
+    lora_alpha: 32
+    lora_targets: [q_proj, k_proj, v_proj, o_proj]
+    train_norms: true
+    memory_gb: 16
+
+part2:
+  seq_len: 1024
+  val_tokens: 500_000
+  test_tokens: 1_000_000
+  micro_batch: 8
+  grad_accum: 4
+  gradient_checkpointing: false
+  steps: 300
+  lr: 1.0e-4
+  router_lr: 1.0e-4
+  warmup: 30
+  min_lr_ratio: 0.1
+  weight_decay: 0.0
+  grad_clip: 1.0
+  eval_every: 50
+  eval_sequences: 64
+  drift_tokens: 131_072
+  trainable: [attention, router, norms]
+  strategies:
+    no_balance:  {aux_coef: 0.0}
+    aux_1e-3:    {aux_coef: 1.0e-3}
+    aux_1e-2:    {aux_coef: 1.0e-2}
+    aux_free:    {aux_coef: 0.0, bias_rate: 1.0e-2}
+    aux_1e-2_z:  {aux_coef: 1.0e-2, z_coef: 1.0e-3}
+    frozen_router: {aux_coef: 0.0, freeze_router: true}
+
+part3:
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  raw_train: data/raw/spivavtor_train.parquet
+  raw_test: data/raw/spivavtor_val.parquet
+  val_examples: 1000
+  test_examples: 3103
+  max_len: 256
+  epochs: 1
+  micro_batch: 8
+  grad_accum: 4
+  lr: 2.0e-4
+  warmup: 50
+  min_lr_ratio: 0.1
+  grad_clip: 1.0
+  eval_every: 200
+  gen_batch: 48
+  max_new_tokens: 192
+  lora_alpha_ratio: 2
+  mixlora: {num_experts: 8, top_k: 2, expert_r: 16, attn_r: 16}
+  variants:
+    base: {type: none}
+    lora_r16: {type: lora, rank: 16}
+    lora_active_matched: {type: lora, rank: active_matched}
+    lora_param_matched: {type: lora, rank: param_matched}
+    mixlora_none: {type: mixlora}
+    mixlora_aux: {type: mixlora, aux_coef: 1.0e-2}
+    mixlora_bias: {type: mixlora, bias_rate: 1.0e-2}

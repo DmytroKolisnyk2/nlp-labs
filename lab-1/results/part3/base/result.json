@@ -1,0 +1,32 @@
+{
+ "variant": "base",
+ "settings": {
+  "aux_coef": 0.0,
+  "bias_rate": 0.0,
+  "type": "none"
+ },
+ "mixlora_total": 117555200,
+ "mixlora_active": 32915456,
+ "lora_params_per_rank": 1154048,
+ "trainable_params": 0,
+ "metrics": {
+  "gleu": 20.090837791472076,
+  "bleu": 22.36734378854183,
+  "chrf++": 53.80737803268853,
+  "exact_match": 1.160167579761521
+ },
+ "val_loss": 0.4040449950333407,
+ "test_loss": 0.39833982134182927,
+ "train_seconds": 0.0,
+ "seconds_per_step": null,
+ "peak_memory_gb": 3.88,
+ "generation_seconds": 288.9,
+ "n_train": 26929,
+ "n_test": 3103,
+ "copy_source_metrics": {
+  "gleu": 69.70083068480683,
+  "bleu": 83.34253316454642,
+  "chrf++": 92.14453960136359,
+  "exact_match": 44.473090557524976
+ }
+}

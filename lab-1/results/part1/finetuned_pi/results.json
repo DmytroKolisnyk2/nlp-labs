@@ -1,0 +1,312 @@
+{
+ "config": {
+  "train_len": 4096,
+  "scale": 4,
+  "eval_docs": 100,
+  "eval_fiction_share": 0.6,
+  "bin_size": 1024,
+  "methods": [
+   "none",
+   "pi",
+   "ntk",
+   "dynamic_ntk",
+   "yarn"
+  ],
+  "passkey": {
+   "length_multiples": [
+    1,
+    2,
+    4
+   ],
+   "depths": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "trials": 10,
+   "langs": [
+    "uk",
+    "en"
+   ],
+   "seed": 1234
+  },
+  "finetune": {
+   "method": "pi",
+   "train_windows": 400,
+   "steps": 200,
+   "lr": 0.0001,
+   "warmup": 20,
+   "lora_r": 16,
+   "lora_alpha": 32,
+   "lora_targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+   ],
+   "train_norms": true,
+   "memory_gb": 16
+  }
+ },
+ "model": "utter-project/EuroMoE-2.6B-A0.6B-2512",
+ "adapter": "checkpoints/part1_pi_lora",
+ "n_docs": 100,
+ "device": "NVIDIA GeForce RTX 3090",
+ "generation_cross_check": [
+  {
+   "lang": "uk",
+   "key": "62950",
+   "teacher_forced_hit": true,
+   "generated": "6295000",
+   "agree": true
+  },
+  {
+   "lang": "uk",
+   "key": "59906",
+   "teacher_forced_hit": true,
+   "generated": "5990666",
+   "agree": true
+  },
+  {
+   "lang": "uk",
+   "key": "36224",
+   "teacher_forced_hit": true,
+   "generated": "36224. Тра",
+   "agree": true
+  },
+  {
+   "lang": "en",
+   "key": "62950",
+   "teacher_forced_hit": true,
+   "generated": "62950. Remember",
+   "agree": true
+  },
+  {
+   "lang": "en",
+   "key": "59906",
+   "teacher_forced_hit": true,
+   "generated": "59906. Remember",
+   "agree": true
+  },
+  {
+   "lang": "en",
+   "key": "36224",
+   "teacher_forced_hit": true,
+   "generated": "36224. Remember",
+   "agree": true
+  }
+ ],
+ "methods": [
+  {
+   "method": "pi",
+   "rotary": {
+    "method": "pi",
+    "attention_scaling": 1.0,
+    "inv_freq_first3": [
+     0.25,
+     0.20365430414676666,
+     0.1659003049135208
+    ],
+    "inv_freq_last3": [
+     9.249307595382561e-07,
+     7.5346451922087e-07,
+     6.137851755738666e-07
+    ],
+    "ratio_c_first_last": [
+     0.25,
+     0.25
+    ],
+    "max_wavelength": 10236782.439890372
+   },
+   "bin_ends": [
+    1024,
+    2048,
+    3072,
+    4096,
+    5120,
+    6144,
+    7168,
+    8192,
+    9216,
+    10240,
+    11264,
+    12288,
+    13312,
+    14336,
+    15360,
+    16384
+   ],
+   "bin_nll": [
+    2.72344970703125,
+    2.6508450508117676,
+    2.689138174057007,
+    2.6785106658935547,
+    2.6070756912231445,
+    2.5923068523406982,
+    2.6100549697875977,
+    2.6124496459960938,
+    2.6077466011047363,
+    2.5981240272521973,
+    2.586517095565796,
+    2.6085822582244873,
+    2.593463182449341,
+    2.6188056468963623,
+    2.6170785427093506,
+    2.5605015754699707
+   ],
+   "nll_within_train": 2.6854889392852783,
+   "nll_beyond_train": 2.6010680198669434,
+   "ppl_within_train": 14.665369987487793,
+   "ppl_beyond_train": 13.47812557220459,
+   "loss_seconds": 205.6,
+   "passkey": [
+    {
+     "lang": "uk",
+     "length": 4096,
+     "prompt_tokens": 4056,
+     "depth": 0.1,
+     "accuracy": 0.1,
+     "mean_logprob": -4.34590904712677
+    },
+    {
+     "lang": "uk",
+     "length": 4096,
+     "prompt_tokens": 4056,
+     "depth": 0.5,
+     "accuracy": 0.0,
+     "mean_logprob": -5.404809308052063
+    },
+    {
+     "lang": "uk",
+     "length": 4096,
+     "prompt_tokens": 4056,
+     "depth": 0.9,
+     "accuracy": 0.0,
+     "mean_logprob": -5.779071235656739
+    },
+    {
+     "lang": "uk",
+     "length": 8192,
+     "prompt_tokens": 8160,
+     "depth": 0.1,
+     "accuracy": 0.1,
+     "mean_logprob": -4.967314195632935
+    },
+    {
+     "lang": "uk",
+     "length": 8192,
+     "prompt_tokens": 8160,
+     "depth": 0.5,
+     "accuracy": 0.0,
+     "mean_logprob": -5.77612681388855
+    },
+    {
+     "lang": "uk",
+     "length": 8192,
+     "prompt_tokens": 8160,
+     "depth": 0.9,
+     "accuracy": 0.0,
+     "mean_logprob": -5.9638148784637455
+    },
+    {
+     "lang": "uk",
+     "length": 16384,
+     "prompt_tokens": 16314,
+     "depth": 0.1,
+     "accuracy": 0.0,
+     "mean_logprob": -5.982336688041687
+    },
+    {
+     "lang": "uk",
+     "length": 16384,
+     "prompt_tokens": 16314,
+     "depth": 0.5,
+     "accuracy": 0.0,
+     "mean_logprob": -6.7385107517242435
+    },
+    {
+     "lang": "uk",
+     "length": 16384,
+     "prompt_tokens": 16314,
+     "depth": 0.9,
+     "accuracy": 0.0,
+     "mean_logprob": -5.875608730316162
+    },
+    {
+     "lang": "en",
+     "length": 4096,
+     "prompt_tokens": 4051,
+     "depth": 0.1,
+     "accuracy": 0.0,
+     "mean_logprob": -8.348975276947021
+    },
+    {
+     "lang": "en",
+     "length": 4096,
+     "prompt_tokens": 4051,
+     "depth": 0.5,
+     "accuracy": 0.0,
+     "mean_logprob": -9.540828847885132
+    },
+    {
+     "lang": "en",
+     "length": 4096,
+     "prompt_tokens": 4051,
+     "depth": 0.9,
+     "accuracy": 0.0,
+     "mean_logprob": -10.219468069076537
+    },
+    {
+     "lang": "en",
+     "length": 8192,
+     "prompt_tokens": 8155,
+     "depth": 0.1,
+     "accuracy": 0.0,
+     "mean_logprob": -9.25550422668457
+    },
+    {
+     "lang": "en",
+     "length": 8192,
+     "prompt_tokens": 8155,
+     "depth": 0.5,
+     "accuracy": 0.0,
+     "mean_logprob": -10.315669393539428
+    },
+    {
+     "lang": "en",
+     "length": 8192,
+     "prompt_tokens": 8155,
+     "depth": 0.9,
+     "accuracy": 0.0,
+     "mean_logprob": -10.491336822509766
+    },
+    {
+     "lang": "en",
+     "length": 16384,
+     "prompt_tokens": 16315,
+     "depth": 0.1,
+     "accuracy": 0.0,
+     "mean_logprob": -11.973463439941407
+    },
+    {
+     "lang": "en",
+     "length": 16384,
+     "prompt_tokens": 16315,
+     "depth": 0.5,
+     "accuracy": 0.0,
+     "mean_logprob": -11.814405965805054
+    },
+    {
+     "lang": "en",
+     "length": 16384,
+     "prompt_tokens": 16315,
+     "depth": 0.9,
+     "accuracy": 0.0,
+     "mean_logprob": -10.289614200592041
+    }
+   ],
+   "passkey_seconds": 165.8,
+   "peak_memory_gb": 6.86
+  }
+ ]
+}
