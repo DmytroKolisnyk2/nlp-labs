@@ -1,0 +1,158 @@
+{
+ "V1": {
+  "params": {
+   "total": 129135360,
+   "trainable": 127365888,
+   "frozen_zero_dt_proj_weight": 1769472
+  },
+  "eval": {
+   "en": {
+    "nll_total": 11789410.086548168,
+    "tokens": 2000869,
+    "bytes": 8215875,
+    "docs": 2919,
+    "loss": 5.892144906312291,
+    "perplexity": 362.1812967874837,
+    "bits_per_byte": 2.0702023176921958,
+    "seconds": 88.4,
+    "kernel_calls": {
+     "causal_conv1d_cuda.fwd": 792,
+     "mixer.unfused": 792,
+     "selective_scan_cuda.fwd": 792
+    }
+   },
+   "uk": {
+    "nll_total": 16604293.180555012,
+    "tokens": 2000117,
+    "bytes": 6081353,
+    "docs": 1962,
+    "loss": 8.301660943112333,
+    "perplexity": 4030.5613704267885,
+    "bits_per_byte": 3.939079252438257,
+    "seconds": 87.5,
+    "kernel_calls": {
+     "causal_conv1d_cuda.fwd": 768,
+     "mixer.unfused": 768,
+     "selective_scan_cuda.fwd": 768
+    }
+   }
+  }
+ },
+ "V2": {
+  "params": {
+   "total": 129135360,
+   "trainable": 129135360,
+   "frozen_zero_dt_proj_weight": 0
+  },
+  "eval": {
+   "en": {
+    "nll_total": 7697323.063350524,
+    "tokens": 2000869,
+    "bytes": 8215875,
+    "docs": 2919,
+    "loss": 3.8469900145139557,
+    "perplexity": 46.85182745875377,
+    "bits_per_byte": 1.35163811664808,
+    "seconds": 92.5,
+    "kernel_calls": {
+     "causal_conv1d_cuda.fwd": 792,
+     "mixer.unfused": 792,
+     "selective_scan_cuda.fwd": 792
+    }
+   },
+   "uk": {
+    "nll_total": 8870312.128015904,
+    "tokens": 2000117,
+    "bytes": 6081353,
+    "docs": 1962,
+    "loss": 4.434896622555533,
+    "perplexity": 84.34340523189996,
+    "bits_per_byte": 2.1043270006240014,
+    "seconds": 91.6,
+    "kernel_calls": {
+     "causal_conv1d_cuda.fwd": 768,
+     "mixer.unfused": 768,
+     "selective_scan_cuda.fwd": 768
+    }
+   }
+  }
+ },
+ "V3": {
+  "params": {
+   "total": 129135360,
+   "trainable": 127365888,
+   "frozen_zero_dt_proj_weight": 1769472
+  },
+  "eval": {
+   "en": {
+    "nll_total": 10923714.637896558,
+    "tokens": 2000869,
+    "bytes": 8215875,
+    "docs": 2919,
+    "loss": 5.4594851726407665,
+    "perplexity": 234.97642092970224,
+    "bits_per_byte": 1.9181875255136602,
+    "seconds": 91.7,
+    "kernel_calls": {
+     "causal_conv1d_cuda.fwd": 792,
+     "mixer.unfused": 792,
+     "selective_scan_cuda.fwd": 792
+    }
+   },
+   "uk": {
+    "nll_total": 14048912.062692039,
+    "tokens": 2000117,
+    "bytes": 6081353,
+    "docs": 1962,
+    "loss": 7.024045124706224,
+    "perplexity": 1123.3214148612647,
+    "bits_per_byte": 3.332859605869112,
+    "seconds": 90.8,
+    "kernel_calls": {
+     "causal_conv1d_cuda.fwd": 768,
+     "mixer.unfused": 768,
+     "selective_scan_cuda.fwd": 768
+    }
+   }
+  }
+ },
+ "V4": {
+  "params": {
+   "total": 129135360,
+   "trainable": 129135360,
+   "frozen_zero_dt_proj_weight": 0
+  },
+  "eval": {
+   "en": {
+    "nll_total": 4640800.522769156,
+    "tokens": 2000869,
+    "bytes": 8215875,
+    "docs": 2919,
+    "loss": 2.3193924853496934,
+    "perplexity": 10.16949431226411,
+    "bits_per_byte": 0.8149174494443953,
+    "seconds": 100.4,
+    "kernel_calls": {
+     "causal_conv1d_cuda.fwd": 792,
+     "mixer.unfused": 792,
+     "selective_scan_cuda.fwd": 792
+    }
+   },
+   "uk": {
+    "nll_total": 4414067.125004955,
+    "tokens": 2000117,
+    "bytes": 6081353,
+    "docs": 1962,
+    "loss": 2.2069044585916497,
+    "perplexity": 9.087541945561464,
+    "bits_per_byte": 1.0471605169763458,
+    "seconds": 99.6,
+    "kernel_calls": {
+     "causal_conv1d_cuda.fwd": 768,
+     "mixer.unfused": 768,
+     "selective_scan_cuda.fwd": 768
+    }
+   }
+  }
+ }
+}

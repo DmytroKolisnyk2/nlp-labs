@@ -1,0 +1,62 @@
+{
+ "status": {
+  "kernels": {
+   "torch": "2.10.0+cu128",
+   "torch_cuda": "12.8",
+   "cuda_available": true,
+   "device": "NVIDIA L4",
+   "kernels_available": true,
+   "kernels_error": null,
+   "mamba_ssm": "2.3.2.post1",
+   "causal_conv1d": "1.7.0",
+   "triton": "3.6.0",
+   "transformers": "5.27.0"
+  },
+  "transformers_paths": {
+   "mamba_inner_fn": "not visible (see kernel call counts)",
+   "mamba_selective_scan": "not visible (see kernel call counts)",
+   "causal_conv1d_fn": "not visible (see kernel call counts)"
+  },
+  "gpu": {
+   "device": "NVIDIA L4",
+   "memory_gb": 22.0,
+   "capability": "8.9",
+   "driver": "580.82.07"
+  }
+ },
+ "params": {
+  "total": 129135360,
+  "trainable": 129135360,
+  "frozen_zero_dt_proj_weight": 0
+ },
+ "eval": {
+  "en": {
+   "nll_total": 4640800.522769156,
+   "tokens": 2000869,
+   "bytes": 8215875,
+   "docs": 2919,
+   "loss": 2.3193924853496934,
+   "perplexity": 10.16949431226411,
+   "bits_per_byte": 0.8149174494443953,
+   "seconds": 101.8,
+   "kernel_calls": {
+    "causal_conv1d_cuda.fwd": 792,
+    "selective_scan_cuda.fwd": 792
+   }
+  },
+  "uk": {
+   "nll_total": 4414067.125004955,
+   "tokens": 2000117,
+   "bytes": 6081353,
+   "docs": 1962,
+   "loss": 2.2069044585916497,
+   "perplexity": 9.087541945561464,
+   "bits_per_byte": 1.0471605169763458,
+   "seconds": 101.3,
+   "kernel_calls": {
+    "causal_conv1d_cuda.fwd": 768,
+    "selective_scan_cuda.fwd": 768
+   }
+  }
+ }
+}
