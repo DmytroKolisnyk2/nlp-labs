@@ -64,7 +64,7 @@ part2:
   eval:
     ifeval_max_new_tokens: 1280
     answer_max_new_tokens: 512
-    gen_batch: 16
+    gen_batch: 64
     judge_model: gpt-4.1-mini-2025-04-14
     judge_max_tokens: 512
     judge_price_per_mtok: {input: 0.40, output: 1.60}   # USD, OpenAI list price of gpt-4.1-mini (standard tier)
