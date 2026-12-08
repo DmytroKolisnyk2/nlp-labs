@@ -1,0 +1,28 @@
+seed: 0
+
+part1:
+  model: state-spaces/mamba-130m-hf
+  seq_len: 2048                # fixed evaluation and training length (tokens per sequence)
+  data:
+    raw_dir: data/raw
+    processed: data/part1
+    eval_en:   {file: test.jsonl.zst, seed: 0, target_tokens: 2_000_000, min_docs: 1000}
+    eval_uk:   {file: kobza/000_ukr_corpus_00000.parquet, seed: 0, target_tokens: 2_000_000, min_docs: 1000}
+    val_curve: {file: val.jsonl.zst, seed: 0, tokens: 200_000}
+    calibration_tokens: 1_000_000   # packed from the start of train/00.jsonl.zst
+    train_file: train/00.jsonl.zst  # streamed; recovery pool follows the calibration documents
+  eval_batch_tokens: 65536
+  recovery:
+    seeds: [0]                 # a second seed is added for the two closest variants after recovery
+    steps: 920                 # 920 x 16 x 2048 = 30,146,560 tokens (>= 30M)
+    micro_batch: 8
+    grad_accum: 2
+    lr: 3.0e-4
+    min_lr_ratio: 0.1
+    warmup: 50
+    betas: [0.9, 0.95]
+    weight_decay: 0.1          # on matrices only; none on biases, norms, A_log, D and static B, C
+    grad_clip: 1.0
+    amp: float16               # fp32 master weights, fp16 autocast, GradScaler (T4 recipe)
+    eval_every: 46             # 20 points on the recovery curve + step 0
+    log_every: 10

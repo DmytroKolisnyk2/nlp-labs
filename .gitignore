@@ -10,3 +10,7 @@ lab-1/remote/.known_hosts
 lab-1/results/**/*.npy
 lab-1/results/**/*.pt
 .ipynb_checkpoints/
+lab-2/data/
+lab-2/checkpoints/
+lab-2/runs/
+lab-2/results/**/*.pt

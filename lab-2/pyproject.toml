@@ -1,0 +1,58 @@
+[project]
+name = "selssm"
+version = "0.1.0"
+description = "AI500 Assignment 2: selective state spaces (Mamba) and Mamba-2 chat models"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.10.0",
+    "transformers==5.27.0",
+    "accelerate==1.16.0",
+    "peft==0.22.0",
+    "datasets==5.2.0",
+    "lm-eval[ifeval]==0.4.13",
+    "safetensors",
+    "huggingface-hub",
+    "tokenizers",
+    "einops",
+    "zstandard",
+    "pyarrow",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "pyyaml",
+    "tqdm",
+    "requests",
+    # fused Mamba kernels (route B): prebuilt wheels for torch 2.10 / CUDA 12 / CPython 3.12
+    "mamba-ssm @ https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "causal-conv1d @ https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl ; sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.uv]
+package = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/selssm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: needs CUDA and the fused mamba-ssm / causal-conv1d kernels"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
