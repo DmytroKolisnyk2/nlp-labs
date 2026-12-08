@@ -122,7 +122,9 @@ def main():
                 loss, launched = cuda_kernels_launched(fwd_bwd)
                 evidence = fused_mamba2_evidence(launched, n_layers=36)
                 print("kernel evidence, one micro-batch:", evidence, flush=True)
-                write_json(out / "kernels_first_microbatch.json", {"evidence": evidence, "all_cuda_kernels": launched})
+                write_json(out / "kernels_one_microbatch.json",
+                           {"step": step, "micro_batch": mb, "padded_tokens": int(batch["input_ids"].numel()),
+                            "evidence": evidence, "all_cuda_kernels": launched})
                 assert evidence["fused_training_path"], "the fused Mamba-2 training kernel did not run"
             else:
                 loss = fwd_bwd()

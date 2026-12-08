@@ -122,13 +122,13 @@ def part2() -> list[str]:
     for m in ("sft_a", "sft_b"):
         r = load(P2 / m / "result.json")
         if r:
-            ev = load(P2 / m / "kernels_first_microbatch.json")
+            ev = load(P2 / m / "kernels_one_microbatch.json")
             out += [f"**{MLABEL[m]}**: {r['n_target_modules']} target modules, {r['params']['trainable']:,} trainable of "
                     f"{r['params']['total']:,} ({r['params']['trainable_pct']}%), {r['steps_done']} steps, "
                     f"{r['data']['tokens']:,} tokens ({r['data']['assistant_tokens']:,} assistant), "
                     f"{r['train_seconds'] / 60:.1f} min, {r['tokens_per_sec']:.0f} tokens/s, skipped steps {r['skipped_steps']}, "
                     f"all adapters had non-zero gradients at step {r['adapter_grad_check']['passed_at_step']}"
-                    + (f"; kernels in the first micro-batch: {ev['evidence']}" if ev else "") + ".", ""]
+                    + (f"; kernels in micro-batch {ev['micro_batch']} of step 0: {ev['evidence']}" if ev else "") + ".", ""]
     return out
 
 
