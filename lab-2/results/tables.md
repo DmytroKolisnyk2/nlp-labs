@@ -12,6 +12,18 @@
 
 Measured zero-shot order by English perplexity: V4 < V2 < V3 < V1 (pre-registered in PREDICTIONS.md: V4 < V2 < V3 < V1).
 
+### Part 1: after recovery training (30M tokens of the Pile train split)
+
+| variant | seed | trainable params | PPL en zero-shot | PPL en | bpb en | PPL uk | bpb uk | train tokens | s/step | train min | peak GB | skipped steps |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| V4 (S6: unmodified) | 0 | 129,135,360 | 10.17 | 10.70 | 0.8327 | 10.62 | 1.1212 | 30,146,560 | 2.28 | 35.0 | 11.5 | 1 |
+
+### Part 1: kernel calls in the first optimizer step (24 layers x 4 micro-batches)
+
+| variant | seed | fused mixer calls | selective_scan fwd | selective_scan bwd | causal_conv1d fwd | causal_conv1d bwd | GPU |
+|---|---|---|---|---|---|---|---|
+| V4 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA L4 |
+
 ### Part 1: calibration (1M tokens): ||mean B_k|| / mean ||B_k|| per layer
 
 | quantity | min | median | max |

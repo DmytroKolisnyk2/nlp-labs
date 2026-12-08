@@ -66,8 +66,12 @@ def main():
     batch = {k: v.cuda() for k, v in collate([(r["input_ids"], r["labels"]) for r in rows], tok.pad_token_id).items()}
     print("batch", tuple(batch["input_ids"].shape), flush=True)
 
+    layer = next(m for n, m in model.named_modules() if n.endswith("layers.0.mamba"))
+    flags = {}
+
     def train_step():
         model.train()
+        flags["mamba_layer_training_flag_in_train"] = layer.training
         with torch.autocast("cuda", dtype=torch.float16):
             loss, _ = assistant_loss(model, batch, "mean")
         loss.backward()
@@ -82,8 +86,7 @@ def main():
     eval_fwd()
     out["train_step"] = profiled(train_step)
     out["eval_forward"] = profiled(eval_fwd)
-    layer = next(m for n, m in model.named_modules() if n.endswith("layers.0.mamba"))
-    out["mamba_layer_training_flag_in_train"] = layer.training
+    out.update(flags)
     print(json.dumps({k: out[k] for k in ("train_step", "eval_forward")}, indent=1), flush=True)
     write_json("results/part2/diag_mamba2_path.json", out)
 
