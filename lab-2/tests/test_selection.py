@@ -191,7 +191,7 @@ def test_v4_reproduces_stock_logits_gpu(real):
     m, calib, x = real
     v4 = converted(m, "V4", calib).eval()
     with torch.no_grad():
-        d = (m(x).logits - v4(x).logits).abs().max().item()
+        d = (m(x, use_cache=False).logits - v4(x, use_cache=False).logits).abs().max().item()
     assert d < 1e-3, d
 
 
@@ -204,9 +204,9 @@ def test_train_and_eval_mode_agree(real, variant):
     kernels.reset_counters()
     with torch.no_grad():
         v.train()
-        lt = v(x).logits
+        lt = v(x, use_cache=False).logits
         v.eval()
-        le = v(x).logits
+        le = v(x, use_cache=False).logits
     calls = kernels.snapshot()
     assert calls.get("mixer.fused_train") == 24 and calls.get("mixer.unfused") == 24, calls
     rel = ((lt - le).abs().max() / le.abs().max()).item()
@@ -219,10 +219,10 @@ def test_static_quantities_do_not_depend_on_input_gpu(real):
     v = converted(m, "V1", calib).eval()
     t1 = set_trace(v, True)
     with torch.no_grad():
-        v(x)
+        v(x, use_cache=False)
     t2 = set_trace(v, True)
     with torch.no_grad():
-        v(torch.flip(x, dims=[1]))
+        v(torch.flip(x, dims=[1]), use_cache=False)
     for a, b in zip(t1, t2):
         for q in ("delta", "B", "C"):
             assert torch.equal(a[q], b[q])

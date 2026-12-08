@@ -313,6 +313,7 @@ def apply_variant(model, variant: str, calib: Calibration | None):
     for i, m in enumerate(mamba_mixers(model)):
         convert_mixer(m, variant, i, calib)
     model.config.selection_variant = variant
+    model.config.use_cache = False  # the variants implement the use_cache=False branch only
     return model
 
 
