@@ -26,3 +26,45 @@ part1:
     amp: float16               # fp32 master weights, fp16 autocast, GradScaler (T4 recipe)
     eval_every: 46             # 20 points on the recovery curve + step 0
     log_every: 10
+
+part2:
+  base_model: ibm-granite/granite-4.0-h-1b-base
+  instruct_model: ibm-granite/granite-4.0-h-1b
+  dtype: float16               # frozen base in fp16 (no bf16 on a T4); LoRA weights fp32; fp16 autocast + GradScaler
+  data:
+    processed: data/part2
+    seed: 0
+    max_len: 2048
+    smol_pool_scan: 40000      # conversations of smol-smoltalk/train looked at (seeded order)
+    smol_pool: 12000           # kept (<= max_len); training uses a prefix sized by the timing run
+    val_smol: 300              # held out from smol-smoltalk/test (+ all 119 everyday test_sft)
+    alpaca_seed: 0
+    alpaca_n: 100
+  sft:
+    smol_conversations: 5000   # prefix of the training pool (scaled after the 20-step timing run)
+    max_batch_tokens: 8192     # padded tokens per micro-batch (length-bucketed batches)
+    grad_accum: 4
+    lr: 2.0e-4
+    warmup_ratio: 0.03
+    min_lr_ratio: 0.1
+    betas: [0.9, 0.999]
+    weight_decay: 0.0
+    grad_clip: 1.0
+    gradient_checkpointing: false
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    seed: 0
+    val_points: 10             # validation loss at step 0 and about 10 more points
+    val_batch_tokens: 16384
+    log_every: 10
+    configs:
+      a: {target_modules: '.*\.mamba\.in_proj'}
+      b: {target_modules: '.*\.(mamba\.in_proj|shared_mlp\.(input_linear|output_linear)|self_attn\.(q_proj|k_proj|v_proj|o_proj))'}
+  eval:
+    ifeval_max_new_tokens: 1280
+    answer_max_new_tokens: 512
+    gen_batch: 16
+    judge_model: gpt-4.1-mini-2025-04-14
+    judge_max_tokens: 512
+    judge_price_per_mtok: {input: 0.40, output: 1.60}   # USD, OpenAI list price of gpt-4.1-mini (standard tier)

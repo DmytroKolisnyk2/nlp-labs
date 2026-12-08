@@ -1,0 +1,30 @@
+{
+ "note": "Fixed before any Part 2 training; the same 10 conversations are run for every evaluated model. Each entry lists the user turns; in a multi-turn entry the later user turns are scripted follow-ups sent after the model's own previous answer.",
+ "prompts": [
+  {"id": "sky", "turns": ["Explain in simple terms why the sky is blue. Keep it under 100 words."]},
+  {"id": "fib", "turns": ["Write a Python function that returns the n-th Fibonacci number iteratively, with a short docstring."]},
+  {"id": "train", "turns": ["A train leaves at 14:20 and arrives at 17:05. How long is the journey in minutes? Show your reasoning briefly."]},
+  {"id": "interview", "turns": ["Give me three tips for preparing for a job interview, as a numbered list."]},
+  {"id": "haiku", "turns": ["Write a haiku about the first snow in a city."]},
+  {"id": "canberra", "turns": ["What is the capital of Australia, and why is it not Sydney?"]},
+  {"id": "running", "turns": [
+   "I want to start running. Can you suggest a plan for my first week?",
+   "I can only run in the evenings and my knees hurt sometimes. Please adjust the plan.",
+   "Summarize the adjusted plan in two sentences."
+  ]},
+  {"id": "dinner", "turns": [
+   "Let's plan a dinner for four people, one of whom is vegetarian. Suggest a menu.",
+   "Replace the dessert with something that needs no oven.",
+   "Now write a shopping list for the whole menu."
+  ]},
+  {"id": "tuple", "turns": [
+   "What is the difference between a list and a tuple in Python?",
+   "Give an example where a tuple is the better choice.",
+   "Thanks! Can you quiz me with one question about this?"
+  ]},
+  {"id": "email", "turns": [
+   "Write a short email to my manager asking for a day off next Friday.",
+   "Make it more formal and mention that my tasks will be covered by a colleague."
+  ]}
+ ]
+}

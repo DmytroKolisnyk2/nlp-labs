@@ -84,6 +84,19 @@ def install_counters() -> None:
     _STATE.counters = True
 
 
+def install_mamba2_counters() -> None:
+    """Count the Mamba-2 (SSD) chunked-scan kernels of mamba-ssm used by the Granite hybrid layers.
+
+    Both the fused training function (mamba_split_conv1d_scan_combined) and the chunked prefill scan call
+    the module-level `_mamba_chunk_scan_combined_fwd/_bwd` of `ssd_combined`, so wrapping those globals
+    counts every forward and backward pass that went through the Triton kernels.
+    """
+    install_counters()
+    ssd = importlib.import_module("mamba_ssm.ops.triton.ssd_combined")
+    _wrap(ssd, "_mamba_chunk_scan_combined_fwd", "ssd_chunk_scan.fwd")
+    _wrap(ssd, "_mamba_chunk_scan_combined_bwd", "ssd_chunk_scan.bwd")
+
+
 def reset_counters() -> None:
     CALLS.clear()
 
@@ -112,16 +125,25 @@ def status() -> dict:
 
 
 def transformers_mamba_paths() -> dict:
-    """Which implementation each transformers Mamba function resolved to (package or torch fallback)."""
+    """Which implementation each transformers Mamba function resolved to (package or torch fallback).
+
+    transformers wraps these functions in different objects across versions, so this only reports what it
+    can see; the kernel call counter is the evidence that is actually used.
+    """
     from transformers.models.mamba import modeling_mamba as mm
 
     out = {}
     for name in ("mamba_inner_fn", "mamba_selective_scan", "causal_conv1d_fn"):
         fn = getattr(mm, name)
-        impl = None
-        for cell in fn.__closure__ or ():
-            val = cell.cell_contents
-            if callable(val) and getattr(val, "__module__", "").split(".")[0] in ("mamba_ssm", "causal_conv1d"):
-                impl = f"{val.__module__}.{val.__name__}"
-        out[name] = impl or "torch fallback"
+        seen = []
+        for obj in [fn, *[getattr(fn, a, None) for a in ("func", "fn", "_func", "__wrapped__", "forward")]]:
+            for cell in getattr(obj, "__closure__", None) or ():
+                try:
+                    val = cell.cell_contents
+                except ValueError:
+                    continue
+                mod = getattr(val, "__module__", "") or ""
+                if callable(val) and mod.split(".")[0] in ("mamba_ssm", "causal_conv1d"):
+                    seen.append(f"{mod}.{getattr(val, '__name__', '?')}")
+        out[name] = sorted(set(seen)) or "not visible (see kernel call counts)"
     return out
