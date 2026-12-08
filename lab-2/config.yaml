@@ -16,7 +16,7 @@ part1:
     seeds: [0]                 # a second seed is added for the two closest variants after recovery
     steps: 920                 # 920 x 16 x 2048 = 30,146,560 tokens (>= 30M)
     micro_batch: 4
-    grad_accum: 4
+    grad_accum: 8
     lr: 3.0e-4
     min_lr_ratio: 0.1
     warmup: 50
@@ -42,8 +42,8 @@ part2:
     alpaca_n: 100
   sft:
     smol_conversations: 5000   # prefix of the training pool (scaled after the 20-step timing run)
-    max_batch_tokens: 8192     # padded tokens per micro-batch (length-bucketed batches)
-    grad_accum: 4
+    max_batch_tokens: 4096     # padded tokens per micro-batch (length-bucketed batches)
+    grad_accum: 8
     lr: 2.0e-4
     warmup_ratio: 0.03
     min_lr_ratio: 0.1
