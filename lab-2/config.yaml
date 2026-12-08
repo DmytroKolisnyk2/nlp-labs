@@ -41,7 +41,7 @@ part2:
     alpaca_seed: 0
     alpaca_n: 100
   sft:
-    smol_conversations: 5000   # prefix of the training pool (scaled after the 20-step timing run)
+    smol_conversations: 12000  # the whole pool: 9.92M tokens with everyday, ~19-23 min per config on the A100 at the measured 7.7k-9k tokens/s
     max_batch_tokens: 4096     # padded tokens per micro-batch (length-bucketed batches)
     grad_accum: 8
     lr: 2.0e-4
@@ -50,13 +50,14 @@ part2:
     betas: [0.9, 0.999]
     weight_decay: 0.0
     grad_clip: 1.0
+    memory_cap_gb: 16          # torch.cuda.set_per_process_memory_fraction: a T4's memory on a larger GPU
     gradient_checkpointing: false
     lora_r: 16
     lora_alpha: 32
     lora_dropout: 0.05
     seed: 0
     val_points: 10             # validation loss at step 0 and about 10 more points
-    val_batch_tokens: 16384
+    val_batch_tokens: 8192
     log_every: 10
     configs:
       a: {target_modules: '.*\.mamba\.in_proj'}

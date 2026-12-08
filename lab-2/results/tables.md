@@ -16,12 +16,14 @@ Measured zero-shot order by English perplexity: V4 < V2 < V3 < V1 (pre-registere
 
 | variant | seed | trainable params | PPL en zero-shot | PPL en | bpb en | PPL uk | bpb uk | train tokens | s/step | train min | peak GB | skipped steps |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| V2 (selective Δ) | 0 | 129,135,360 | 46.85 | 14.97 | 0.9507 | 20.79 | 1.4399 | 30,146,560 | 2.02 | 30.9 | 11.5 | 1 |
 | V4 (S6: unmodified) | 0 | 129,135,360 | 10.17 | 10.70 | 0.8327 | 10.62 | 1.1212 | 30,146,560 | 2.28 | 35.0 | 11.5 | 1 |
 
 ### Part 1: kernel calls in the first optimizer step (24 layers x 4 micro-batches)
 
 | variant | seed | fused mixer calls | selective_scan fwd | selective_scan bwd | causal_conv1d fwd | causal_conv1d bwd | GPU |
 |---|---|---|---|---|---|---|---|
+| V2 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA L4 |
 | V4 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA L4 |
 
 ### Part 1: calibration (1M tokens): ||mean B_k|| / mean ||B_k|| per layer

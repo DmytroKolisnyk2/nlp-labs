@@ -1,0 +1,136 @@
+{
+ "lora": "b",
+ "target_modules": ".*\\.(mamba\\.in_proj|shared_mlp\\.(input_linear|output_linear)|self_attn\\.(q_proj|k_proj|v_proj|o_proj))",
+ "n_target_modules": 132,
+ "params": {
+  "total": 1476622912,
+  "trainable": 15084544,
+  "trainable_pct": 1.0216
+ },
+ "data": {
+  "smol_conversations": 5000,
+  "everyday_conversations": 2260,
+  "tokens": 4406136,
+  "assistant_tokens": 3310175,
+  "micro_batches": 1251,
+  "optimizer_steps": 157,
+  "run_steps": 20,
+  "warmup": 5,
+  "padded_tokens": 4572022
+ },
+ "hyperparameters": {
+  "smol_conversations": 5000,
+  "max_batch_tokens": 4096,
+  "grad_accum": 8,
+  "lr": 0.0002,
+  "warmup_ratio": 0.03,
+  "min_lr_ratio": 0.1,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "weight_decay": 0.0,
+  "grad_clip": 1.0,
+  "gradient_checkpointing": false,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "seed": 0,
+  "val_points": 10,
+  "val_batch_tokens": 16384,
+  "log_every": 10,
+  "configs": {
+   "a": {
+    "target_modules": ".*\\.mamba\\.in_proj"
+   },
+   "b": {
+    "target_modules": ".*\\.(mamba\\.in_proj|shared_mlp\\.(input_linear|output_linear)|self_attn\\.(q_proj|k_proj|v_proj|o_proj))"
+   }
+  }
+ },
+ "steps_done": 20,
+ "sec_per_step_median": 3.8145681619644165,
+ "sec_per_step_mean": 3.8985981941223145,
+ "first_step_sec": 19.651121854782104,
+ "train_seconds": 104.3,
+ "tokens_per_sec": 6006.326791207155,
+ "padded_tokens_per_sec": 6229.852429182316,
+ "skipped_steps": 2,
+ "peak_memory": {
+  "max_allocated_gb": 17.92,
+  "max_reserved_gb": 18.49
+ },
+ "val_curve": [
+  {
+   "loss": 1.1261859002065076,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 0,
+   "seconds": 20.3
+  },
+  {
+   "loss": 0.8654387959405379,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 15,
+   "seconds": 10.6
+  }
+ ],
+ "adapter_grad_check": {
+  "passed_at_step": 4,
+  "history": [
+   {
+    "step": 1,
+    "lora_A_nonzero": 0,
+    "lora_B_nonzero": 98,
+    "modules": 132
+   },
+   {
+    "step": 2,
+    "lora_A_nonzero": 0,
+    "lora_B_nonzero": 98,
+    "modules": 132
+   },
+   {
+    "step": 3,
+    "lora_A_nonzero": 0,
+    "lora_B_nonzero": 132,
+    "modules": 132
+   },
+   {
+    "step": 4,
+    "lora_A_nonzero": 132,
+    "lora_B_nonzero": 132,
+    "modules": 132
+   }
+  ]
+ },
+ "kernels": {
+  "torch": "2.10.0+cu128",
+  "torch_cuda": "12.8",
+  "cuda_available": true,
+  "device": "NVIDIA A100-SXM4-40GB",
+  "kernels_available": true,
+  "kernels_error": null,
+  "mamba_ssm": "2.3.2.post1",
+  "causal_conv1d": "1.7.0",
+  "triton": "3.6.0",
+  "transformers": "5.27.0"
+ },
+ "gpu": {
+  "device": "NVIDIA A100-SXM4-40GB",
+  "memory_gb": 39.5,
+  "capability": "8.0",
+  "driver": "580.82.07"
+ },
+ "git": "",
+ "argv": [
+  "scripts/part2_sft.py",
+  "--lora",
+  "b",
+  "--steps",
+  "20",
+  "--out",
+  "results/part2/timing_b"
+ ]
+}

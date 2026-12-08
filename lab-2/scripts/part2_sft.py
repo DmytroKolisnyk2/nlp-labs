@@ -44,6 +44,11 @@ def main():
     assert kernels.load(), "mamba-ssm / causal-conv1d kernels are required for training"
     kernels.install_mamba2_counters()
     print(kernels.status(), flush=True)
+    # hold the run to a T4's 16 GB on a larger GPU: an allocation past the cap fails with an out-of-memory error
+    cap_gb = sft.get("memory_cap_gb")
+    if cap_gb:
+        total = torch.cuda.get_device_properties(0).total_memory / 2**30
+        torch.cuda.set_per_process_memory_fraction(min(1.0, cap_gb / total))
 
     # ------------------------------------------------------------------ data
     d = Path(cfg["data"]["processed"])
@@ -85,16 +90,19 @@ def main():
 
     def evaluate(step):
         t = time.time()
+        torch.cuda.reset_peak_memory_stats()
         r = val_loss(model, val, tok.pad_token_id, sft["val_batch_tokens"])
-        r.update(step=step, seconds=round(time.time() - t, 1))
+        r.update(step=step, seconds=round(time.time() - t, 1),
+                 peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2))
+        torch.cuda.reset_peak_memory_stats()  # the training peak below excludes validation
         print("val", r, flush=True)
         return r
 
     curve = [evaluate(0)]
-    torch.cuda.reset_peak_memory_stats()
+    train_peak = 0
     log = open(out / "train.jsonl", "w")
     grad_check = {"passed_at_step": None}
-    step_times, skipped = [], 0
+    step_times, step_tokens, skipped = [], [], 0
     real_tokens = padded_tokens = 0
     t_start = time.time()
     model.train()
@@ -154,6 +162,8 @@ def main():
         torch.cuda.synchronize()
         dt = time.time() - t0
         step_times.append(dt)
+        step_tokens.append(tok_step)
+        train_peak = max(train_peak, torch.cuda.max_memory_allocated())
         real_tokens += tok_step
         padded_tokens += pad_step
         rec = {"step": step + 1, "loss": loss_sum / n_lab, "assistant_tokens": n_lab, "tokens": tok_step,
@@ -167,8 +177,9 @@ def main():
             curve.append(evaluate(step + 1))
             write_json(out / "curve.json", curve)
     train_seconds = time.time() - t_start
-    peak = {"max_allocated_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2),
-            "max_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2)}
+    peak = {"train_max_allocated_gb": round(train_peak / 2**30, 2),
+            "max_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2),
+            "cap_gb": cap_gb}
     if args.steps is None or run_steps > 20:
         curve.append(evaluate(run_steps))
     write_json(out / "curve.json", curve)
@@ -176,13 +187,16 @@ def main():
     if args.steps is None:
         model.save_pretrained(out / "adapter")
 
-    steady = step_times[2:] if len(step_times) > 4 else step_times
+    first = 2 if len(step_times) > 4 else 0  # the first steps include Triton autotuning
+    steady = step_times[first:]
     result = {
         "lora": args.lora, "target_modules": conf["target_modules"], "n_target_modules": len(targets),
         "params": params, "data": data_info, "hyperparameters": sft, "steps_done": run_steps,
         "sec_per_step_median": float(np.median(steady)), "sec_per_step_mean": float(np.mean(steady)),
         "first_step_sec": step_times[0], "train_seconds": round(train_seconds, 1),
-        "tokens_per_sec": real_tokens / sum(step_times), "padded_tokens_per_sec": padded_tokens / sum(step_times),
+        "tokens_per_sec": sum(step_tokens[first:]) / sum(steady),
+        "tokens_per_sec_all_steps": real_tokens / sum(step_times),
+        "padded_tokens_per_sec_all_steps": padded_tokens / sum(step_times),
         "skipped_steps": skipped, "peak_memory": peak, "val_curve": curve, "adapter_grad_check": grad_check,
         "kernels": kernels.status(), "gpu": gpu_info(), "git": git_rev(), "argv": sys.argv,
     }

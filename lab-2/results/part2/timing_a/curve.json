@@ -1,0 +1,16 @@
+[
+ {
+  "loss": 1.1261859002065076,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 0,
+  "seconds": 50.5
+ },
+ {
+  "loss": 0.9075418775045764,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 15,
+  "seconds": 8.7
+ }
+]
