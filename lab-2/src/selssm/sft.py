@@ -118,7 +118,8 @@ def fused_mamba2_evidence(launched: dict, n_layers: int) -> dict:
         "causal_conv1d_bwd": count("causal_conv1d_channellast_bwd") + count("causal_conv1d_bwd"),
         "mamba2_layers": n_layers,
     }
-    ev["fused_training_path"] = ev["gated_rmsnorm_triton_fwd"] == n_layers and ev["ssd_chunk_scan_bwd_dx"] == n_layers
+    # >= because Triton autotuning launches extra kernels the first time a configuration is seen
+    ev["fused_training_path"] = ev["gated_rmsnorm_triton_fwd"] >= n_layers and ev["ssd_chunk_scan_bwd_dx"] >= n_layers
     return ev
 
 

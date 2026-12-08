@@ -116,11 +116,12 @@ def main():
                 scaler.scale(loss / n_lab).backward()
                 return loss
 
-            if step == 0 and mb == 0:
-                # evidence of the kernel path: the CUDA kernels launched by the first micro-batch
+            if step == 0 and mb == min(1, len(group) - 1):
+                # evidence of the kernel path: the CUDA kernels launched by one micro-batch (the second one, so that
+                # Triton's autotuning launches of the first micro-batch are not counted)
                 loss, launched = cuda_kernels_launched(fwd_bwd)
                 evidence = fused_mamba2_evidence(launched, n_layers=36)
-                print("kernel evidence, first micro-batch:", evidence, flush=True)
+                print("kernel evidence, one micro-batch:", evidence, flush=True)
                 write_json(out / "kernels_first_microbatch.json", {"evidence": evidence, "all_cuda_kernels": launched})
                 assert evidence["fused_training_path"], "the fused Mamba-2 training kernel did not run"
             else:
