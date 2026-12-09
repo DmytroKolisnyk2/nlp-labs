@@ -9,7 +9,8 @@ model on IFEval and a pairwise LLM judge.
 
 Every number below is produced by the scripts in this repository and stored under `results/`;
 `results/tables.md` and `results/figures/` are regenerated with `scripts/make_tables.py` and
-`scripts/make_figures.py`. The zero-shot ordering in [`PREDICTIONS.md`](PREDICTIONS.md) was committed
+`scripts/make_figures.py`, and [`results.ipynb`](results.ipynb) rebuilds every table and figure from the same
+files (CPU only, a few seconds). The zero-shot ordering in [`PREDICTIONS.md`](PREDICTIONS.md) was committed
 before any variant was evaluated and is scored below.
 
 ## Setup
@@ -347,7 +348,7 @@ costs more per step (3.81 against 3.12 s on the same A100, uncapped; under the 1
 split its micro-batches). For this budget, in_proj alone gives almost all of the gain; adding the MLP and
 attention projections buys a small improvement in loss that the evaluations cannot confirm.
 
-**How close do the SFT models come to the official instruct model?** Not close. On IFEval they close 55%
+**How close do the SFT models come to the official instruct model?** Not close. On IFEval they close 54%
 (a) and 58% (b) of the gap between the base model (0.118) and the instruct model (0.739). The judge prefers
 the instruct model on about half of the AlpacaEval prompts (51 to 54) and the SFT model on about a quarter
 (23 to 25). The instruct model has a worse validation loss (0.952) only because our validation set comes
