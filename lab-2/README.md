@@ -22,7 +22,7 @@ before any variant was evaluated and is scored below.
 | hardware | one GPU per run, recorded in every result file: NVIDIA L4 24 GB and A100-SXM4 40 GB (Google Colab Pro), RTX 4090 24 GB (Runpod); the GPU test suite also passed on a T4 (sm_75). No training run used more than 16 GB: the SFT runs are capped at 16 GB with `torch.cuda.set_per_process_memory_fraction` (see Compute) |
 | software | Python 3.12, torch 2.10.0+cu128, transformers 5.27.0, peft 0.22, mamba-ssm 2.3.2.post1 and causal-conv1d 1.7.0 (prebuilt wheels, route B), Triton 3.6.0, lm-eval (IFEval checker); all pinned in `uv.lock` |
 | precision | fp32 master weights (Part 1) or fp32 LoRA weights on a frozen fp16 base (Part 2), fp16 autocast and a GradScaler, as on a T4; no bf16 anywhere |
-| seeds | `config.yaml`: data seed 0 everywhere; recovery seed 0 for all variants and seed 1 for the two closest variants; SFT batch-order seed 0; AlpacaEval sample seed 0 |
+| seeds | `config.yaml`: data seed 0 everywhere; recovery seeds 0 and 1 for all four variants (seed 1 was required for the two closest); SFT batch-order seed 0; AlpacaEval sample seed 0 |
 
 Install and run:
 
@@ -157,7 +157,16 @@ the recovery-curve sample.
 Every run read the same 30,146,560 tokens in the same order; the runs differ only in the GPU, which
 changes the step time and nothing else (peak memory 11.5 GB on all four, 0 to 2 skipped fp16 steps).
 
-SEED1_TABLE
+**Second seed.** The seed sets the permutation of the training sequences (`--seed`), so seed 1 trains on
+the same 30M tokens in a different order. All four variants were rerun, not only the closest pair in
+English perplexity after recovery (V4 and V2, 4.27 apart); all seed-1 runs used the RTX 4090.
+
+| variant | PPL en, seed 0 / 1 | bpb en, seed 0 / 1 | bpb uk, seed 0 / 1 | val loss at step 920, seed 0 / 1 |
+|---|---|---|---|---|
+| V4 (control) | 10.70 / 10.69 | 0.8327 / 0.8324 | 1.1212 / 1.1130 | 2.150 / 2.151 |
+| V2 | 14.97 / 14.98 | 0.9507 / 0.9510 | 1.4399 / 1.4219 | 2.571 / 2.570 |
+| V3 | 23.15 / 23.16 | 1.1039 / 1.1041 | 1.8948 / 1.8458 | 3.121 / 3.114 |
+| V1 | 30.70 / 30.67 | 1.2032 / 1.2027 | 2.1357 / 2.0651 | 3.437 / 3.427 |
 
 ![recovery curves](results/figures/part1_recovery_curves.png)
 
@@ -204,7 +213,13 @@ from 3.94 to 2.14 bpb. The repair is less complete than in English: after recove
 1.28 / 1.69 / 1.91 (V2 / V3 / V1) in Ukrainian against 1.14 / 1.33 / 1.44 in English. The order of the
 variants is the same in both languages.
 
-SEED1_WRITEUP
+**Two seeds.** On English the second seed changes perplexity by at most 0.03 and bits per byte by at most
+0.0005, while neighbouring variants are at least 4.27 perplexity apart, so the ranking and the gaps above
+are not an accident of the data order. Ukrainian moves more (bpb lower with seed 1 by 0.008, 0.018, 0.049
+and 0.071 for V4, V2, V3 and V1): the Ukrainian sample is outside the training distribution, and how
+much of it the recovery repairs depends on the order of the English sequences, most of all for the
+variants that are furthest from the stock model. The order V4 < V2 < V3 < V1 holds on all three metrics
+for both seeds.
 
 ## Part 2: chat fine-tuning of Granite-4.0-H-1B-Base
 
@@ -346,7 +361,30 @@ not how good the answers are.
 
 ## Compute
 
-PENDING_COMPUTE
+Every result file records its GPU (`gpu` field). Training times exclude model loading and evaluation.
+
+| run | GPU | time |
+|---|---|---|
+| GPU test suite (34 tests) | L4, A100, T4, RTX 4090 | logs in `results/logs/01*_gpu_tests_*.log` |
+| Part 1 calibration, 1M tokens | L4 | 49 s |
+| Part 1 zero-shot, 4 variants x 2 samples of 2M tokens | L4 | 88 to 100 s per sample, 12.4 min in all |
+| recovery V4 seed 0 | L4 | 35.0 min (2.28 s/step) + 3.5 min evaluation |
+| recovery V2 seed 0 | L4 | 30.9 min (2.02 s/step) + 3.2 min evaluation |
+| recovery V3 seed 0 | A100-SXM4-40GB | 9.7 min (0.63 s/step) + 1.3 min evaluation |
+| recovery V1 seed 0 | RTX 4090 | 8.8 min (0.57 s/step) + 0.7 min evaluation |
+| recovery V4, V2, V3, V1 seed 1 | RTX 4090 | 10.0, 8.8, 9.1, 8.8 min + 0.7 min evaluation each |
+| SFT timing runs a, b (20 steps) | A100-SXM4-40GB | 1.3, 1.7 min |
+| SFT a (353 steps) | A100-SXM4-40GB | 20.2 min (3.13 s/step) |
+| SFT b (353 steps, split micro-batches) | RTX 4090 | 45.1 min (7.03 s/step) |
+| generation for evaluation: IFEval (541) + judge answers (100) + transcripts (10), per model | RTX 4090 | base 12.8, instruct 14.8, SFT a 15.0, SFT b 19.0 min (whole job) |
+| IFEval scoring | CPU | under a minute per model |
+| judge, 800 calls | OpenAI API | $0.49 |
+
+Peak memory in training: 11.5 GB for every recovery run, 15.2 GB for SFT a and 10.6 GB for SFT b under the
+16 GB cap. In all, about 4.6 GPU-hours of finished runs: about 1.5 on the L4, 0.6 on the A100 and 2.6 on
+the RTX 4090, against the 18 T4-hours the assignment plans for. The Colab runs used Colab Pro
+compute units, including the runtimes that were lost (see Failure cases). The Runpod RTX 4090 (secure
+cloud, $0.89/h) ran from 11:48 to 14:40 UTC, 2 h 52 min, about $2.55.
 
 ## Failure cases and negative results
 
@@ -387,7 +425,7 @@ Scored against [`PREDICTIONS.md`](PREDICTIONS.md), which was committed before an
 | every modified variant far worse, perplexity in the hundreds or more | V3 and V1 yes; V2 only 46.85 | half right |
 | caveat: if the calibration ratio of C is near 0, V1-V3 end up close together | C keeps 0.30 to 0.95 of its norm (median 0.74), and the three are far apart | did not happen |
 | Ukrainian bpb: same order, smaller relative differences | same order; the differences are larger: bpb ratio to V4 2.01 / 3.18 / 3.76 in Ukrainian against 1.66 / 2.35 / 2.54 in English | order right, size wrong |
-| after recovery: same order as Table 7 | V4 < V2 < V3 < V1 SEED1_ORDER | right |
+| after recovery: same order as Table 7 | V4 < V2 < V3 < V1, with both seeds | right |
 | after recovery: much smaller gaps than at zero-shot | perplexity ratio to V4 from 4.6 / 23 / 36 to 1.4 / 2.2 / 2.9 | right |
 | V4 changes little, may get slightly worse on English | 10.17 → 10.70 (+5%) | right |
 

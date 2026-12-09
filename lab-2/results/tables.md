@@ -17,18 +17,30 @@ Measured zero-shot order by English perplexity: V4 < V2 < V3 < V1 (pre-registere
 | variant | seed | trainable params | PPL en zero-shot | PPL en | bpb en | PPL uk | bpb uk | train tokens | s/step | train min | peak GB | skipped steps | GPU |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | V1 (S4: static Δ, B, C) | 0 | 127,365,888 | 362.18 | 30.70 | 1.2032 | 90.12 | 2.1357 | 30,146,560 | 0.57 | 8.8 | 11.5 | 2 | GeForce RTX 4090 |
+| V1 (S4: static Δ, B, C) | 1 | 127,365,888 | 362.18 | 30.67 | 1.2027 | 77.65 | 2.0651 | 30,146,560 | 0.57 | 8.8 | 11.5 | 2 | GeForce RTX 4090 |
+| V1 (S4: static Δ, B, C) mean ± sd | 2 seeds |  |  | 30.68 ± 0.03 |  | 83.89 ± 8.81 |  |  |  |  |  |  |  |
 | V2 (selective Δ) | 0 | 129,135,360 | 46.85 | 14.97 | 0.9507 | 20.79 | 1.4399 | 30,146,560 | 2.02 | 30.9 | 11.5 | 1 | L4 |
+| V2 (selective Δ) | 1 | 129,135,360 | 46.85 | 14.98 | 0.9510 | 20.02 | 1.4219 | 30,146,560 | 0.57 | 8.8 | 11.5 | 0 | GeForce RTX 4090 |
+| V2 (selective Δ) mean ± sd | 2 seeds |  |  | 14.97 ± 0.01 |  | 20.40 ± 0.55 |  |  |  |  |  |  |  |
 | V3 (selective B) | 0 | 127,365,888 | 234.98 | 23.15 | 1.1039 | 54.24 | 1.8948 | 30,146,560 | 0.63 | 9.7 | 11.5 | 0 | A100-SXM4-40GB |
+| V3 (selective B) | 1 | 127,365,888 | 234.98 | 23.16 | 1.1041 | 48.92 | 1.8458 | 30,146,560 | 0.60 | 9.1 | 11.5 | 2 | GeForce RTX 4090 |
+| V3 (selective B) mean ± sd | 2 seeds |  |  | 23.15 ± 0.01 |  | 51.58 ± 3.76 |  |  |  |  |  |  |  |
 | V4 (S6: unmodified) | 0 | 129,135,360 | 10.17 | 10.70 | 0.8327 | 10.62 | 1.1212 | 30,146,560 | 2.28 | 35.0 | 11.5 | 1 | L4 |
+| V4 (S6: unmodified) | 1 | 129,135,360 | 10.17 | 10.69 | 0.8324 | 10.44 | 1.1130 | 30,146,560 | 0.65 | 10.0 | 11.5 | 1 | GeForce RTX 4090 |
+| V4 (S6: unmodified) mean ± sd | 2 seeds |  |  | 10.69 ± 0.01 |  | 10.53 ± 0.13 |  |  |  |  |  |  |  |
 
 ### Part 1: kernel calls in the first optimizer step (24 layers x 4 micro-batches)
 
 | variant | seed | fused mixer calls | selective_scan fwd | selective_scan bwd | causal_conv1d fwd | causal_conv1d bwd | GPU |
 |---|---|---|---|---|---|---|---|
 | V1 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA GeForce RTX 4090 |
+| V1 | 1 | 96 | 96 | 96 | 192 | 96 | NVIDIA GeForce RTX 4090 |
 | V2 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA L4 |
+| V2 | 1 | 96 | 96 | 96 | 192 | 96 | NVIDIA GeForce RTX 4090 |
 | V3 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA A100-SXM4-40GB |
+| V3 | 1 | 96 | 96 | 96 | 192 | 96 | NVIDIA GeForce RTX 4090 |
 | V4 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA L4 |
+| V4 | 1 | 96 | 96 | 96 | 192 | 96 | NVIDIA GeForce RTX 4090 |
 
 ### Part 1: calibration (1M tokens): ||mean B_k|| / mean ||B_k|| per layer
 
