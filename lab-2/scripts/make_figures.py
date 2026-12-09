@@ -62,33 +62,38 @@ def recovery_curves():
 
 
 def zeroshot_vs_recovered():
+    """English perplexity (log scale) and Ukrainian bits per byte: the GPT-NeoX tokenizer splits Ukrainian into many
+    more tokens, so Ukrainian is compared in bits per byte only."""
     zs = load(R / "part1" / "zeroshot.json")
     base = load(R / "part1" / "baseline.json")
     if not zs:
         return
+    panels = ((("en", "perplexity"), "English (Pile test)", "perplexity (log scale)", True, "{:.1f}", "{:.0f}"),
+              (("uk", "bits_per_byte"), "Ukrainian (Kobza)", "bits per byte", False, "{:.2f}", "{:.2f}"))
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
-    for ax, lang, title in ((axes[0], "en", "English (Pile test)"), (axes[1], "uk", "Ukrainian (Kobza)")):
+    for ax, ((lang, key), title, xlabel, log, fmt_r, fmt_z) in zip(axes, panels):
         for i, v in enumerate(VARIANTS):
-            z = zs[v]["eval"][lang]["perplexity"]
+            z = zs[v]["eval"][lang][key]
             r = load(R / "part1" / "runs" / f"{v}_seed0" / "result.json")
             ax.scatter([z], [i], color=VCOLOR[v], s=60, marker="o", zorder=3, edgecolor=SURFACE, linewidth=2)
             if r:
-                rec = r["eval"][lang]["perplexity"]
+                rec = r["eval"][lang][key]
                 ax.annotate("", xy=(rec, i), xytext=(z, i), arrowprops=dict(arrowstyle="->", color=MUTED, lw=1.2))
                 ax.scatter([rec], [i], color=VCOLOR[v], s=60, marker="s", zorder=3, edgecolor=SURFACE, linewidth=2)
-                ax.annotate(f"{rec:.1f}", (rec, i), xytext=(0, 8), textcoords="offset points", ha="center", color=TEXT,
-                            fontsize=8)
-            ax.annotate(f"{z:.0f}", (z, i), xytext=(0, -14), textcoords="offset points", ha="center", color=MUTED,
+                ax.annotate(fmt_r.format(rec), (rec, i), xytext=(0, 8), textcoords="offset points", ha="center",
+                            color=TEXT, fontsize=8)
+            ax.annotate(fmt_z.format(z), (z, i), xytext=(0, -14), textcoords="offset points", ha="center", color=MUTED,
                         fontsize=8)
         if base:
-            ax.axvline(base["eval"][lang]["perplexity"], color=MUTED, linestyle=":", linewidth=1.2)
-        ax.set_xscale("log")
+            ax.axvline(base["eval"][lang][key], color=MUTED, linestyle=":", linewidth=1.2)
+        if log:
+            ax.set_xscale("log")
         ax.set_title(title)
-        ax.set_xlabel("perplexity (log scale)")
+        ax.set_xlabel(xlabel)
     axes[0].set_yticks(range(4), [VLABEL[v] for v in VARIANTS])
     axes[0].set_ylim(-0.7, 3.7)
-    fig.suptitle("Part 1: zero-shot (circle) and after recovery (square); dotted line = stock model", fontsize=10,
-                 color=MUTED)
+    fig.suptitle("Part 1: zero-shot (circle) and after recovery, seed 0 (square); dotted line = stock model",
+                 fontsize=10, color=MUTED)
     save(fig, "part1_zeroshot_vs_recovered.png")
 
 
