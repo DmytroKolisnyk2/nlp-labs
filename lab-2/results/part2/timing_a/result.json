@@ -8,18 +8,18 @@
   "trainable_pct": 0.3137
  },
  "data": {
-  "smol_conversations": 5000,
+  "smol_conversations": 12000,
   "everyday_conversations": 2260,
-  "tokens": 4406136,
-  "assistant_tokens": 3310175,
-  "micro_batches": 1251,
-  "optimizer_steps": 157,
+  "tokens": 9920909,
+  "assistant_tokens": 7602091,
+  "micro_batches": 2819,
+  "optimizer_steps": 353,
   "run_steps": 20,
-  "warmup": 5,
-  "padded_tokens": 4572022
+  "warmup": 11,
+  "padded_tokens": 10232872
  },
  "hyperparameters": {
-  "smol_conversations": 5000,
+  "smol_conversations": 12000,
   "max_batch_tokens": 4096,
   "grad_accum": 8,
   "lr": 0.0002,
@@ -31,13 +31,14 @@
   ],
   "weight_decay": 0.0,
   "grad_clip": 1.0,
+  "memory_cap_gb": 16,
   "gradient_checkpointing": false,
   "lora_r": 16,
   "lora_alpha": 32,
   "lora_dropout": 0.05,
   "seed": 0,
   "val_points": 10,
-  "val_batch_tokens": 16384,
+  "val_batch_tokens": 8192,
   "log_every": 10,
   "configs": {
    "a": {
@@ -49,31 +50,27 @@
   }
  },
  "steps_done": 20,
- "sec_per_step_median": 3.1982903480529785,
- "sec_per_step_mean": 3.6831575367185803,
- "first_step_sec": 102.74518418312073,
- "train_seconds": 181.0,
- "tokens_per_sec": 3266.6858347668635,
- "padded_tokens_per_sec": 3388.255649507818,
+ "sec_per_step_median": 3.1212669610977173,
+ "sec_per_step_mean": 3.1470434400770397,
+ "first_step_sec": 18.295506715774536,
+ "train_seconds": 78.7,
+ "tokens_per_sec": 9071.33613897304,
+ "tokens_per_sec_all_steps": 7254.252406666227,
+ "padded_tokens_per_sec_all_steps": 7470.299444277131,
  "skipped_steps": 2,
  "peak_memory": {
-  "max_allocated_gb": 14.93,
-  "max_reserved_gb": 15.84
+  "train_max_allocated_gb": 15.1,
+  "max_reserved_gb": 15.33,
+  "cap_gb": 16
  },
  "val_curve": [
   {
-   "loss": 1.1261859002065076,
+   "loss": 1.1261627138667125,
    "tokens": 199463,
    "conversations": 419,
    "step": 0,
-   "seconds": 50.5
-  },
-  {
-   "loss": 0.9075418775045764,
-   "tokens": 199463,
-   "conversations": 419,
-   "step": 15,
-   "seconds": 8.7
+   "seconds": 20.9,
+   "peak_gb": 8.14
   }
  ],
  "adapter_grad_check": {

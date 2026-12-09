@@ -1,0 +1,98 @@
+[
+ {
+  "loss": 1.1261627138667125,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 0,
+  "seconds": 20.1,
+  "peak_gb": 8.14
+ },
+ {
+  "loss": 0.8535196003650172,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 35,
+  "seconds": 10.3,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8354271446341973,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 70,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8263116630200428,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 105,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8214651324003925,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 140,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8181171732509258,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 175,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8154408560985269,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 210,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8139735008749959,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 245,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8129568691650215,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 280,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8119740607994134,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 315,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8113169099969698,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 350,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ },
+ {
+  "loss": 0.8113128294453518,
+  "tokens": 199463,
+  "conversations": 419,
+  "step": 353,
+  "seconds": 8.8,
+  "peak_gb": 8.18
+ }
+]

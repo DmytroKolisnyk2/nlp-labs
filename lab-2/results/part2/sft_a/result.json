@@ -1,0 +1,217 @@
+{
+ "lora": "a",
+ "target_modules": ".*\\.mamba\\.in_proj",
+ "n_target_modules": 36,
+ "params": {
+  "total": 1466137152,
+  "trainable": 4598784,
+  "trainable_pct": 0.3137
+ },
+ "data": {
+  "smol_conversations": 12000,
+  "everyday_conversations": 2260,
+  "tokens": 9920909,
+  "assistant_tokens": 7602091,
+  "micro_batches": 2819,
+  "optimizer_steps": 353,
+  "run_steps": 353,
+  "warmup": 11,
+  "padded_tokens": 10232872
+ },
+ "hyperparameters": {
+  "smol_conversations": 12000,
+  "max_batch_tokens": 4096,
+  "grad_accum": 8,
+  "lr": 0.0002,
+  "warmup_ratio": 0.03,
+  "min_lr_ratio": 0.1,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "weight_decay": 0.0,
+  "grad_clip": 1.0,
+  "memory_cap_gb": 16,
+  "gradient_checkpointing": false,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "seed": 0,
+  "val_points": 10,
+  "val_batch_tokens": 8192,
+  "log_every": 10,
+  "configs": {
+   "a": {
+    "target_modules": ".*\\.mamba\\.in_proj"
+   },
+   "b": {
+    "target_modules": ".*\\.(mamba\\.in_proj|shared_mlp\\.(input_linear|output_linear)|self_attn\\.(q_proj|k_proj|v_proj|o_proj))"
+   }
+  }
+ },
+ "steps_done": 353,
+ "sec_per_step_median": 3.133410692214966,
+ "sec_per_step_mean": 3.1342012141844484,
+ "first_step_sec": 19.00113558769226,
+ "train_seconds": 1212.3,
+ "tokens_per_sec": 8966.077194186246,
+ "tokens_per_sec_all_steps": 8837.80140746472,
+ "padded_tokens_per_sec_all_steps": 9115.70608741662,
+ "skipped_steps": 5,
+ "peak_memory": {
+  "train_max_allocated_gb": 15.21,
+  "max_reserved_gb": 15.39,
+  "cap_gb": 16
+ },
+ "val_curve": [
+  {
+   "loss": 1.1261627138667125,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 0,
+   "seconds": 20.1,
+   "peak_gb": 8.14
+  },
+  {
+   "loss": 0.8535196003650172,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 35,
+   "seconds": 10.3,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8354271446341973,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 70,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8263116630200428,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 105,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8214651324003925,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 140,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8181171732509258,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 175,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8154408560985269,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 210,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8139735008749959,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 245,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8129568691650215,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 280,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8119740607994134,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 315,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8113169099969698,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 350,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  },
+  {
+   "loss": 0.8113128294453518,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 353,
+   "seconds": 8.8,
+   "peak_gb": 8.18
+  }
+ ],
+ "adapter_grad_check": {
+  "passed_at_step": 4,
+  "history": [
+   {
+    "step": 1,
+    "lora_A_nonzero": 0,
+    "lora_B_nonzero": 26,
+    "modules": 36
+   },
+   {
+    "step": 2,
+    "lora_A_nonzero": 0,
+    "lora_B_nonzero": 26,
+    "modules": 36
+   },
+   {
+    "step": 3,
+    "lora_A_nonzero": 0,
+    "lora_B_nonzero": 36,
+    "modules": 36
+   },
+   {
+    "step": 4,
+    "lora_A_nonzero": 36,
+    "lora_B_nonzero": 36,
+    "modules": 36
+   }
+  ]
+ },
+ "kernels": {
+  "torch": "2.10.0+cu128",
+  "torch_cuda": "12.8",
+  "cuda_available": true,
+  "device": "NVIDIA A100-SXM4-40GB",
+  "kernels_available": true,
+  "kernels_error": null,
+  "mamba_ssm": "2.3.2.post1",
+  "causal_conv1d": "1.7.0",
+  "triton": "3.6.0",
+  "transformers": "5.27.0"
+ },
+ "gpu": {
+  "device": "NVIDIA A100-SXM4-40GB",
+  "memory_gb": 39.5,
+  "capability": "8.0",
+  "driver": "580.82.07"
+ },
+ "git": "",
+ "argv": [
+  "scripts/part2_sft.py",
+  "--lora",
+  "a"
+ ]
+}

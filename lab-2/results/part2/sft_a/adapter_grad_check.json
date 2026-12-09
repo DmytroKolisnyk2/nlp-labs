@@ -1,0 +1,29 @@
+{
+ "passed_at_step": 4,
+ "history": [
+  {
+   "step": 1,
+   "lora_A_nonzero": 0,
+   "lora_B_nonzero": 26,
+   "modules": 36
+  },
+  {
+   "step": 2,
+   "lora_A_nonzero": 0,
+   "lora_B_nonzero": 26,
+   "modules": 36
+  },
+  {
+   "step": 3,
+   "lora_A_nonzero": 0,
+   "lora_B_nonzero": 36,
+   "modules": 36
+  },
+  {
+   "step": 4,
+   "lora_A_nonzero": 36,
+   "lora_B_nonzero": 36,
+   "modules": 36
+  }
+ ]
+}

@@ -1,0 +1,8 @@
++ cd /content/lab-2
++ uv run --frozen python scripts/part2_sft.py --lora a --steps 20 --out results/part2/timing_a
+val {'loss': 1.1261627138667125, 'tokens': 199463, 'conversations': 419, 'step': 0, 'seconds': 20.9, 'peak_gb': 8.14}
+kernel evidence, one micro-batch: {'gated_rmsnorm_triton_fwd': 36, 'ssd_chunk_scan_fwd': 36, 'ssd_chunk_scan_bwd_dx': 36, 'causal_conv1d_fwd': 72, 'causal_conv1d_bwd': 36, 'mamba2_layers': 36, 'fused_training_path': True}
+{"sec_per_step_median": 3.1212669610977173, "tokens_per_sec": 9071.33613897304, "skipped_steps": 2, "peak_memory": {"train_max_allocated_gb": 15.1, "max_reserved_gb": 15.33, "cap_gb": 16}, "train_seconds": 78.7}
++ uv run --frozen python scripts/part2_sft.py --lora b --steps 20 --out results/part2/timing_b
+val {'loss': 1.1261627138667125, 'tokens': 199463, 'conversations': 419, 'step': 0, 'seconds': 20.4, 'peak_gb': 8.19}
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.39 GiB. GPU 0 has a total capacity of 39.49 GiB of which 23.24 GiB is free. Including non-PyTorch memory, this process has 16.24 GiB memory in use. 16.00 GiB allowed; Of the allocated memory 14.62 GiB is allocated by PyTorch, and 434.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
