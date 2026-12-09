@@ -1,0 +1,60 @@
+WARNING  transformers.integrations.hub_kernels:logging.py:340 `mamba_split_conv1d_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+WARNING  transformers.integrations.hub_kernels:logging.py:340 `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+WARNING  transformers.integrations.hub_kernels:logging.py:340 `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+_____________________ test_v4_reproduces_stock_logits_cpu ______________________
+----------------------------- Captured stderr call -----------------------------
+[transformers] `selective_scan_fn` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+------------------------------ Captured log call -------------------------------
+WARNING  transformers.integrations.hub_kernels:logging.py:340 `selective_scan_fn` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+_____________________ test_v4_reproduces_stock_logits_gpu ______________________
+---------------------------- Captured stderr setup -----------------------------
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]Loading weights: 100%|██████████| 242/242 [00:00<00:00, 3454.50it/s]
+______________________ test_train_and_eval_mode_agree[V1] ______________________
+----------------------------- Captured stderr call -----------------------------
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:05,  3.24it/s]Fetching 20 files:  45%|████▌     | 9/20 [00:00<00:00, 17.72it/s]Fetching 20 files:  70%|███████   | 14/20 [00:00<00:00, 23.18it/s]Fetching 20 files:  90%|█████████ | 18/20 [00:00<00:00, 24.33it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 21.55it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:   2%|▏         | 1/43 [00:00<00:14,  3.00it/s]Fetching 43 files:  21%|██        | 9/43 [00:00<00:01, 17.29it/s]Fetching 43 files:  28%|██▊       | 12/43 [00:00<00:01, 19.40it/s]Fetching 43 files:  37%|███▋      | 16/43 [00:00<00:01, 20.24it/s]Fetching 43 files:  47%|████▋     | 20/43 [00:01<00:00, 23.77it/s]Fetching 43 files:  53%|█████▎    | 23/43 [00:01<00:00, 21.43it/s]Fetching 43 files:  60%|██████    | 26/43 [00:01<00:00, 21.77it/s]Fetching 43 files:  70%|██████▉   | 30/43 [00:01<00:00, 22.89it/s]Fetching 43 files:  77%|███████▋  | 33/43 [00:01<00:00, 23.21it/s]Fetching 43 files:  88%|████████▊ | 38/43 [00:01<00:00, 24.38it/s]Fetching 43 files:  95%|█████████▌| 41/43 [00:01<00:00, 24.73it/s]Fetching 43 files: 100%|██████████| 43/43 [00:05<00:00,  8.49it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 509.03it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 523.72it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 533.63it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 454.03it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 498.59it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:  88%|████████▊ | 38/43 [00:00<00:00, 377.31it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 392.44it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 365.41it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 443.85it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  6.90it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.75it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.86it/s]
+=========================== short test summary info ============================
+PASSED tests/test_chat.py::test_segments_match_template
+PASSED tests/test_chat.py::test_label_mask_is_assistant_content_and_eot
+PASSED tests/test_chat.py::test_token_budget_batches_are_deterministic_and_bounded
+PASSED tests/test_chat.py::test_split_batch_keeps_the_conversations_under_the_budget
+PASSED tests/test_chat.py::test_collate_pads_right_with_ignored_labels
+PASSED tests/test_chat.py::test_lr_schedule
+PASSED tests/test_chat.py::test_lora_targets_and_every_adapter_gets_gradient[.*\\.mamba\\.in_proj-2]
+PASSED tests/test_chat.py::test_lora_targets_and_every_adapter_gets_gradient[regex1-12]
+PASSED tests/test_chat.py::test_split_micro_batch_gives_the_same_gradient
+PASSED tests/test_chat.py::test_assistant_loss_equals_full_logits_loss
+PASSED tests/test_chat.py::test_right_padding_does_not_change_the_loss_of_a_sequence
+PASSED tests/test_chat.py::test_left_padded_batched_generation_equals_single
+PASSED tests/test_selection.py::test_v4_reproduces_stock_logits_cpu
+PASSED tests/test_selection.py::test_static_quantities_do_not_depend_on_input[V1]
+PASSED tests/test_selection.py::test_static_quantities_do_not_depend_on_input[V2]
+PASSED tests/test_selection.py::test_static_quantities_do_not_depend_on_input[V3]
+PASSED tests/test_selection.py::test_parameters_of_variant[V1]
+PASSED tests/test_selection.py::test_parameters_of_variant[V2]
+PASSED tests/test_selection.py::test_parameters_of_variant[V3]
+PASSED tests/test_selection.py::test_parameters_of_variant[V4]
+PASSED tests/test_selection.py::test_calibration_matches_manual_computation
+PASSED tests/test_selection.py::test_calibration_excludes_padding
+PASSED tests/test_selection.py::test_static_ssm_is_a_convolution
+PASSED tests/test_selection.py::test_token_byte_lengths_are_exact
+PASSED tests/test_selection.py::test_v4_reproduces_stock_logits_gpu
+PASSED tests/test_selection.py::test_train_and_eval_mode_agree[V1]
+PASSED tests/test_selection.py::test_train_and_eval_mode_agree[V2]
+PASSED tests/test_selection.py::test_train_and_eval_mode_agree[V3]
+PASSED tests/test_selection.py::test_train_and_eval_mode_agree[V4]
+PASSED tests/test_selection.py::test_static_quantities_do_not_depend_on_input_gpu
+PASSED tests/test_selection.py::test_backward_is_finite_and_repeatable[V1]
+PASSED tests/test_selection.py::test_backward_is_finite_and_repeatable[V3]
+PASSED tests/test_selection.py::test_backward_is_finite_and_repeatable[V4]
+PASSED tests/test_selection.py::test_kernel_scan_matches_torch_reference_with_static_B_C
+34 passed, 434 warnings in 48.63s
