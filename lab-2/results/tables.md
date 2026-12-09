@@ -43,7 +43,9 @@ Measured zero-shot order by English perplexity: V4 < V2 < V3 < V1 (pre-registere
 |---|---|---|---|---|---|---|---|---|---|
 | Granite-4.0-H-1B-Base |  |  |  |  | n/a | n/a | n/a | n/a | n/a |
 | SFT a (in_proj) |  |  |  |  | 4,598,784 | n/a | n/a | 3.13 (A100-SXM4-40GB) | 15.2 |
-| SFT b (in_proj + MLP + attention) |  |  |  |  | n/a | n/a | n/a | n/a | n/a |
+| SFT b (in_proj + MLP + attention) |  |  |  |  | 15,084,544 | n/a | n/a | 7.03 (GeForce RTX 4090) | 10.6 |
 | Granite-4.0-H-1B (official instruct) |  |  |  |  | n/a | n/a | n/a | n/a | n/a |
 
 **SFT a (in_proj)**: 36 target modules, 4,598,784 trainable of 1,466,137,152 (0.3137%), 353 steps, 9,920,909 tokens (7,602,091 assistant), 20.2 min, 8966 tokens/s, skipped steps 5, all adapters had non-zero gradients at step 4; kernels in micro-batch 1 of step 0: {'gated_rmsnorm_triton_fwd': 36, 'ssd_chunk_scan_fwd': 36, 'ssd_chunk_scan_bwd_dx': 36, 'causal_conv1d_fwd': 72, 'causal_conv1d_bwd': 36, 'mamba2_layers': 36, 'fused_training_path': True}.
+
+**SFT b (in_proj + MLP + attention)**: 132 target modules, 15,084,544 trainable of 1,476,622,912 (1.0216%), 353 steps, 9,920,909 tokens (7,602,091 assistant), 45.1 min, 4004 tokens/s, skipped steps 3, all adapters had non-zero gradients at step 4; kernels in micro-batch 1 of step 0: {'gated_rmsnorm_triton_fwd': 36, 'ssd_chunk_scan_fwd': 36, 'ssd_chunk_scan_bwd_dx': 36, 'causal_conv1d_fwd': 72, 'causal_conv1d_bwd': 36, 'mamba2_layers': 36, 'fused_training_path': True}.

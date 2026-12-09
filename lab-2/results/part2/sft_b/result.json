@@ -1,0 +1,218 @@
+{
+ "lora": "b",
+ "target_modules": ".*\\.(mamba\\.in_proj|shared_mlp\\.(input_linear|output_linear)|self_attn\\.(q_proj|k_proj|v_proj|o_proj))",
+ "n_target_modules": 132,
+ "params": {
+  "total": 1476622912,
+  "trainable": 15084544,
+  "trainable_pct": 1.0216
+ },
+ "data": {
+  "smol_conversations": 12000,
+  "everyday_conversations": 2260,
+  "tokens": 9920909,
+  "assistant_tokens": 7602091,
+  "micro_batches": 2819,
+  "optimizer_steps": 353,
+  "run_steps": 353,
+  "warmup": 11,
+  "padded_tokens": 10232872
+ },
+ "hyperparameters": {
+  "smol_conversations": 12000,
+  "max_batch_tokens": 4096,
+  "grad_accum": 8,
+  "lr": 0.0002,
+  "warmup_ratio": 0.03,
+  "min_lr_ratio": 0.1,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "weight_decay": 0.0,
+  "grad_clip": 1.0,
+  "memory_cap_gb": 16,
+  "gradient_checkpointing": false,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "seed": 0,
+  "val_points": 10,
+  "val_batch_tokens": 8192,
+  "log_every": 10,
+  "configs": {
+   "a": {
+    "target_modules": ".*\\.mamba\\.in_proj"
+   },
+   "b": {
+    "target_modules": ".*\\.(mamba\\.in_proj|shared_mlp\\.(input_linear|output_linear)|self_attn\\.(q_proj|k_proj|v_proj|o_proj))",
+    "split_tokens": 2048
+   }
+  }
+ },
+ "steps_done": 353,
+ "sec_per_step_median": 7.029621601104736,
+ "sec_per_step_mean": 7.01900172301507,
+ "first_step_sec": 106.62401580810547,
+ "train_seconds": 2707.5,
+ "tokens_per_sec": 4003.630592701835,
+ "tokens_per_sec_all_steps": 3847.337639841233,
+ "padded_tokens_per_sec_all_steps": 3886.1270390875598,
+ "skipped_steps": 3,
+ "peak_memory": {
+  "train_max_allocated_gb": 10.58,
+  "max_reserved_gb": 11.06,
+  "cap_gb": 16
+ },
+ "val_curve": [
+  {
+   "loss": 1.1261467548791357,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 0,
+   "seconds": 64.4,
+   "peak_gb": 8.19
+  },
+  {
+   "loss": 0.8375883358450741,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 35,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.8219898655887885,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 70,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.8131833278841727,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 105,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.8081731045758251,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 140,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.8047220590385772,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 175,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.8013905532154616,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 210,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.7991168098172206,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 245,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.7976814625320744,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 280,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.7962797923245447,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 315,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.7954723494533507,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 350,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  },
+  {
+   "loss": 0.7955268810941949,
+   "tokens": 199463,
+   "conversations": 419,
+   "step": 353,
+   "seconds": 12.9,
+   "peak_gb": 8.32
+  }
+ ],
+ "adapter_grad_check": {
+  "passed_at_step": 4,
+  "history": [
+   {
+    "step": 1,
+    "lora_A_nonzero": 0,
+    "lora_B_nonzero": 98,
+    "modules": 132
+   },
+   {
+    "step": 2,
+    "lora_A_nonzero": 0,
+    "lora_B_nonzero": 98,
+    "modules": 132
+   },
+   {
+    "step": 3,
+    "lora_A_nonzero": 0,
+    "lora_B_nonzero": 132,
+    "modules": 132
+   },
+   {
+    "step": 4,
+    "lora_A_nonzero": 132,
+    "lora_B_nonzero": 132,
+    "modules": 132
+   }
+  ]
+ },
+ "kernels": {
+  "torch": "2.10.0+cu128",
+  "torch_cuda": "12.8",
+  "cuda_available": true,
+  "device": "NVIDIA GeForce RTX 4090",
+  "kernels_available": true,
+  "kernels_error": null,
+  "mamba_ssm": "2.3.2.post1",
+  "causal_conv1d": "1.7.0",
+  "triton": "3.6.0",
+  "transformers": "5.27.0"
+ },
+ "gpu": {
+  "device": "NVIDIA GeForce RTX 4090",
+  "memory_gb": 23.5,
+  "capability": "8.9",
+  "driver": "595.112.07"
+ },
+ "git": "",
+ "argv": [
+  "scripts/part2_sft.py",
+  "--lora",
+  "b"
+ ]
+}
