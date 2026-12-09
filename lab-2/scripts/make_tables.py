@@ -63,7 +63,7 @@ def part1() -> list[str]:
             rows.append([VLABEL[v], s, f"{r['params']['trainable']:,}", f"{z:.2f}" if z else "n/a",
                          f"{e['en']['perplexity']:.2f}", f"{e['en']['bits_per_byte']:.4f}", f"{e['uk']['perplexity']:.2f}",
                          f"{e['uk']['bits_per_byte']:.4f}", f"{r['train_tokens']:,}", f"{r['sec_per_step']:.2f}",
-                         f"{r['train_seconds'] / 60:.1f}", f"{r['peak_memory_gb']:.1f}", r["skipped_steps"]])
+                         f"{r['train_seconds'] / 60:.1f}", f"{r['peak_memory_gb']:.1f}", r["skipped_steps"], r["gpu"]["device"].replace("NVIDIA ", "")])
         if len(rs) > 1:
             en = [r["eval"]["en"]["perplexity"] for r in rs.values()]
             uk = [r["eval"]["uk"]["perplexity"] for r in rs.values()]
@@ -72,7 +72,7 @@ def part1() -> list[str]:
     if rows:
         out += ["### Part 1: after recovery training (30M tokens of the Pile train split)", "",
                 md(["variant", "seed", "trainable params", "PPL en zero-shot", "PPL en", "bpb en", "PPL uk", "bpb uk",
-                    "train tokens", "s/step", "train min", "peak GB", "skipped steps"], rows), ""]
+                    "train tokens", "s/step", "train min", "peak GB", "skipped steps", "GPU"], rows), ""]
         ev = []
         for v in VARIANTS:
             for s, r in sorted(runs(v).items()):
@@ -109,8 +109,8 @@ def part2() -> list[str]:
             MLABEL[m], f"{val['loss']:.4f}" if val else "", f"{ife['prompt_level_strict_acc']:.3f}" if ife else "",
             f"{ife['inst_level_strict_acc']:.3f}" if ife else "", f"{ife['finished_share']:.3f}" if ife else "",
             f"{sft['params']['trainable']:,}" if sft else "n/a", wtl("base"), wtl("instruct"),
-            f"{sft['sec_per_step_median']:.2f}" if sft else "n/a",
-            f"{sft['peak_memory']['max_allocated_gb']:.1f}" if sft else "n/a",
+            f"{sft['sec_per_step_median']:.2f} ({sft['gpu']['device'].replace('NVIDIA ', '')})" if sft else "n/a",
+            f"{sft['peak_memory']['train_max_allocated_gb']:.1f}" if sft else "n/a",
         ])
     out += ["### Part 2: chat models", "",
             md(["model", "val loss (assistant tokens)", "IFEval prompt strict", "IFEval inst strict", "stops before limit",

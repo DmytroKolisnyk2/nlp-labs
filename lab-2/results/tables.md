@@ -14,16 +14,18 @@ Measured zero-shot order by English perplexity: V4 < V2 < V3 < V1 (pre-registere
 
 ### Part 1: after recovery training (30M tokens of the Pile train split)
 
-| variant | seed | trainable params | PPL en zero-shot | PPL en | bpb en | PPL uk | bpb uk | train tokens | s/step | train min | peak GB | skipped steps |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| V2 (selective Δ) | 0 | 129,135,360 | 46.85 | 14.97 | 0.9507 | 20.79 | 1.4399 | 30,146,560 | 2.02 | 30.9 | 11.5 | 1 |
-| V3 (selective B) | 0 | 127,365,888 | 234.98 | 23.15 | 1.1039 | 54.24 | 1.8948 | 30,146,560 | 0.63 | 9.7 | 11.5 | 0 |
-| V4 (S6: unmodified) | 0 | 129,135,360 | 10.17 | 10.70 | 0.8327 | 10.62 | 1.1212 | 30,146,560 | 2.28 | 35.0 | 11.5 | 1 |
+| variant | seed | trainable params | PPL en zero-shot | PPL en | bpb en | PPL uk | bpb uk | train tokens | s/step | train min | peak GB | skipped steps | GPU |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| V1 (S4: static Δ, B, C) | 0 | 127,365,888 | 362.18 | 30.70 | 1.2032 | 90.12 | 2.1357 | 30,146,560 | 0.57 | 8.8 | 11.5 | 2 | GeForce RTX 4090 |
+| V2 (selective Δ) | 0 | 129,135,360 | 46.85 | 14.97 | 0.9507 | 20.79 | 1.4399 | 30,146,560 | 2.02 | 30.9 | 11.5 | 1 | L4 |
+| V3 (selective B) | 0 | 127,365,888 | 234.98 | 23.15 | 1.1039 | 54.24 | 1.8948 | 30,146,560 | 0.63 | 9.7 | 11.5 | 0 | A100-SXM4-40GB |
+| V4 (S6: unmodified) | 0 | 129,135,360 | 10.17 | 10.70 | 0.8327 | 10.62 | 1.1212 | 30,146,560 | 2.28 | 35.0 | 11.5 | 1 | L4 |
 
 ### Part 1: kernel calls in the first optimizer step (24 layers x 4 micro-batches)
 
 | variant | seed | fused mixer calls | selective_scan fwd | selective_scan bwd | causal_conv1d fwd | causal_conv1d bwd | GPU |
 |---|---|---|---|---|---|---|---|
+| V1 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA GeForce RTX 4090 |
 | V2 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA L4 |
 | V3 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA A100-SXM4-40GB |
 | V4 | 0 | 96 | 96 | 96 | 192 | 96 | NVIDIA L4 |
@@ -40,6 +42,8 @@ Measured zero-shot order by English perplexity: V4 < V2 < V3 < V1 (pre-registere
 | model | val loss (assistant tokens) | IFEval prompt strict | IFEval inst strict | stops before limit | trainable params | judge W/T/L vs base | judge W/T/L vs instruct | s/step | peak train GB |
 |---|---|---|---|---|---|---|---|---|---|
 | Granite-4.0-H-1B-Base |  |  |  |  | n/a | n/a | n/a | n/a | n/a |
-| SFT a (in_proj) |  |  |  |  | n/a | n/a | n/a | n/a | n/a |
+| SFT a (in_proj) |  |  |  |  | 4,598,784 | n/a | n/a | 3.13 (A100-SXM4-40GB) | 15.2 |
 | SFT b (in_proj + MLP + attention) |  |  |  |  | n/a | n/a | n/a | n/a | n/a |
 | Granite-4.0-H-1B (official instruct) |  |  |  |  | n/a | n/a | n/a | n/a | n/a |
+
+**SFT a (in_proj)**: 36 target modules, 4,598,784 trainable of 1,466,137,152 (0.3137%), 353 steps, 9,920,909 tokens (7,602,091 assistant), 20.2 min, 8966 tokens/s, skipped steps 5, all adapters had non-zero gradients at step 4; kernels in micro-batch 1 of step 0: {'gated_rmsnorm_triton_fwd': 36, 'ssd_chunk_scan_fwd': 36, 'ssd_chunk_scan_bwd_dx': 36, 'causal_conv1d_fwd': 72, 'causal_conv1d_bwd': 36, 'mamba2_layers': 36, 'fused_training_path': True}.
