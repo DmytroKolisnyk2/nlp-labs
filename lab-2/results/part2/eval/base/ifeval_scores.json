@@ -1,0 +1,11 @@
+{
+ "model": "base",
+ "prompts": 541,
+ "prompt_level_strict_acc": 0.11829944547134935,
+ "inst_level_strict_acc": 0.20863309352517986,
+ "prompt_level_loose_acc": 0.14602587800369685,
+ "inst_level_loose_acc": 0.23381294964028776,
+ "finished_share": 0.5360443622920518,
+ "mean_new_tokens": 612.4787430683919,
+ "empty_answers": 199
+}

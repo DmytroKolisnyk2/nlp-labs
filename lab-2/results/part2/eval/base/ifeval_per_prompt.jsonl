@@ -1,0 +1,541 @@
+{"key": 1000, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, false], "finished": false, "new_tokens": 1280}
+{"key": 1001, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1005, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 45}
+{"key": 1012, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1019, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 102, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1021, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 43}
+{"key": 1040, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, true, false], "finished": false, "new_tokens": 1280}
+{"key": 1051, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1069, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, true], "finished": false, "new_tokens": 1280}
+{"key": 1072, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 1075, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1082, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 36}
+{"key": 1087, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 512}
+{"key": 1092, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 18}
+{"key": 1094, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1098, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1107, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 719}
+{"key": 1108, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1122, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": true, "new_tokens": 63}
+{"key": 1127, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1128, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1129, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 1130, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1131, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1132, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 1137, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": true, "new_tokens": 65}
+{"key": 1139, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": true, "new_tokens": 66}
+{"key": 1147, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1148, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1153, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1154, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 29}
+{"key": 1162, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1174, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true, false], "finished": true, "new_tokens": 46}
+{"key": 1180, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1187, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1203, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1216, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1217, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 48}
+{"key": 1219, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 122, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 1220, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1233, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1236, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1237, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": true, "new_tokens": 194}
+{"key": 1242, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 1246, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 28}
+{"key": 1248, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1251, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1258, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1259, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 22}
+{"key": 1262, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 1265, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 1268, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 127, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 1281, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1286, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1287, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 13, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1300, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, true], "finished": false, "new_tokens": 1280}
+{"key": 1305, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 1307, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1314, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1322, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1325, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 56}
+{"key": 1332, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1342, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, false], "finished": false, "new_tokens": 1280}
+{"key": 1348, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, true], "finished": true, "new_tokens": 459}
+{"key": 136, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1361, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1367, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 72}
+{"key": 1372, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1375, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1377, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1379, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true, false], "finished": false, "new_tokens": 1280}
+{"key": 1381, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 70}
+{"key": 1389, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 1392, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true, false], "finished": false, "new_tokens": 1280}
+{"key": 1393, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 18}
+{"key": 1402, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 1418, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, true, false], "finished": true, "new_tokens": 46}
+{"key": 142, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, true], "finished": true, "new_tokens": 40}
+{"key": 143, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1436, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1446, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 39}
+{"key": 1466, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 1476, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 1477, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 39}
+{"key": 1480, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 1481, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1498, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1508, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": true, "new_tokens": 31}
+{"key": 1512, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1516, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 1518, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 152, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1531, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1535, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": true, "new_tokens": 40}
+{"key": 1537, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1546, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 1548, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1551, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1561, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1566, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1571, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 1580, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1582, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, true], "finished": false, "new_tokens": 1280}
+{"key": 1591, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1592, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1593, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 16, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1601, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 1609, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1619, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 1620, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1627, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true, false], "finished": false, "new_tokens": 1280}
+{"key": 1629, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 163, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 1634, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 164, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 25}
+{"key": 1643, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 543}
+{"key": 1644, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1645, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1646, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 1653, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1656, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1658, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1659, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1667, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 167, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 1670, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 1675, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 168, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 1686, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1691, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1705, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": true, "new_tokens": 320}
+{"key": 1713, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 45}
+{"key": 1730, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1733, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1738, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 1739, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 1746, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 54}
+{"key": 1759, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1773, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1776, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1779, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1781, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 179, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1793, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1800, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1802, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 181, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 5}
+{"key": 1813, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1823, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1825, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, false], "finished": false, "new_tokens": 1280}
+{"key": 1834, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1837, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 1843, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1845, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1857, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1858, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1879, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1880, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 1883, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1886, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 1893, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1897, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 19, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1902, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1906, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 1908, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 1922, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1927, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1928, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true, true], "finished": false, "new_tokens": 1280}
+{"key": 1934, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 1936, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": true, "new_tokens": 252}
+{"key": 1939, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1943, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 1944, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 1954, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1964, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 29}
+{"key": 1967, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 1980, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, true], "finished": false, "new_tokens": 1280}
+{"key": 1996, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 1999, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 201, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2010, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2015, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 202, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2023, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2028, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2034, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2035, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 39}
+{"key": 2041, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 2063, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 2069, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2070, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2071, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2078, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2084, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 209, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 23}
+{"key": 2097, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 32}
+{"key": 2100, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2107, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2118, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 40}
+{"key": 2136, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2139, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2142, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2143, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2162, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 2164, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2169, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 218, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2180, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 219, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2192, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2195, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2207, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2209, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 40}
+{"key": 2215, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2216, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true, false], "finished": false, "new_tokens": 1280}
+{"key": 2225, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2229, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2230, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 2239, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2243, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2245, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2246, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, false], "finished": false, "new_tokens": 1280}
+{"key": 2247, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2250, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2253, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2265, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2266, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 23}
+{"key": 2268, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 227, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2273, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2275, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 2284, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 2292, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2299, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2303, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 2304, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2305, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2309, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2311, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2314, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2323, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 27}
+{"key": 2324, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2328, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 22}
+{"key": 2337, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 333}
+{"key": 2341, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2350, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2355, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2357, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2359, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2362, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 29}
+{"key": 2372, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2374, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 33}
+{"key": 2380, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 2381, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2383, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2386, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2391, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 2392, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2395, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2396, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 24}
+{"key": 2398, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 24, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 240, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2404, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2416, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, true, false], "finished": false, "new_tokens": 1280}
+{"key": 2417, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2422, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2432, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2436, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 2439, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, false], "finished": false, "new_tokens": 1280}
+{"key": 2441, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2447, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2449, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 2457, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 181}
+{"key": 2464, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2465, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2467, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 247, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2471, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 61}
+{"key": 2475, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2482, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2485, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2497, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2505, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 251, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2515, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2517, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2531, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2532, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 24}
+{"key": 2534, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2549, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 2563, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2567, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2571, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true, true], "finished": false, "new_tokens": 1280}
+{"key": 2577, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 2583, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2585, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 176}
+{"key": 2589, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2590, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2591, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2596, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 260, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": true, "new_tokens": 49}
+{"key": 2602, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 37}
+{"key": 2605, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 2616, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2617, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 34}
+{"key": 2622, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2628, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 49}
+{"key": 2637, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2649, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 2653, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2662, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2667, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2674, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2677, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2683, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 2685, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2691, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2704, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, true, false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true, true], "finished": true, "new_tokens": 84}
+{"key": 2713, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2716, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2724, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2728, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2736, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2739, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": true, "new_tokens": 83}
+{"key": 2749, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 25}
+{"key": 2751, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 2752, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2759, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 46}
+{"key": 2765, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 2768, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 33}
+{"key": 2779, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2780, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2785, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2787, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 279, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true, true], "finished": true, "new_tokens": 87}
+{"key": 2790, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 49}
+{"key": 2798, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 17}
+{"key": 2801, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2807, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 281, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2811, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2817, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2820, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2825, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2828, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 2829, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2832, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2844, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2849, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 33}
+{"key": 2853, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2857, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2859, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 286, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2870, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2871, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 288, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2880, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2887, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": true, "new_tokens": 256}
+{"key": 2889, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2904, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 23}
+{"key": 2905, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2908, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2909, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 2912, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 2918, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 292, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2921, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2925, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2929, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 94}
+{"key": 2941, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2943, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 295, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2957, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 296, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, false], "finished": false, "new_tokens": 1280}
+{"key": 2969, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2977, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 2985, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 2997, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 30, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 3001, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 301, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3025, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3035, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3041, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3048, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 423}
+{"key": 3057, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3063, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3069, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 3071, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3073, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3079, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3081, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 3084, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 3089, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true, false], "finished": false, "new_tokens": 1280}
+{"key": 3091, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3098, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 3109, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3112, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3114, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, true, false], "finished": false, "new_tokens": 1280}
+{"key": 3126, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3130, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 40}
+{"key": 3131, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": true, "new_tokens": 645}
+{"key": 3150, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3156, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3166, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3186, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3188, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 3191, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3195, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false, false], "finished": true, "new_tokens": 32}
+{"key": 3198, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 32, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3203, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3204, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 321, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 322, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3221, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3223, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3224, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 5}
+{"key": 3241, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3243, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 83}
+{"key": 3245, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": true, "new_tokens": 44}
+{"key": 3256, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 3263, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3272, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 3276, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, true], "finished": false, "new_tokens": 1280}
+{"key": 3280, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3281, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": true, "new_tokens": 54}
+{"key": 3287, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": true, "new_tokens": 31}
+{"key": 3294, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3305, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 331, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 56}
+{"key": 3311, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 3315, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 332, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3323, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 3324, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 592}
+{"key": 3326, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3327, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 3329, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3335, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, true], "finished": false, "new_tokens": 1280}
+{"key": 334, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3345, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, true], "finished": false, "new_tokens": 1280}
+{"key": 3350, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3351, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3362, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 3367, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3369, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 337, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 3371, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 3376, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 3380, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": true, "new_tokens": 43}
+{"key": 3386, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": false, "new_tokens": 1280}
+{"key": 340, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3401, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 3407, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 3409, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3414, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 3415, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true, false], "finished": false, "new_tokens": 1280}
+{"key": 3424, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3425, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3428, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 3429, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 343, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3434, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 49}
+{"key": 3439, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3442, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3445, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3453, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3455, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 45}
+{"key": 3456, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3478, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 21}
+{"key": 3479, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 3484, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 349, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3494, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3502, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3505, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 3506, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 3513, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3518, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3534, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, true], "finished": true, "new_tokens": 327}
+{"key": 3536, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 25}
+{"key": 3538, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": true, "new_tokens": 51}
+{"key": 3540, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3549, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": false, "new_tokens": 1280}
+{"key": 3557, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3563, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3565, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3567, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 5}
+{"key": 3569, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 357, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 631}
+{"key": 3572, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3595, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3606, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3608, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3615, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3617, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3619, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 3623, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 3624, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3629, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3631, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true], "finished": true, "new_tokens": 23}
+{"key": 3633, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": true, "new_tokens": 6}
+{"key": 3644, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3653, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3669, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [true, false], "finished": true, "new_tokens": 210}
+{"key": 3672, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 3680, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3682, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3690, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3691, "prompt_level_strict_acc": true, "inst_level_strict_acc": [true, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true], "finished": false, "new_tokens": 1280}
+{"key": 3697, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3703, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3709, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 371, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 42}
+{"key": 3710, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": false, "new_tokens": 1280}
+{"key": 3718, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false, false], "finished": true, "new_tokens": 1}
+{"key": 3719, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3724, "prompt_level_strict_acc": false, "inst_level_strict_acc": [true, false, true], "prompt_level_loose_acc": true, "inst_level_loose_acc": [true, true, true], "finished": true, "new_tokens": 166}
+{"key": 3732, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3739, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 374, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, true], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, true], "finished": false, "new_tokens": 1280}
+{"key": 3743, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": true, "new_tokens": 1}
+{"key": 3744, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": false, "new_tokens": 1280}
+{"key": 3748, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false, false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false, false], "finished": true, "new_tokens": 1}
+{"key": 3749, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3750, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3751, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3752, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3753, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3754, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3755, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3756, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
+{"key": 3757, "prompt_level_strict_acc": false, "inst_level_strict_acc": [false], "prompt_level_loose_acc": false, "inst_level_loose_acc": [false], "finished": false, "new_tokens": 1280}
