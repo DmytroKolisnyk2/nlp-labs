@@ -1,7 +1,8 @@
-"""Copy files to and from a Colab runtime over its Jupyter contents API.
+"""Copy files to and from a GPU machine over its Jupyter contents API (a Colab runtime or a Runpod pod).
 
-The runtime's URL and short-lived proxy token come from the Colab API (get_runtime -> connectionInfo) and are
-read from the environment variables COLAB_URL and COLAB_TOKEN.
+Colab: the runtime's URL and short-lived proxy token come from the Colab API (get_runtime -> connectionInfo) and
+are read from the environment variables COLAB_URL and COLAB_TOKEN. Runpod: COLAB_URL is the pod's Jupyter proxy
+URL (https://<pod>-8888.proxy.runpod.net) and JUPYTER_TOKEN the Jupyter token.
 
     python remote/colab_sync.py up   LOCAL_FILE  content/path/on/runtime
     python remote/colab_sync.py down content/path/on/runtime  LOCAL_FILE
@@ -19,7 +20,10 @@ CHUNK = 32 * 2**20
 
 def _session():
     s = requests.Session()
-    s.headers["X-Colab-Runtime-Proxy-Token"] = os.environ["COLAB_TOKEN"]
+    if os.environ.get("JUPYTER_TOKEN"):
+        s.headers["Authorization"] = f"token {os.environ['JUPYTER_TOKEN']}"
+    else:
+        s.headers["X-Colab-Runtime-Proxy-Token"] = os.environ["COLAB_TOKEN"]
     return s, os.environ["COLAB_URL"].rstrip("/")
 
 
