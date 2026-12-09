@@ -1,0 +1,11 @@
+{
+ "model": "sft_a",
+ "prompts": 541,
+ "prompt_level_strict_acc": 0.4565619223659889,
+ "inst_level_strict_acc": 0.5827338129496403,
+ "prompt_level_loose_acc": 0.49168207024029575,
+ "inst_level_loose_acc": 0.6139088729016786,
+ "finished_share": 0.8133086876155268,
+ "mean_new_tokens": 416.2236598890943,
+ "empty_answers": 0
+}
