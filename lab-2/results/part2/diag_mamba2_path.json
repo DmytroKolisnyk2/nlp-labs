@@ -58,6 +58,5 @@
    "void causal_conv1d_channellast_fwd_kernel<Causal_conv1d_channellast_fwd_kernel_traits<128, 4, 64, true, c10::Half, c10::Half>, false>(ConvParamsBase)": 36
   },
   "n_cuda_kernel_types": 60
- },
- "mamba_layer_training_flag_in_train": false
+ }
 }
