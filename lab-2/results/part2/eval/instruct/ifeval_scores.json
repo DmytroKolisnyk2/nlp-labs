@@ -1,0 +1,11 @@
+{
+ "model": "instruct",
+ "prompts": 541,
+ "prompt_level_strict_acc": 0.7393715341959335,
+ "inst_level_strict_acc": 0.8129496402877698,
+ "prompt_level_loose_acc": 0.7652495378927912,
+ "inst_level_loose_acc": 0.8321342925659473,
+ "finished_share": 0.922365988909427,
+ "mean_new_tokens": 373.7966728280961,
+ "empty_answers": 1
+}
