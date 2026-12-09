@@ -283,9 +283,25 @@ transcripts. IFEval is scored with the checker of lm-evaluation-harness
 (`scripts/part2_score_ifeval.py`). Batched generation was measured first on 64 IFEval prompts: 107 new
 tokens/s at batch 16 and 265 at batch 64 (`results/part2/gen_timing_b*`).
 
-PENDING_PART2_TABLE
+| model | val loss (assistant tokens) | IFEval prompt strict | IFEval inst strict | stops before limit | trainable params | judge W/T/L vs base | judge W/T/L vs instruct | s/step | peak train GB |
+|---|---|---|---|---|---|---|---|---|---|
+| Granite-4.0-H-1B-Base | 1.1261 | 0.118 | 0.209 | 0.536 | n/a | n/a | n/a | n/a | n/a |
+| SFT a (in_proj) | 0.8113 | 0.457 | 0.583 | 0.813 | 4,598,784 | 95 / 5 / 0 | 25 / 21 / 54 | 3.13 (A100) | 15.2 |
+| SFT b (in_proj + MLP + attention) | **0.7955** | 0.477 | 0.592 | 0.850 | 15,084,544 | 96 / 4 / 0 | 23 / 26 / 51 | 7.03 (RTX 4090, split micro-batches) | 10.6 |
+| Granite-4.0-H-1B (official instruct) | 0.9524 | **0.739** | **0.813** | **0.922** | n/a | n/a | n/a | n/a | n/a |
 
-Judge: PENDING_JUDGE
+"Stops before limit" is the share of the 541 IFEval answers that end with `<|end_of_text|>` within 1,280
+new tokens. Loose IFEval accuracy (prompt / instruction): base 0.146 / 0.234, a 0.492 / 0.614,
+b 0.505 / 0.620, instruct 0.765 / 0.832. The time per step is from different GPUs (see the SFT setup);
+on the same A100 without the cap the timing runs give a 3.12 s and b 3.81 s per step. Per-prompt results
+are in `results/part2/eval/<model>/ifeval_per_prompt.jsonl`.
+
+Judge: `gpt-4.1-mini-2025-04-14`, temperature 0, at most 512 output tokens, 800 calls (2 SFT models x 2
+opponents x 100 prompts x 2 orders), 638,588 input and 145,354 output tokens, **$0.49** at the list price
+($0.40 / $1.60 per million tokens). Every call with its verdict and explanation is in
+`results/part2/judge/calls.jsonl`, the counts in `results/part2/judge/summary.json`. Position bias is small:
+the first answer is preferred in 99 to 100 of 200 calls against the base model and in 110 to 112 of 200
+against the instruct model.
 
 The judge prompt is the pairwise prompt of MT-Bench (Zheng et al., 2023), unchanged, in
 `scripts/part2_judge.py`. Each answer is cut at its first `<|end_of_text|>`. Every pair is judged twice
@@ -300,7 +316,33 @@ them multi-turn with scripted follow-ups) for all four models are in
 [`chat_demo.ipynb`](chat_demo.ipynb) (or `uv run python scripts/chat.py --adapter <dir>`), which keeps the
 history and has `/reset`.
 
-PENDING_PART2_WRITEUP
+### Write-up
+
+**Which target modules give the better chat model at the same budget?** Configuration b is better on
+every measure, but by little: validation loss 0.7955 against 0.8113, IFEval prompt-level strict 0.477
+against 0.457, instruction-level 0.592 against 0.583, 85% against 81% of the answers stopping before the
+limit, and 51 instead of 54 judge losses against the instruct model. On IFEval the two models disagree on
+93 prompts, 52 for b and 41 for a; an exact McNemar test gives p = 0.30, so the difference is within the
+noise of 541 prompts. The judge counts barely differ either (96 / 4 / 0 against 95 / 5 / 0 versus the base
+model, 23 / 26 / 51 against 25 / 21 / 54 versus the instruct model; a and b were not judged against each
+other). The transcripts show why: on many prompts the two models give the same answer word for word (the
+haiku) or nearly so (the sky, Canberra). With the same data, order and steps the adapters learn the same
+format, and what the answer says comes from the frozen base. b trains 3.3 times as many parameters and
+costs more per step (3.81 against 3.12 s on the same A100, uncapped; under the 16 GB cap it also has to
+split its micro-batches). For this budget, in_proj alone gives almost all of the gain; adding the MLP and
+attention projections buys a small improvement in loss that the evaluations cannot confirm.
+
+**How close do the SFT models come to the official instruct model?** Not close. On IFEval they close 55%
+(a) and 58% (b) of the gap between the base model (0.118) and the instruct model (0.739). The judge prefers
+the instruct model on about half of the AlpacaEval prompts (51 to 54) and the SFT model on about a quarter
+(23 to 25). The instruct model has a worse validation loss (0.952) only because our validation set comes
+from the same two datasets as our training set; that loss measures fit to this data, not chat quality.
+
+**What the SFT does learn first is to answer at all.** With the chat template, the base model ends the
+turn immediately on 199 of 541 IFEval prompts and on 79 of the 100 judge prompts, and on others it repeats
+the prompt (transcripts: haiku). Both SFT models give no empty answer. Most of the 95-96 judge wins
+against the base model are against an empty or repeated answer, so this comparison shows that SFT works,
+not how good the answers are.
 
 ## Compute
 
