@@ -142,7 +142,9 @@ All variants: the same packed train sequences in the same order (seed 0), 920 op
 tokens (30,146,560 tokens), AdamW lr 3e-4 with 50 warm-up steps and cosine decay to 3e-5, betas
 (0.9, 0.95), weight decay 0.1 on matrices only (not on biases, norms, `A_log`, `D` and the static B, C),
 gradient clipping 1.0, fp16 autocast with a GradScaler. All parameters are trained except the zero
-`dt_proj.weight` of a static Δ. The recovery curve is the loss on the fixed 200k-token sample of
+`dt_proj.weight` of a static Δ: 129,135,360 trainable parameters in V4 and V2, 127,365,888 in V3 and V1
+(1,769,472 frozen). Every variant has the same total of 129,135,360, because a static B or C of shape
+(1536, 16) per layer replaces exactly the 16 rows of `x_proj` it removes. The recovery curve is the loss on the fixed 200k-token sample of
 `val.jsonl.zst`, every 46 steps.
 
 Seed 0 (seed 1 below). PPL and bpb on the same two 2M-token samples as the zero-shot table; val loss is
