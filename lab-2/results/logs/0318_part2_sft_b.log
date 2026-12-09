@@ -1,0 +1,84 @@
++ cd /content/lab-2
++ uv run --frozen python scripts/part2_sft.py --lora b
+/content/lab-2/.venv/lib/python3.12/site-packages/quack/copy_utils.py:15: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  from cutlass.utils import LayoutEnum, block_copy
+/content/lab-2/.venv/lib/python3.12/site-packages/quack/copy_utils.py:562: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  layout_c: cutlass.utils.LayoutEnum,
+{'torch': '2.10.0+cu128', 'torch_cuda': '12.8', 'cuda_available': True, 'device': 'NVIDIA GeForce RTX 4090', 'kernels_available': True, 'kernels_error': None, 'mamba_ssm': '2.3.2.post1', 'causal_conv1d': '1.7.0', 'triton': '3.6.0', 'transformers': '5.27.0'}
+{'smol_conversations': 12000, 'everyday_conversations': 2260, 'tokens': 9920909, 'assistant_tokens': 7602091, 'micro_batches': 2819, 'optimizer_steps': 353, 'run_steps': 353, 'warmup': 11, 'padded_tokens': 10232872}
+Loading weights: 100%|██████████| 466/466 [00:06<00:00, 76.48it/s]
+b 132 target modules {'total': 1476622912, 'trainable': 15084544, 'trainable_pct': 1.0216}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 21.32it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 213.36it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 275.88it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 359.42it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 399.38it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 378.90it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 424.07it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 472.82it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 577.04it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 507.78it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 446.46it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 475.12it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  3.89it/s]
+val {'loss': 1.1261467548791357, 'tokens': 199463, 'conversations': 419, 'step': 0, 'seconds': 64.4, 'peak_gb': 8.19}
+/content/lab-2/scripts/part2_sft.py:141: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  loss_sum += float(loss)
+/content/lab-2/.venv/lib/python3.12/site-packages/torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+kernel evidence, one micro-batch: {'gated_rmsnorm_triton_fwd': 36, 'ssd_chunk_scan_fwd': 36, 'ssd_chunk_scan_bwd_dx': 36, 'causal_conv1d_fwd': 72, 'causal_conv1d_bwd': 36, 'mamba2_layers': 36, 'fused_training_path': True}
+{'step': 1, 'loss': 1.1060177888904192, 'assistant_tokens': 23313, 'tokens': 29359, 'padded_tokens': 29556, 'lr': 1.8181818181818182e-05, 'grad_norm': nan, 'scale': 65536.0, 'skipped': True, 'sec': 106.624}
+{'step': 2, 'loss': 1.0788077351799117, 'assistant_tokens': 17392, 'tokens': 27927, 'padded_tokens': 28545, 'lr': 3.6363636363636364e-05, 'grad_norm': nan, 'scale': 32768.0, 'skipped': True, 'sec': 8.349}
+{'step': 3, 'loss': 1.0576339804730353, 'assistant_tokens': 23701, 'tokens': 28883, 'padded_tokens': 29087, 'lr': 5.454545454545455e-05, 'grad_norm': 1.4059280157089233, 'scale': 16384.0, 'skipped': False, 'sec': 12.8}
+{'step': 4, 'loss': 1.0050012309491632, 'assistant_tokens': 22279, 'tokens': 28486, 'padded_tokens': 28587, 'lr': 7.272727272727273e-05, 'grad_norm': 0.6812980771064758, 'scale': 16384.0, 'skipped': False, 'sec': 6.908}
+{'step': 5, 'loss': 1.2625690167243768, 'assistant_tokens': 19688, 'tokens': 28490, 'padded_tokens': 28963, 'lr': 9.090909090909092e-05, 'grad_norm': 0.9098369479179382, 'scale': 16384.0, 'skipped': False, 'sec': 6.11}
+{'step': 10, 'loss': 0.8320533129818917, 'assistant_tokens': 21015, 'tokens': 27473, 'padded_tokens': 27828, 'lr': 0.00018181818181818183, 'grad_norm': 0.36423829197883606, 'scale': 16384.0, 'skipped': False, 'sec': 6.415}
+{'step': 20, 'loss': 0.8724625685886485, 'assistant_tokens': 22596, 'tokens': 28419, 'padded_tokens': 28442, 'lr': 0.00019975709046393447, 'grad_norm': 0.22258396446704865, 'scale': 16384.0, 'skipped': False, 'sec': 7.353}
+{'step': 30, 'loss': 0.9015296229427635, 'assistant_tokens': 21724, 'tokens': 28404, 'padded_tokens': 28758, 'lr': 0.00019877251730624501, 'grad_norm': 0.21251803636550903, 'scale': 16384.0, 'skipped': False, 'sec': 6.897}
+val {'loss': 0.8375883358450741, 'tokens': 199463, 'conversations': 419, 'step': 35, 'seconds': 12.9, 'peak_gb': 8.32}
+{'step': 40, 'loss': 0.8924331765342735, 'assistant_tokens': 20537, 'tokens': 26653, 'padded_tokens': 26965, 'lr': 0.00019703939441514598, 'grad_norm': 0.20023559033870697, 'scale': 16384.0, 'skipped': False, 'sec': 6.758}
+{'step': 50, 'loss': 0.8852757104901735, 'assistant_tokens': 20447, 'tokens': 29081, 'padded_tokens': 29494, 'lr': 0.00019457233587073176, 'grad_norm': 0.19994966685771942, 'scale': 16384.0, 'skipped': False, 'sec': 7.092}
+{'step': 60, 'loss': 0.8148631248743009, 'assistant_tokens': 19578, 'tokens': 29652, 'padded_tokens': 30126, 'lr': 0.000191392144462782, 'grad_norm': 0.2021409273147583, 'scale': 16384.0, 'skipped': False, 'sec': 6.655}
+{'step': 70, 'loss': 0.8304253289791714, 'assistant_tokens': 20929, 'tokens': 28149, 'padded_tokens': 28671, 'lr': 0.00018752563627698226, 'grad_norm': 0.19366830587387085, 'scale': 16384.0, 'skipped': False, 'sec': 6.888}
+val {'loss': 0.8219898655887885, 'tokens': 199463, 'conversations': 419, 'step': 70, 'seconds': 12.9, 'peak_gb': 8.32}
+{'step': 80, 'loss': 0.9612629471594938, 'assistant_tokens': 23887, 'tokens': 29592, 'padded_tokens': 29803, 'lr': 0.0001830054145756882, 'grad_norm': 0.18878944218158722, 'scale': 16384.0, 'skipped': False, 'sec': 7.869}
+{'step': 90, 'loss': 0.9331782716858807, 'assistant_tokens': 23747, 'tokens': 27897, 'padded_tokens': 27949, 'lr': 0.00017786959487992067, 'grad_norm': 0.1963670551776886, 'scale': 16384.0, 'skipped': False, 'sec': 7.428}
+{'step': 100, 'loss': 0.8884121277922563, 'assistant_tokens': 23165, 'tokens': 29441, 'padded_tokens': 29753, 'lr': 0.000172161483570762, 'grad_norm': 0.18160581588745117, 'scale': 16384.0, 'skipped': False, 'sec': 7.138}
+val {'loss': 0.8131833278841727, 'tokens': 199463, 'conversations': 419, 'step': 105, 'seconds': 12.9, 'peak_gb': 8.32}
+{'step': 110, 'loss': 0.8588837280170442, 'assistant_tokens': 23704, 'tokens': 26871, 'padded_tokens': 26890, 'lr': 0.00016592921272025882, 'grad_norm': 0.18640223145484924, 'scale': 16384.0, 'skipped': False, 'sec': 6.891}
+{'step': 120, 'loss': 0.7781215656460921, 'assistant_tokens': 20659, 'tokens': 28214, 'padded_tokens': 28800, 'lr': 0.00015922533423101844, 'grad_norm': 0.18795229494571686, 'scale': 16384.0, 'skipped': False, 'sec': 6.987}
+{'step': 130, 'loss': 0.9069152622278571, 'assistant_tokens': 21242, 'tokens': 27300, 'padded_tokens': 27630, 'lr': 0.00015210637670680472, 'grad_norm': 0.20021167397499084, 'scale': 16384.0, 'skipped': False, 'sec': 7.227}
+{'step': 140, 'loss': 0.7285356129329165, 'assistant_tokens': 22731, 'tokens': 29343, 'padded_tokens': 29520, 'lr': 0.00014463236879070013, 'grad_norm': 0.18360507488250732, 'scale': 16384.0, 'skipped': False, 'sec': 6.488}
+val {'loss': 0.8081731045758251, 'tokens': 199463, 'conversations': 419, 'step': 140, 'seconds': 12.9, 'peak_gb': 8.32}
+{'step': 150, 'loss': 0.7998897813177398, 'assistant_tokens': 20428, 'tokens': 27967, 'padded_tokens': 28138, 'lr': 0.00013686633299015251, 'grad_norm': 0.19771917164325714, 'scale': 16384.0, 'skipped': False, 'sec': 6.936}
+{'step': 160, 'loss': 0.7871890796696623, 'assistant_tokens': 22512, 'tokens': 28322, 'padded_tokens': 28524, 'lr': 0.00012887375425708794, 'grad_norm': 0.18544192612171173, 'scale': 16384.0, 'skipped': False, 'sec': 7.182}
+{'step': 170, 'loss': 0.8556010660766884, 'assistant_tokens': 24168, 'tokens': 29347, 'padded_tokens': 29423, 'lr': 0.00012072202780414012, 'grad_norm': 0.1878626048564911, 'scale': 16384.0, 'skipped': False, 'sec': 7.306}
+val {'loss': 0.8047220590385772, 'tokens': 199463, 'conversations': 419, 'step': 175, 'seconds': 12.9, 'peak_gb': 8.32}
+{'step': 180, 'loss': 0.865522652163762, 'assistant_tokens': 22202, 'tokens': 29777, 'padded_tokens': 30349, 'lr': 0.0001124798908131346, 'grad_norm': 0.1888178437948227, 'scale': 16384.0, 'skipped': False, 'sec': 7.058}
+{'step': 190, 'loss': 0.7814254771745064, 'assistant_tokens': 20802, 'tokens': 28576, 'padded_tokens': 28744, 'lr': 0.0001042168428277877, 'grad_norm': 0.186460480093956, 'scale': 16384.0, 'skipped': False, 'sec': 6.816}
+{'step': 200, 'loss': 0.8553970691453717, 'assistant_tokens': 22466, 'tokens': 28553, 'padded_tokens': 28789, 'lr': 9.600255971800015e-05, 'grad_norm': 0.19321005046367645, 'scale': 16384.0, 'skipped': False, 'sec': 7.309}
+{'step': 210, 'loss': 0.8308702590358665, 'assistant_tokens': 20991, 'tokens': 28162, 'padded_tokens': 28695, 'lr': 8.79063061573281e-05, 'grad_norm': 0.2129114866256714, 'scale': 16384.0, 'skipped': False, 'sec': 5.839}
+val {'loss': 0.8013905532154616, 'tokens': 199463, 'conversations': 419, 'step': 210, 'seconds': 12.9, 'peak_gb': 8.32}
+{'step': 220, 'loss': 0.8424050188400815, 'assistant_tokens': 22974, 'tokens': 29845, 'padded_tokens': 30212, 'lr': 7.999635156775445e-05, 'grad_norm': 0.18770667910575867, 'scale': 16384.0, 'skipped': False, 'sec': 6.798}
+{'step': 230, 'loss': 0.8101371324959702, 'assistant_tokens': 22411, 'tokens': 27725, 'padded_tokens': 27842, 'lr': 7.233939445664348e-05, 'grad_norm': 0.1891356110572815, 'scale': 16384.0, 'skipped': False, 'sec': 7.639}
+{'step': 240, 'loss': 0.839621245521631, 'assistant_tokens': 23180, 'tokens': 27212, 'padded_tokens': 27262, 'lr': 6.500000000000002e-05, 'grad_norm': 0.18889032304286957, 'scale': 16384.0, 'skipped': False, 'sec': 6.831}
+val {'loss': 0.7991168098172206, 'tokens': 199463, 'conversations': 419, 'step': 245, 'seconds': 12.9, 'peak_gb': 8.32}
+{'step': 250, 'loss': 0.9062834300140404, 'assistant_tokens': 21072, 'tokens': 27752, 'padded_tokens': 28098, 'lr': 5.804005561445485e-05, 'grad_norm': 0.2110617309808731, 'scale': 16384.0, 'skipped': False, 'sec': 7.185}
+{'step': 260, 'loss': 0.9041073831635916, 'assistant_tokens': 19248, 'tokens': 25283, 'padded_tokens': 25613, 'lr': 5.151824910871765e-05, 'grad_norm': 0.2113146036863327, 'scale': 16384.0, 'skipped': False, 'sec': 6.066}
+{'step': 270, 'loss': 0.7955218575092956, 'assistant_tokens': 16706, 'tokens': 27505, 'padded_tokens': 28310, 'lr': 4.5489573814839405e-05, 'grad_norm': 0.22640742361545563, 'scale': 16384.0, 'skipped': False, 'sec': 6.421}
+{'step': 280, 'loss': 0.8241642891619791, 'assistant_tokens': 23089, 'tokens': 29328, 'padded_tokens': 29619, 'lr': 4.000486487212877e-05, 'grad_norm': 0.18740330636501312, 'scale': 8192.0, 'skipped': False, 'sec': 7.417}
+val {'loss': 0.7976814625320744, 'tokens': 199463, 'conversations': 419, 'step': 280, 'seconds': 12.9, 'peak_gb': 8.32}
+{'step': 290, 'loss': 0.8073150153818814, 'assistant_tokens': 20305, 'tokens': 29064, 'padded_tokens': 29392, 'lr': 3.51103705738805e-05, 'grad_norm': 0.20870624482631683, 'scale': 8192.0, 'skipped': False, 'sec': 6.758}
+{'step': 300, 'loss': 0.6962871116459978, 'assistant_tokens': 21877, 'tokens': 30051, 'padded_tokens': 30481, 'lr': 3.084736239141599e-05, 'grad_norm': 0.19794876873493195, 'scale': 8192.0, 'skipped': False, 'sec': 6.537}
+{'step': 310, 'loss': 0.7916597073611663, 'assistant_tokens': 19033, 'tokens': 27683, 'padded_tokens': 28507, 'lr': 2.725178696380031e-05, 'grad_norm': 0.2094058245420456, 'scale': 8192.0, 'skipped': False, 'sec': 6.461}
+val {'loss': 0.7962797923245447, 'tokens': 199463, 'conversations': 419, 'step': 315, 'seconds': 12.9, 'peak_gb': 8.32}
+{'step': 320, 'loss': 0.7538208363090932, 'assistant_tokens': 21818, 'tokens': 28645, 'padded_tokens': 28996, 'lr': 2.4353962987736745e-05, 'grad_norm': 0.19325324892997742, 'scale': 8192.0, 'skipped': False, 'sec': 6.876}
+{'step': 330, 'loss': 0.7209758370084767, 'assistant_tokens': 20573, 'tokens': 27911, 'padded_tokens': 28182, 'lr': 2.2178325563530795e-05, 'grad_norm': 0.20549175143241882, 'scale': 8192.0, 'skipped': False, 'sec': 6.806}
+{'step': 340, 'loss': 0.8507385846523201, 'assistant_tokens': 20856, 'tokens': 28296, 'padded_tokens': 28502, 'lr': 2.07432201528558e-05, 'grad_norm': 0.19715148210525513, 'scale': 8192.0, 'skipped': False, 'sec': 6.793}
+{'step': 350, 'loss': 0.6866986321223498, 'assistant_tokens': 21225, 'tokens': 28646, 'padded_tokens': 29019, 'lr': 2.0060747885714273e-05, 'grad_norm': 0.18087445199489594, 'scale': 8192.0, 'skipped': False, 'sec': 7.077}
+val {'loss': 0.7954723494533507, 'tokens': 199463, 'conversations': 419, 'step': 350, 'seconds': 12.9, 'peak_gb': 8.32}
+val {'loss': 0.7955268810941949, 'tokens': 199463, 'conversations': 419, 'step': 353, 'seconds': 12.9, 'peak_gb': 8.32}
+{"sec_per_step_median": 7.029621601104736, "tokens_per_sec": 4003.630592701835, "skipped_steps": 3, "peak_memory": {"train_max_allocated_gb": 10.58, "max_reserved_gb": 11.06, "cap_gb": 16}, "train_seconds": 2707.5}

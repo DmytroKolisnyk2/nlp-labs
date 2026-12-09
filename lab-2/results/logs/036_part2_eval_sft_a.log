@@ -1,0 +1,11 @@
++ cd /content/lab-2
++ uv run --frozen python scripts/part2_generate.py --model sft_a --adapter results/part2/sft_a/adapter
+/content/lab-2/.venv/lib/python3.12/site-packages/quack/copy_utils.py:15: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  from cutlass.utils import LayoutEnum, block_copy
+/content/lab-2/.venv/lib/python3.12/site-packages/quack/copy_utils.py:562: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  layout_c: cutlass.utils.LayoutEnum,
+Loading weights: 100%|██████████| 466/466 [00:06<00:00, 74.28it/s]
+val {'loss': 0.8112952073619916, 'tokens': 199463, 'conversations': 419, 'seconds': 16.3}
+ifeval {'seconds': 635.4, 'new_tokens': 225177, 'new_tokens_per_sec': 354.4, 'finished_share': 0.8133086876155268, 'n': 541, 'batch': 64, 'kernel_calls': {'causal_conv1d_cuda.fwd': 324, 'ssd_chunk_scan.fwd': 324}}
+alpaca {'seconds': 57.3, 'new_tokens': 28587, 'new_tokens_per_sec': 498.5, 'finished_share': 0.83, 'n': 100, 'batch': 64}
+transcripts done 163.1

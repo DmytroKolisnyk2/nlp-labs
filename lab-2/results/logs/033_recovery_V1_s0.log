@@ -1,0 +1,61 @@
++ cd /content/lab-2
++ uv run --frozen python scripts/part1_recovery.py --variant V1 --seed 0
+/content/lab-2/.venv/lib/python3.12/site-packages/quack/copy_utils.py:15: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  from cutlass.utils import LayoutEnum, block_copy
+/content/lab-2/.venv/lib/python3.12/site-packages/quack/copy_utils.py:562: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  layout_c: cutlass.utils.LayoutEnum,
+Loading weights: 100%|██████████| 242/242 [00:00<00:00, 629.69it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 498.92it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 392.55it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 443.70it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 445.79it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 508.62it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 448.02it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 311.48it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 367.69it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 322.56it/s]
+Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 395.35it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 345.18it/s]
+{'variant': 'V1', 'seed': 0, 'params': {'total': 129135360, 'trainable': 127365888, 'frozen_zero_dt_proj_weight': 1769472}, 'tokens': 30146560, 'gpu': {'device': 'NVIDIA GeForce RTX 4090', 'memory_gb': 23.5, 'capability': '8.9', 'driver': '595.112.07'}, 'kernels': {'torch': '2.10.0+cu128', 'torch_cuda': '12.8', 'cuda_available': True, 'device': 'NVIDIA GeForce RTX 4090', 'kernels_available': True, 'kernels_error': None, 'mamba_ssm': '2.3.2.post1', 'causal_conv1d': '1.7.0', 'triton': '3.6.0', 'transformers': '5.27.0'}}
+{'step': 0, 'tokens': 0, 'val_loss': 5.970157707207193}
+{'step': 1, 'tokens': 32768, 'loss': 6.0392, 'grad_norm': inf, 'lr': 5.999999999999999e-06, 'scale': 32768.0, 'skipped': 1, 'tok_per_s': 29310, 'elapsed': 1}
+{'step': 46, 'tokens': 1507328, 'val_loss': 4.247315531360569}
+{'step': 50, 'tokens': 1638400, 'loss': 3.9969, 'grad_norm': 2.924, 'lr': 0.0003, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 45231, 'elapsed': 29}
+{'step': 92, 'tokens': 3014656, 'val_loss': 3.9610680652264585}
+{'step': 100, 'tokens': 3276800, 'loss': 3.6331, 'grad_norm': 1.833, 'lr': 0.00029789222714085497, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 45228, 'elapsed': 57}
+{'step': 138, 'tokens': 4521984, 'val_loss': 3.8202301696600665}
+{'step': 150, 'tokens': 4915200, 'loss': 3.5625, 'grad_norm': 1.934, 'lr': 0.000291464966662818, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62168, 'elapsed': 86}
+{'step': 184, 'tokens': 6029312, 'val_loss': 3.7606577767884124}
+{'step': 200, 'tokens': 6553600, 'loss': 3.9112, 'grad_norm': 1.273, 'lr': 0.00028092629064430455, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62045, 'elapsed': 114}
+{'step': 230, 'tokens': 7536640, 'val_loss': 3.747990351179775}
+{'step': 250, 'tokens': 8192000, 'loss': 3.4684, 'grad_norm': 1.802, 'lr': 0.00026661881473217684, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 61831, 'elapsed': 142}
+{'step': 276, 'tokens': 9043968, 'val_loss': 3.6772813441295367}
+{'step': 300, 'tokens': 9830400, 'loss': 3.539, 'grad_norm': 1.149, 'lr': 0.00024900767943421623, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62044, 'elapsed': 171}
+{'step': 322, 'tokens': 10551296, 'val_loss': 3.65549837037056}
+{'step': 350, 'tokens': 11468800, 'loss': 3.486, 'grad_norm': 1.858, 'lr': 0.0002286654282560287, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 61908, 'elapsed': 199}
+{'step': 368, 'tokens': 12058624, 'val_loss': 3.614694303557738}
+{'step': 400, 'tokens': 13107200, 'loss': 3.5171, 'grad_norm': 1.274, 'lr': 0.00020625339413296592, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62169, 'elapsed': 227}
+{'step': 414, 'tokens': 13565952, 'val_loss': 3.602183754569208}
+{'step': 450, 'tokens': 14745600, 'loss': 3.2226, 'grad_norm': 0.915, 'lr': 0.0001825001992899712, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62162, 'elapsed': 256}
+{'step': 460, 'tokens': 15073280, 'val_loss': 3.564242720127383}
+{'step': 500, 'tokens': 16384000, 'loss': 3.1272, 'grad_norm': 1.305, 'lr': 0.00015817806750561742, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62042, 'elapsed': 284}
+{'step': 506, 'tokens': 16580608, 'val_loss': 3.553475110307749}
+{'step': 550, 'tokens': 18022400, 'loss': 3.2106, 'grad_norm': 1.936, 'lr': 0.0001340777188760267, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62013, 'elapsed': 313}
+{'step': 552, 'tokens': 18087936, 'val_loss': 3.534124942920813}
+{'step': 598, 'tokens': 19595264, 'val_loss': 3.5002744551953917}
+{'step': 600, 'tokens': 19660800, 'loss': 3.0701, 'grad_norm': 1.175, 'lr': 0.0001109826632577333, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 45067, 'elapsed': 343}
+{'step': 644, 'tokens': 21102592, 'val_loss': 3.4878734693186053}
+{'step': 650, 'tokens': 21299200, 'loss': 3.3305, 'grad_norm': 1.004, 'lr': 8.964372811768616e-05, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 45141, 'elapsed': 371}
+{'step': 690, 'tokens': 22609920, 'val_loss': 3.4699108277497497}
+{'step': 700, 'tokens': 22937600, 'loss': 3.26, 'grad_norm': 0.973, 'lr': 7.075464889793785e-05, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 45061, 'elapsed': 400}
+{'step': 736, 'tokens': 24117248, 'val_loss': 3.461546313510242}
+{'step': 750, 'tokens': 24576000, 'loss': 2.9761, 'grad_norm': 1.263, 'lr': 5.4929515459883966e-05, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62064, 'elapsed': 428}
+{'step': 782, 'tokens': 25624576, 'val_loss': 3.45576640922831}
+{'step': 800, 'tokens': 26214400, 'loss': 3.2063, 'grad_norm': 1.014, 'lr': 4.268280783118944e-05, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62006, 'elapsed': 456}
+{'step': 828, 'tokens': 27131904, 'val_loss': 3.448496069785553}
+{'step': 850, 'tokens': 27852800, 'loss': 2.7498, 'grad_norm': 1.382, 'lr': 3.4412670299501324e-05, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 62041, 'elapsed': 485}
+{'step': 874, 'tokens': 28639232, 'val_loss': 3.4431079753401868}
+{'step': 900, 'tokens': 29491200, 'loss': 2.9542, 'grad_norm': 0.924, 'lr': 3.0387967617382475e-05, 'scale': 16384.0, 'skipped': 2, 'tok_per_s': 61986, 'elapsed': 513}
+{'step': 920, 'tokens': 30146560, 'val_loss': 3.4372634599679954}
+en {'nll_total': 6851749.530156178, 'tokens': 2000869, 'bytes': 8215875, 'docs': 2919, 'loss': 3.424386868983516, 'perplexity': 30.70381361863244, 'bits_per_byte': 1.2031567019422282, 'seconds': 20.7, 'kernel_calls': {'causal_conv1d_cuda.fwd': 792, 'mixer.unfused': 792, 'selective_scan_cuda.fwd': 792}}
+uk {'nll_total': 9002748.257583806, 'tokens': 2000117, 'bytes': 6081353, 'docs': 1962, 'loss': 4.501110813809295, 'perplexity': 90.1171791300114, 'bits_per_byte': 2.1357451648651073, 'seconds': 20.5, 'kernel_calls': {'causal_conv1d_cuda.fwd': 768, 'mixer.unfused': 768, 'selective_scan_cuda.fwd': 768}}
