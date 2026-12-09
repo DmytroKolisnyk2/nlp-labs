@@ -20,7 +20,7 @@ import numpy as np
 import torch
 
 from selssm import kernels
-from selssm.chat import IGNORE, assistant_loss, collate, load_tokenizer, token_budget_batches
+from selssm.chat import IGNORE, assistant_loss, collate, load_tokenizer, split_batch, token_budget_batches
 from selssm.common import git_rev, gpu_info, load_config, seed_all, write_json
 from selssm.sft import (adapter_grad_status, add_lora, count_params, cuda_kernels_launched,
                         fused_mamba2_evidence, load_model, lr_at, read_jsonl, val_loss)
@@ -78,6 +78,7 @@ def main():
     model = load_model(cfg["base_model"])
     model.config.use_cache = False
     conf = sft["configs"][args.lora]
+    split = conf.get("split_tokens")  # micro-batches are processed in parts of at most this many padded tokens
     model, targets = add_lora(model, conf["target_modules"], sft["lora_r"], sft["lora_alpha"], sft["lora_dropout"])
     if sft.get("gradient_checkpointing"):
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -115,7 +116,8 @@ def main():
         group = groups[step]
         n_lab = sum(sum(t != IGNORE for t in train[i]["labels"][1:]) for b in group for i in b)
         loss_sum, tok_step, pad_step = 0.0, 0, 0
-        for mb, b in enumerate(group):
+        parts = [p for b in group for p in (split_batch(b, lengths, split) if split else [b])]
+        for mb, b in enumerate(parts):
             batch = collate([(train[i]["input_ids"], train[i]["labels"]) for i in b], tok.pad_token_id)
             batch = {k: v.cuda(non_blocking=True) for k, v in batch.items()}
             def fwd_bwd():
@@ -124,7 +126,7 @@ def main():
                 scaler.scale(loss / n_lab).backward()
                 return loss
 
-            if step == 0 and mb == min(1, len(group) - 1):
+            if step == 0 and mb == min(1, len(parts) - 1):
                 # evidence of the kernel path: the CUDA kernels launched by one micro-batch (the second one, so that
                 # Triton's autotuning launches of the first micro-batch are not counted)
                 loss, launched = cuda_kernels_launched(fwd_bwd)

@@ -7,7 +7,7 @@ tiny GraniteMoeHybrid model (2 Mamba-2 layers + 1 attention layer) and run the P
 import pytest
 import torch
 
-from selssm.chat import (EOT, IGNORE, assistant_loss, collate, encode, generate, segments,
+from selssm.chat import (EOT, IGNORE, assistant_loss, collate, encode, generate, segments, split_batch,
                          token_budget_batches)
 from selssm.sft import adapter_grad_status, add_lora, lr_at, val_loss
 
@@ -60,6 +60,14 @@ def test_token_budget_batches_are_deterministic_and_bounded():
     assert sorted(i for x in a for i in x) == list(range(500))
     assert all(len(x) * max(lengths[i] for i in x) <= 1024 for x in a)
     assert a != token_budget_batches(lengths, 1024, seed=4)
+
+
+def test_split_batch_keeps_the_conversations_under_the_budget():
+    lengths = [int(x) for x in torch.randint(5, 2048, (3000,), generator=torch.Generator().manual_seed(1))]
+    for batch in token_budget_batches(lengths, 4096, seed=0):
+        parts = split_batch(batch, lengths, 2048)
+        assert sorted(i for p in parts for i in p) == sorted(batch)
+        assert all(len(p) * max(lengths[i] for i in p) <= 2048 for p in parts)
 
 
 def test_collate_pads_right_with_ignored_labels():
@@ -120,6 +128,26 @@ def test_lora_targets_and_every_adapter_gets_gradient(regex, n):
             assert all(v["lora_A"] and v["lora_B"] for v in st.values())
         opt.step()
         opt.zero_grad()
+
+
+def test_split_micro_batch_gives_the_same_gradient():
+    """Accumulating the parts of a split micro-batch (loss normalised by all labelled tokens) = the whole batch."""
+    ex = toy_batch(n=4, L=24)
+    lengths = [len(e[0]) for e in ex]
+    n_lab = sum(sum(t != IGNORE for t in e[1][1:]) for e in ex)
+    grads = []
+    for parts in ([[0, 1, 2, 3]], split_batch([0, 1, 2, 3], lengths, 40)):
+        model, _ = add_lora(tiny_model(), REGEX_B, r=4, alpha=8, dropout=0.0)
+        for p in model.parameters():  # non-zero lora_B so that every adapter matrix has a gradient
+            if p.requires_grad:
+                torch.nn.init.normal_(p, std=0.1, generator=torch.Generator().manual_seed(p.numel()))
+        model.train()
+        for part in parts:
+            loss, _ = assistant_loss(model, collate([ex[i] for i in part], pad_id=1), "sum")
+            (loss / n_lab).backward()
+        grads.append(torch.cat([p.grad.flatten() for p in model.parameters() if p.requires_grad]))
+    assert len(split_batch([0, 1, 2, 3], lengths, 40)) > 1
+    assert torch.allclose(grads[0], grads[1], atol=1e-5)
 
 
 def test_assistant_loss_equals_full_logits_loss():

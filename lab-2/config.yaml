@@ -61,7 +61,8 @@ part2:
     log_every: 10
     configs:
       a: {target_modules: '.*\.mamba\.in_proj'}
-      b: {target_modules: '.*\.(mamba\.in_proj|shared_mlp\.(input_linear|output_linear)|self_attn\.(q_proj|k_proj|v_proj|o_proj))'}
+      b: {target_modules: '.*\.(mamba\.in_proj|shared_mlp\.(input_linear|output_linear)|self_attn\.(q_proj|k_proj|v_proj|o_proj))',
+          split_tokens: 2048}   # b exceeds 16 GB at 4,096-token micro-batches (results/logs/0316_*): each is run in parts
   eval:
     ifeval_max_new_tokens: 1280
     answer_max_new_tokens: 512

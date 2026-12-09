@@ -104,6 +104,24 @@ def token_budget_batches(lengths: list[int], max_tokens: int, seed: int, bucket:
     return [batches[j] for j in perm]
 
 
+def split_batch(batch: list[int], lengths: list[int], max_tokens: int) -> list[list[int]]:
+    """Split one micro-batch into consecutive parts whose padded size stays under max_tokens.
+
+    The parts hold exactly the conversations of the batch, so with the loss normalised by the labelled tokens
+    of the whole optimizer step the accumulated gradient is the same; only the peak memory goes down.
+    """
+    rows = sorted(batch, key=lambda i: -lengths[i])
+    parts, cur = [], []
+    for i in rows:
+        if cur and lengths[cur[0]] * (len(cur) + 1) > max_tokens:  # cur[0] is the longest of cur
+            parts.append(cur)
+            cur = []
+        cur.append(i)
+    if cur:
+        parts.append(cur)
+    return parts
+
+
 def collate(examples: list[tuple[list[int], list[int]]], pad_id: int) -> dict:
     """Right padding for training: padded positions come after the real tokens and carry IGNORE labels.
 
