@@ -68,7 +68,7 @@ def part1() -> list[str]:
             en = [r["eval"]["en"]["perplexity"] for r in rs.values()]
             uk = [r["eval"]["uk"]["perplexity"] for r in rs.values()]
             rows.append([VLABEL[v] + " mean ± sd", f"{len(rs)} seeds", "", "", f"{np.mean(en):.2f} ± {np.std(en, ddof=1):.2f}",
-                         "", f"{np.mean(uk):.2f} ± {np.std(uk, ddof=1):.2f}", "", "", "", "", "", ""])
+                         "", f"{np.mean(uk):.2f} ± {np.std(uk, ddof=1):.2f}", "", "", "", "", "", "", ""])
     if rows:
         out += ["### Part 1: after recovery training (30M tokens of the Pile train split)", "",
                 md(["variant", "seed", "trainable params", "PPL en zero-shot", "PPL en", "bpb en", "PPL uk", "bpb uk",
