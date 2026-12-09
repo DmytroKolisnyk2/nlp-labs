@@ -42,9 +42,11 @@ Measured zero-shot order by English perplexity: V4 < V2 < V3 < V1 (pre-registere
 | model | val loss (assistant tokens) | IFEval prompt strict | IFEval inst strict | stops before limit | trainable params | judge W/T/L vs base | judge W/T/L vs instruct | s/step | peak train GB |
 |---|---|---|---|---|---|---|---|---|---|
 | Granite-4.0-H-1B-Base | 1.1261 | 0.118 | 0.209 | 0.536 | n/a | n/a | n/a | n/a | n/a |
-| SFT a (in_proj) | 0.8113 | 0.457 | 0.583 | 0.813 | 4,598,784 | n/a | n/a | 3.13 (A100-SXM4-40GB) | 15.2 |
-| SFT b (in_proj + MLP + attention) | 0.7955 | 0.477 | 0.592 | 0.850 | 15,084,544 | n/a | n/a | 7.03 (GeForce RTX 4090) | 10.6 |
+| SFT a (in_proj) | 0.8113 | 0.457 | 0.583 | 0.813 | 4,598,784 | 95 / 5 / 0 | 25 / 21 / 54 | 3.13 (A100-SXM4-40GB) | 15.2 |
+| SFT b (in_proj + MLP + attention) | 0.7955 | 0.477 | 0.592 | 0.850 | 15,084,544 | 96 / 4 / 0 | 23 / 26 / 51 | 7.03 (GeForce RTX 4090) | 10.6 |
 | Granite-4.0-H-1B (official instruct) | 0.9524 | 0.739 | 0.813 | 0.922 | n/a | n/a | n/a | n/a | n/a |
+
+Judge: `gpt-4.1-mini-2025-04-14` (returned: gpt-4.1-mini-2025-04-14), temperature 0, 800 calls, 638,588 prompt + 145,354 completion tokens, cost $0.49.
 
 **SFT a (in_proj)**: 36 target modules, 4,598,784 trainable of 1,466,137,152 (0.3137%), 353 steps, 9,920,909 tokens (7,602,091 assistant), 20.2 min, 8966 tokens/s, skipped steps 5, all adapters had non-zero gradients at step 4; kernels in micro-batch 1 of step 0: {'gated_rmsnorm_triton_fwd': 36, 'ssd_chunk_scan_fwd': 36, 'ssd_chunk_scan_bwd_dx': 36, 'causal_conv1d_fwd': 72, 'causal_conv1d_bwd': 36, 'mamba2_layers': 36, 'fused_training_path': True}.
 

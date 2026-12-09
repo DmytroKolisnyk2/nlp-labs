@@ -1,0 +1,51 @@
+{
+ "judge_model": "gpt-4.1-mini-2025-04-14",
+ "temperature": 0,
+ "max_tokens": 512,
+ "system_prompt": "Please act as an impartial judge and evaluate the quality of the responses provided by two AI assistants to the user question displayed below. You should choose the assistant that follows the user's instructions and answers the user's question better. Your evaluation should consider factors such as the helpfulness, relevance, accuracy, depth, creativity, and level of detail of their responses. Begin your evaluation by comparing the two responses and provide a short explanation. Avoid any position biases and ensure that the order in which the responses were presented does not influence your decision. Do not allow the length of the responses to influence your evaluation. Do not favor certain names of the assistants. Be as objective as possible. After providing your explanation, output your final verdict by strictly following this format: \"[[A]]\" if assistant A is better, \"[[B]]\" if assistant B is better, and \"[[C]]\" for a tie.",
+ "user_prompt": "[User Question]\n{question}\n\n[The Start of Assistant A's Answer]\n{a}\n[The End of Assistant A's Answer]\n\n[The Start of Assistant B's Answer]\n{b}\n[The End of Assistant B's Answer]",
+ "rule": "win = preferred in both orders; loss = opponent preferred in both; otherwise tie",
+ "comparisons": {
+  "sft_a_vs_base": {
+   "win": 95,
+   "tie": 5,
+   "loss": 0,
+   "prompts": 100,
+   "first_position_preferred": 100
+  },
+  "sft_a_vs_instruct": {
+   "win": 25,
+   "tie": 21,
+   "loss": 54,
+   "prompts": 100,
+   "first_position_preferred": 110
+  },
+  "sft_b_vs_base": {
+   "win": 96,
+   "tie": 4,
+   "loss": 0,
+   "prompts": 100,
+   "first_position_preferred": 99
+  },
+  "sft_b_vs_instruct": {
+   "win": 23,
+   "tie": 26,
+   "loss": 51,
+   "prompts": 100,
+   "first_position_preferred": 112
+  }
+ },
+ "calls": 800,
+ "usage": {
+  "prompt_tokens": 638588,
+  "completion_tokens": 145354,
+  "cost_usd": 0.488,
+  "price_per_mtok_usd": {
+   "input": 0.4,
+   "output": 1.6
+  }
+ },
+ "judge_versions_returned": [
+  "gpt-4.1-mini-2025-04-14"
+ ]
+}
