@@ -337,4 +337,18 @@ PENDING_COMPUTE
 
 ## Predictions scored
 
-PENDING_PREDICTIONS
+Scored against [`PREDICTIONS.md`](PREDICTIONS.md), which was committed before any variant was evaluated.
+
+| prediction | result | |
+|---|---|---|
+| zero-shot order V4 < V2 < V3 < V1 (English perplexity) | V4 < V2 < V3 < V1 (10.17, 46.85, 234.98, 362.18) | right |
+| every modified variant far worse, perplexity in the hundreds or more | V3 and V1 yes; V2 only 46.85 | half right |
+| caveat: if the calibration ratio of C is near 0, V1-V3 end up close together | C keeps 0.30 to 0.95 of its norm (median 0.74), and the three are far apart | did not happen |
+| Ukrainian bpb: same order, smaller relative differences | same order; the differences are larger: bpb ratio to V4 2.01 / 3.18 / 3.76 in Ukrainian against 1.66 / 2.35 / 2.54 in English | order right, size wrong |
+| after recovery: same order as Table 7 | V4 < V2 < V3 < V1 SEED1_ORDER | right |
+| after recovery: much smaller gaps than at zero-shot | perplexity ratio to V4 from 4.6 / 23 / 36 to 1.4 / 2.2 / 2.9 | right |
+| V4 changes little, may get slightly worse on English | 10.17 → 10.70 (+5%) | right |
+
+The wrong prediction on Ukrainian is the instructive one: I expected a model that is already poor on
+Ukrainian to have less to lose. Instead the static variants lose more there, and recovery on English text
+repairs less of it (write-up above).
