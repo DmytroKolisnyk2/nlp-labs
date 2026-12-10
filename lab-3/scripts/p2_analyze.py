@@ -38,6 +38,12 @@ def probs(readout: str, z: np.ndarray, qtype: np.ndarray, T: float) -> np.ndarra
     return out
 
 
+def predict(readout: str, z: np.ndarray, qtype: np.ndarray) -> np.ndarray:
+    """Index of the chosen option. Not z.argmax for an R3 Noul: its one score is z_yes - z_no, and the decision is
+    yes (index 0) when it is positive, no (index 1) otherwise."""
+    return probs(readout, z, qtype, 1.0).argmax(1)
+
+
 def nll(readout, z, gold, qtype, T):
     p = probs(readout, z, qtype, T)
     return float(-np.log(np.clip(p[np.arange(len(gold)), gold], 1e-12, None)).mean())
@@ -80,7 +86,7 @@ def analyze(name, bins, seen_mask):
 
     def acc(s, m=None):
         m = np.ones(len(s["gold"]), bool) if m is None else m
-        return float((s["z"][m].argmax(1) == s["gold"][m]).mean())
+        return float((predict(readout, s["z"][m], s["qtype"][m]) == s["gold"][m]).mean())
 
     res["acc_seen"], res["acc_held_out"] = acc(tb, seen_mask), acc(tb, ~seen_mask)
     td = S["test_td"]
@@ -97,7 +103,7 @@ def analyze(name, bins, seen_mask):
         res[f"ece_{key}_after"] = ece(p1, s["gold"][m], bins)
     rv = S["test_banking_rev"]
     K = tb["n_opts"]
-    pred, pred_rev = tb["z"].argmax(1), rv["z"].argmax(1)
+    pred, pred_rev = predict(readout, tb["z"], tb["qtype"]), predict(readout, rv["z"], rv["qtype"])
     flips = pred_rev != (K - 1 - pred)  # compared by option text: index k in the original is K-1-k reversed
     res["flip_rate"] = float(flips.mean())
     res["flip_rate_seen"], res["flip_rate_held_out"] = float(flips[seen_mask].mean()), float(flips[~seen_mask].mean())

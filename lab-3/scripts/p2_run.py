@@ -68,7 +68,11 @@ def main():
             recs = [p2_data.reversed_options(r) for r in recs]
         res = evaluate(args.readout, model, tok, heads, recs, c["eval_batch_size"])
         np.savez_compressed(out / f"scores_{s}.npz", **res)
-        acc = float((res["z"].argmax(1) == res["gold"]).mean())
+        pred = res["z"].argmax(1)
+        if args.readout == "R3":  # a Noul has one score z_yes - z_no: yes (0) if positive, else no (1)
+            one = np.isfinite(res["z"]).sum(1) == 1
+            pred[one] = (res["z"][one, 0] <= 0).astype(int)
+        acc = float((pred == res["gold"]).mean())
         print(f"{name} {s}: accuracy {acc:.4f} (n={len(recs)})", flush=True)
     meta["eval_seconds"] = time.perf_counter() - t0
     meta["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
