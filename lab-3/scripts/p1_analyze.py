@@ -17,8 +17,10 @@ GEN = ROOT / "results" / "part1" / "gen"
 FIG = ROOT / "results" / "figures"
 ORDER = ["parent", "threshold_1.0", "threshold_0.9", "threshold_0.8", "threshold_0.7", "threshold_0.5",
          "low_confidence_k2", "low_confidence_k4", "margin_k2", "margin_k4", "random_k1", "random_k2", "random_k4"]
-# Fast-dLLM v2 paper, Table 1 (authors' protocol), one token per step; filled from the paper
-PUBLISHED = {"parent": {"gsm8k": 57.0}, "threshold_1.0": {"gsm8k": 62.0}}
+# Fast-dLLM v2 paper (arXiv 2509.26328 v1), Table 1, authors' protocol: zero-shot, greedy, block 32, sub-block 8,
+# threshold 1 (one token per step); GSM8K with LM-Eval, HumanEval (base) with EvalPlus. The parent row of Table 1
+# is "Qwen2.5-1.5B" (the paper does not say instruct or base).
+PUBLISHED = {"parent": {"gsm8k": 57.0, "humaneval": 42.1}, "threshold_1.0": {"gsm8k": 62.0, "humaneval": 43.9}}
 
 
 def load(task, config):
@@ -88,7 +90,8 @@ def write_table(out):
         vp = r.get("vs_parent")
         vps = f"{pct(vp['diff'])} [{pct(vp['lo'])}, {pct(vp['hi'])}], p={vp['p']:.3f}" if vp else "-"
         he = pct(r["humaneval"]) if "humaneval" in r else "-"
-        pub = out["published"].get(c, {}).get("gsm8k", "")
+        pb = out["published"].get(c, {})
+        pub = f"GSM8K {pb['gsm8k']}, HumanEval {pb['humaneval']}" if pb else ""
         L.append(f"| {c} | {pct(r['acc'])} ({pct(r['ci'][0])}-{pct(r['ci'][1])}) | {vps} | {he} | "
                  f"{r['tokens_per_pass']:.2f} | {r['mean_len']:.0f} | {pct(r['cut_or_empty'])}% | {pub} |")
     L += ["", "Paired comparisons (difference = second - first, GSM8K unless stated):", "",
