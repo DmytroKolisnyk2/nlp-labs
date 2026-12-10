@@ -108,6 +108,7 @@ print(open(R / "logs" / "p2_tests.log").read()[-2500:])
 md("### Readouts: accuracy, calibration, flip rate, cost")
 code("""
 s2 = load(P2 / "summary.json")
+paired = s2.pop("paired_held_out")
 rows = []
 for k, r in s2.items():
     rows.append({"run": k, "seen %": 100 * r["acc_seen"], "held-out %": 100 * r["acc_held_out"],
@@ -120,6 +121,8 @@ for k, r in s2.items():
                  "trainable params": r["trainable"]["total"], "T choice": r["temperature"]["choice"],
                  "T noul": r["temperature"]["noul"]})
 display(pd.DataFrame(rows).set_index("run"))
+print("held-out accuracy, paired over the same 680 queries (diff = second - first):")
+display(pd.DataFrame(paired).T)
 for k, r in s2.items():
     if "r0_option_mass_banking" in r:
         print(k, "probability mass on the option tokens: BANKING77", round(r["r0_option_mass_banking"], 3),

@@ -21,18 +21,46 @@ def extract_code(answer: str) -> str:
 
 
 def score(problems: dict, completions: dict, timeout: float = 10.0, workers: int = 8) -> dict:
-    """task_id -> passed (bool), with the harness's check_correctness (prompt + completion + tests)."""
+    """task_id -> passed (bool), with the harness's check_correctness (prompt + completion + tests).
+
+    The harness forks a process per completion. It runs in a fresh interpreter (`python -m dlmdec.humaneval`) that
+    imports nothing but the harness: in the generating process, libraries loaded with the model (filelock's fork
+    audit hook, tokenizers' thread pool) make forking unsafe or refused."""
+    import json
+    import subprocess
+    import sys
+    import tempfile
+
+    jobs = [{"problem": problems[tid], "completion": "\n" + completions[tid], "timeout": timeout, "i": i}
+            for i, tid in enumerate(completions)]
+    with tempfile.TemporaryDirectory() as d:
+        src, dst = f"{d}/in.json", f"{d}/out.json"
+        with open(src, "w") as f:
+            json.dump({"jobs": jobs, "workers": workers}, f)
+        subprocess.run([sys.executable, "-m", "dlmdec.humaneval", src, dst], check=True)
+        with open(dst) as f:
+            res = json.load(f)
+    return {tid: res[str(i)] for i, tid in enumerate(completions)}
+
+
+def _score_in_this_process(src: str, dst: str) -> None:
+    import json
     from concurrent.futures import ThreadPoolExecutor
 
     from human_eval.execution import check_correctness
 
+    spec = json.load(open(src))
     out = {}
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = {
-            ex.submit(check_correctness, problems[tid], "\n" + completions[tid], timeout, i): tid
-            for i, tid in enumerate(completions)
-        }
-        for f, tid in futs.items():
+    with ThreadPoolExecutor(max_workers=spec["workers"]) as ex:
+        futs = {ex.submit(check_correctness, j["problem"], j["completion"], j["timeout"], j["i"]): j["i"]
+                for j in spec["jobs"]}
+        for f, i in futs.items():
             r = f.result()
-            out[tid] = {"passed": r["passed"], "result": r["result"]}
-    return out
+            out[str(i)] = {"passed": r["passed"], "result": r["result"]}
+    json.dump(out, open(dst, "w"))
+
+
+if __name__ == "__main__":
+    import sys
+
+    _score_in_this_process(sys.argv[1], sys.argv[2])
