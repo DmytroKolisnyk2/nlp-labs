@@ -15,3 +15,6 @@ lab-2/checkpoints/
 lab-2/runs/
 lab-2/results/**/*.pt
 .cache/
+lab-3/remote/.pod*.json
+lab-3/checkpoints/
+lab-3/results/**/*.pt
