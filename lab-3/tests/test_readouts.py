@@ -87,7 +87,9 @@ def test_r1_block_is_bidirectional_and_state_causal(real):
         r = s1.read[0]
         assert ((h1[0, r] - h2[0, r]).abs().max() > 1e-3) == changes
         S = s1.read[0] if ro == "R1" else s1.read[0] - len(tok.encode(" " + REC["options"][0], add_special_tokens=False)) - 1
-        assert (h1[0, :S] - h2[0, :S]).abs().max() < 1e-5
+        # Equal up to fp32 rounding: the two sequences differ in length, so the CPU kernels block the matmuls
+        # differently (observed 9e-5 absolute on activations of size ~27 on one machine, 0 on another).
+        assert (h1[0, :S] - h2[0, :S]).abs().max() < 1e-5 * h1[0, :S].abs().max()
 
 
 def _kw(b):
