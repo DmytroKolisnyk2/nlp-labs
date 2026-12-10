@@ -65,7 +65,7 @@ def ece(p: np.ndarray, gold: np.ndarray, bins: int) -> dict:
         if m.any():
             e += m.mean() * abs(corr[m].mean() - conf[m].mean())
             rows.append({"lo": lo, "hi": hi, "n": int(m.sum()), "acc": float(corr[m].mean()), "conf": float(conf[m].mean())})
-    return {"ece": float(e), "bins": rows}
+    return {"ece": float(e), "mean_conf": float(conf.mean()), "acc": float(corr.mean()), "bins": rows}
 
 
 def load_run(name):
@@ -113,6 +113,12 @@ def analyze(name, bins, seen_mask):
     res["trainable"] = meta.get("trainable", {"total": 0})
     res["train_seconds"] = meta.get("train_seconds")
     res["gpu"] = meta["gpu"]["device"] if isinstance(meta.get("gpu"), dict) else None
+    if readout == "R3":  # sum of the raw yes-probabilities over the options, before renormalisation
+        for key, d in (("banking", tb), ("ua", ua)):
+            v = np.isfinite(d["z"])
+            pk = np.where(v, 1 / (1 + np.exp(-np.where(v, d["z"], 0))), 0)
+            res[f"r3_sum_p_{key}"] = float(pk.sum(1).mean())
+            res[f"r3_max_p_{key}"] = float(pk.max(1).mean())
     if "option_mass" in tb:
         res["r0_option_mass_banking"] = float(tb["option_mass"].mean())
         res["r0_option_mass_td_noul"] = float(td["option_mass"][td["qtype"] == "noul"].mean())
@@ -139,6 +145,50 @@ def reliability(res: dict, path: Path):
     fig.savefig(path, dpi=150)
 
 
+def paired(out: dict, seen: np.ndarray, cfg: dict) -> dict:
+    """Paired comparisons of held-out accuracy between the seed-0 runs (same 680 queries): McNemar and bootstrap."""
+    from dlmdec.stats import mcnemar, paired_bootstrap
+
+    corr = {}
+    for k in out:
+        S, _ = load_run(k)
+        tb = S["test_banking"]
+        corr[k] = (predict(k.split("_")[0], tb["z"], tb["qtype"]) == tb["gold"])[~seen]
+    runs = [k for k in corr if k.endswith(f"_s{cfg['seed']}")]
+    res = {}
+    for i, a in enumerate(runs):
+        for b in runs[i + 1:]:
+            res[f"{a} vs {b}"] = {**mcnemar(corr[a], corr[b]), **paired_bootstrap(corr[a], corr[b], 10000)}
+    return res
+
+
+def write_table(out: dict, path: Path):
+    p = lambda x: f"{100 * x:.1f}"
+    r0 = next((v for k, v in out.items() if k.startswith("R0")), None)
+    pairs = out.get("paired_held_out", {})
+    r0_drop = r0["acc_seen"] - r0["acc_held_out"] if r0 else float("nan")
+    L = ["| run | seen | held-out | drop (R0 drop) | TD Choice | TD Noul | UAReviews (majority) | ECE seen before/after | "
+         "ECE held-out before/after | ECE UA before/after | flip rate | prefill tokens BANKING77 / TD | trainable | "
+         "T choice / Noul |", "|---" * 14 + "|"]
+    for k, v in out.items():
+        if k == "paired_held_out":
+            continue
+        drop = v["acc_seen"] - v["acc_held_out"]
+        tr = v["trainable"]["total"]
+        L.append(f"| {k} | {p(v['acc_seen'])} | {p(v['acc_held_out'])} | {p(drop)} ({p(r0_drop)}) | {p(v['td_choice'])} | "
+                 f"{p(v['td_noul'])} | {p(v['ua_acc'])} ({p(v['ua_majority_share'])}) | "
+                 f"{p(v['ece_seen_before']['ece'])} / {p(v['ece_seen_after']['ece'])} | "
+                 f"{p(v['ece_held_out_before']['ece'])} / {p(v['ece_held_out_after']['ece'])} | "
+                 f"{p(v['ece_ua_before']['ece'])} / {p(v['ece_ua_after']['ece'])} | {p(v['flip_rate'])} | "
+                 f"{v['prefill_tokens']:.1f} / {v['prefill_tokens_td']:.1f} | {tr:,} | "
+                 f"{v['temperature']['choice']:.2f} / {v['temperature']['noul']:.2f} |")
+    L += ["", "Held-out accuracy, paired over the same 680 queries (difference = second - first):", "",
+          "| pair | diff [95% bootstrap CI] | first only / second only | McNemar p |", "|---|---|---|---|"]
+    for k, v in pairs.items():
+        L.append(f"| {k} | {p(v['diff'])} [{p(v['lo'])}, {p(v['hi'])}] | {v['a_only']} / {v['b_only']} | {v['p']:.3f} |")
+    path.write_text("\n".join(L) + "\n")
+
+
 def main():
     cfg = load_config()["part2"]
     seen = np.array([r["intent_seen"] for r in p2_data.load("test_banking")])
@@ -149,7 +199,9 @@ def main():
             r = out[d.name]
             print(f"{d.name}: seen {r['acc_seen']:.3f} held-out {r['acc_held_out']:.3f} TD {r['td_choice']:.3f}/"
                   f"{r['td_noul']:.3f} UA {r['ua_acc']:.3f} flip {r['flip_rate']:.3f} T {r['temperature']}")
+    out["paired_held_out"] = paired(out, seen, cfg)
     write_json(ROOT / "results" / "part2" / "summary.json", out)
+    write_table(out, ROOT / "results" / "part2" / "table.md")
     main_runs = [k for k in out if k.endswith(f"_s{cfg['seed']}")]
     trained = [k for k in main_runs if not k.startswith("R0")]
     if trained:
