@@ -21,6 +21,7 @@ dependencies = [
     "pyyaml",
     "tqdm",
     "requests",
+    "filelock<4.4",  # 4.4 audits os.fork and refuses the forks of the HumanEval harness (threads + multiprocessing)
 ]
 
 [dependency-groups]
