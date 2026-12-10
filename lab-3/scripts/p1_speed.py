@@ -58,8 +58,8 @@ def main():
     out = {"gpu": gpu_info(), "git": git_rev(), "dtype": c1["dtype"], "use_block_cache": False, "runs": []}
     plan = {
         "parent_model": [("parent", 1)] + [("parent", b) for b in cs["batch_sizes"] if b > 1],
-        "diffusion_model": [(f"threshold_{t:g}", 1) for t in cs["thresholds_bs1"]] + [(args.best_k, 1)]
-        + [(f"threshold_{cs['threshold_large_bs']:g}", b) for b in cs["batch_sizes"] if b > 1],
+        "diffusion_model": [(f"threshold_{float(t)}", 1) for t in cs["thresholds_bs1"]] + [(args.best_k, 1)]
+        + [(f"threshold_{float(cs['threshold_large_bs'])}", b) for b in cs["batch_sizes"] if b > 1],
     }
     for which, runs in plan.items():
         model, tok = load(c1[which], c1["dtype"])
