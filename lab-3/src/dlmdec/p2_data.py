@@ -134,7 +134,7 @@ def build(seed: int, val_frac: float, path: Path = DATA) -> dict:
     }
     random.Random(seed).shuffle(files["train"])
     for name, recs in files.items():
-        write_jsonl(path / f"{name}.jsonl", recs)
+        write_jsonl(path / f"{name}.jsonl.gz", recs)
     summary = {name: {"n": len(r), "choice": sum(x["qtype"] == "choice" for x in r),
                       "noul": sum(x["qtype"] == "noul" for x in r)} for name, r in files.items()}
     summary["held_out_intents"] = HELD_OUT
@@ -143,7 +143,7 @@ def build(seed: int, val_frac: float, path: Path = DATA) -> dict:
 
 
 def load(name: str, path: Path = DATA) -> list[dict]:
-    return read_jsonl(path / f"{name}.jsonl")
+    return read_jsonl(path / f"{name}.jsonl.gz")
 
 
 def reversed_options(rec: dict) -> dict:

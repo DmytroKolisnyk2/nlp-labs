@@ -36,16 +36,23 @@ def read_json(path):
     return json.loads(Path(path).read_text())
 
 
+def _open(path, mode):
+    import gzip
+
+    return gzip.open(path, mode + "t") if str(path).endswith(".gz") else open(path, mode)
+
+
 def write_jsonl(path, rows) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w") as f:
+    with _open(path, "w") as f:
         for r in rows:
             f.write(json.dumps(r, default=str) + "\n")
 
 
 def read_jsonl(path) -> list[dict]:
-    return [json.loads(line) for line in open(path)]
+    with _open(path, "r") as f:
+        return [json.loads(line) for line in f]
 
 
 def gpu_info() -> dict:

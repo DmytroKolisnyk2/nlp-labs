@@ -180,7 +180,8 @@ class Heads(nn.Module):
         self.wq = nn.Linear(hidden, d_ptr)
         self.wk = nn.Linear(hidden, d_ptr)
         for lin in (self.wq, self.wk):
-            nn.init.normal_(lin.weight, std=1 / math.sqrt(hidden), generator=g)
+            # small enough that the initial pointer logits are O(1) (final-norm states have large norms)
+            nn.init.normal_(lin.weight, std=0.25 / math.sqrt(hidden), generator=g)
             nn.init.normal_(lin.bias, std=0.02, generator=g)
         self.d_ptr = d_ptr
 
