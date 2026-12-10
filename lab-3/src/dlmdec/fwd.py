@@ -32,7 +32,10 @@ def apply_rotary(q, k, cos, sin):
 
 @dataclass
 class RowCache:
-    """Keys and values per layer, [B, kv_heads, T_max, head_dim], and the number of valid positions per row."""
+    """Keys and values per layer, [B, kv_heads, T_max, head_dim], and the number of valid positions per row.
+
+    Zero-initialised: masked slots get attention weight 0, but 0 * NaN is NaN, so uninitialised memory must not
+    reach the attention product."""
 
     k: list[torch.Tensor]
     v: list[torch.Tensor]
@@ -46,8 +49,8 @@ class RowCache:
         shape = (batch, cfg.num_key_value_heads, t_max, d)
         n = cfg.num_hidden_layers
         return cls(
-            [torch.empty(shape, dtype=p.dtype, device=p.device) for _ in range(n)],
-            [torch.empty(shape, dtype=p.dtype, device=p.device) for _ in range(n)],
+            [torch.zeros(shape, dtype=p.dtype, device=p.device) for _ in range(n)],
+            [torch.zeros(shape, dtype=p.dtype, device=p.device) for _ in range(n)],
             torch.zeros(batch, dtype=torch.long, device=p.device),
         )
 

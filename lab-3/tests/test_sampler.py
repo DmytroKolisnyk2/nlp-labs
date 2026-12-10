@@ -120,7 +120,9 @@ def test_margin_differs_from_low_confidence():
 
 
 def test_batch_equals_single_rows_tiny():
-    m = tiny(1)
+    # float64: a random tiny model has near-flat distributions, so fp32 GEMMs of different batch shapes can
+    # flip near-ties; the real-model batch test (scripts/p1_tests.py) reports those cases
+    m = tiny(1).double()
     prompts = [torch.randint(0, 190, (n,)).tolist() for n in (40, 64, 77)]
     for rule in (Rule("threshold", tau=0.3), Rule("low_confidence", k=3), Rule("margin", k=2), Rule("random", k=2)):
         bat, _ = diffusion_generate(m, prompts, rule, MASK, STOP, max_answer_tokens=70, seeds=[1, 2, 3])

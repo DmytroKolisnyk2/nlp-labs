@@ -85,7 +85,7 @@ def cmd_create(a):
     inp = {
         "cloudType": a.cloud, "gpuCount": 1, "gpuTypeId": a.gpu, "name": "ai500-lab3",
         "imageName": a.image, "containerDiskInGb": a.disk, "volumeInGb": a.volume, "volumeMountPath": "/workspace",
-        "minVcpuCount": 4, "minMemoryInGb": 24, "ports": "8000/http",
+        "minVcpuCount": a.vcpu, "minMemoryInGb": a.mem, "ports": "8000/http",
         "dockerArgs": "bash -c 'echo $AGENT_B64 | base64 -d > /agent.py && exec python3 /agent.py'",
         "env": [{"key": "AGENT_B64", "value": agent_b64}, {"key": "AGENT_TOKEN", "value": token}],
     }
@@ -146,7 +146,7 @@ def cmd_log(a):
 
 
 def cmd_exec(a):
-    r = agent("POST", "/exec", data=json.dumps({"cmd": a.cmd})).json()
+    r = agent("POST", "/exec", data=json.dumps({"cmd": a.command})).json()
     print(r["out"], r["err"], f"[rc {r['rc']}]")
 
 
@@ -191,6 +191,8 @@ def main():
     c.add_argument("--image", default=IMAGE)
     c.add_argument("--disk", type=int, default=40)
     c.add_argument("--volume", type=int, default=40)
+    c.add_argument("--vcpu", type=int, default=4)
+    c.add_argument("--mem", type=int, default=16)
     for n in ("wait", "push", "status", "pull", "stop", "start", "terminate"):
         sub.add_parser(n)
     j = sub.add_parser("job")
@@ -199,7 +201,7 @@ def main():
     lg.add_argument("name")
     lg.add_argument("n", nargs="?", default=40)
     e = sub.add_parser("exec")
-    e.add_argument("cmd")
+    e.add_argument("command")
     a = ap.parse_args()
     globals()[f"cmd_{a.cmd}"](a)
 

@@ -1,0 +1,51 @@
+{
+ "train": {
+  "n": 10143,
+  "choice": 8533,
+  "noul": 1610
+ },
+ "val_banking": {
+  "n": 767,
+  "choice": 767,
+  "noul": 0
+ },
+ "val_td": {
+  "n": 360,
+  "choice": 170,
+  "noul": 190
+ },
+ "test_banking": {
+  "n": 3080,
+  "choice": 3080,
+  "noul": 0
+ },
+ "test_td": {
+  "n": 1200,
+  "choice": 600,
+  "noul": 600
+ },
+ "test_ua": {
+  "n": 1737,
+  "choice": 1737,
+  "noul": 0
+ },
+ "held_out_intents": [
+  "automatic top up",
+  "balance not updated after bank transfer",
+  "beneficiary not allowed",
+  "card payment not recognised",
+  "declined cash withdrawal",
+  "exchange rate",
+  "failed transfer",
+  "get disposable virtual card",
+  "passcode forgotten",
+  "pending top up",
+  "pending transfer",
+  "receiving money",
+  "reverted card payment",
+  "top up reverted",
+  "topping up by card",
+  "transfer fee charged",
+  "transfer into account"
+ ]
+}
