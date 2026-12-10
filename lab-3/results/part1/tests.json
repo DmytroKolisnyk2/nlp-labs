@@ -1,0 +1,362 @@
+{
+ "gpu": {
+  "device": "NVIDIA GeForce RTX 4090",
+  "memory_gb": 23.5,
+  "capability": "8.9",
+  "driver": "595.112.07"
+ },
+ "git": null,
+ "dtype": "float16",
+ "max_new_tokens": 256,
+ "reference": {
+  "rows": [
+   {
+    "id": 264,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 246,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 246,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 725,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 232,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 232,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 996,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 246,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 246,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 586,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 246,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 246,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 1010,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 251,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 251,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 12,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 248,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 248,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 904,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 219,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 219,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 130,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 214,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 214,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 209,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 246,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 246,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 244,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 239,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 239,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 237,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 197,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 157,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 689,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 235,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 235,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 601,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 244,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 244,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 98,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 238,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 238,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 1284,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 198,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 198,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 1131,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 221,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 221,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 1272,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 240,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 240,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 482,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 141,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 141,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 992,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 242,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 242,
+    "low_confidence_k1_equals_threshold_1": true
+   },
+   {
+    "id": 454,
+    "threshold_0.9_equal": true,
+    "threshold_0.9_len": 199,
+    "threshold_1.0_equal": true,
+    "threshold_1.0_len": 199,
+    "low_confidence_k1_equals_threshold_1": true
+   }
+  ],
+  "threshold_0.9_equal": 20,
+  "threshold_1.0_equal": 20,
+  "low_confidence_k1_equals_threshold_1": 20,
+  "n": 20,
+  "seconds": 215.7978436429985
+ },
+ "batch_vs_single": {
+  "rows": [
+   {
+    "id": 264,
+    "same_answer": true,
+    "len_batch": 253,
+    "len_single": 253,
+    "same_text": true
+   },
+   {
+    "id": 725,
+    "same_answer": true,
+    "len_batch": 254,
+    "len_single": 254,
+    "same_text": true
+   },
+   {
+    "id": 996,
+    "same_answer": true,
+    "len_batch": 311,
+    "len_single": 311,
+    "same_text": true
+   },
+   {
+    "id": 586,
+    "same_answer": true,
+    "len_batch": 405,
+    "len_single": 405,
+    "same_text": true
+   },
+   {
+    "id": 1010,
+    "same_answer": true,
+    "len_batch": 290,
+    "len_single": 290,
+    "same_text": true
+   },
+   {
+    "id": 12,
+    "same_answer": true,
+    "len_batch": 417,
+    "len_single": 417,
+    "same_text": true
+   },
+   {
+    "id": 904,
+    "same_answer": true,
+    "len_batch": 219,
+    "len_single": 219,
+    "same_text": true
+   },
+   {
+    "id": 130,
+    "same_answer": false,
+    "len_batch": 214,
+    "len_single": 214,
+    "same_text": false,
+    "first_diff_step": 24,
+    "single_step": {
+     "pos": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "p1": [
+      0.989746,
+      0.998535,
+      0.76123,
+      0.901855,
+      0.827637,
+      0.877441,
+      0.355957
+     ],
+     "p2": [
+      0.008564,
+      0.000544,
+      0.130199,
+      0.060419,
+      0.071185,
+      0.032977,
+      0.339765
+     ],
+     "tok": [
+      1283,
+      21982,
+      275,
+      389,
+      1105,
+      95518,
+      95518
+     ],
+     "commit": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "batch_step": {
+     "pos": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "p1": [
+      0.989746,
+      0.998535,
+      0.763184,
+      0.899902,
+      0.825195,
+      0.875,
+      0.355225
+     ],
+     "p2": [
+      0.008564,
+      0.000544,
+      0.128509,
+      0.061243,
+      0.072105,
+      0.0334,
+      0.344212
+     ],
+     "tok": [
+      1283,
+      21982,
+      275,
+      389,
+      1105,
+      95518,
+      95518
+     ],
+     "commit": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "single": {
+     "top1_margin": 0.01619200000000004,
+     "dist_to_tau": 0.00185499999999994,
+     "position_gap": 0.008788999999999936
+    },
+    "batch": {
+     "top1_margin": 0.011012999999999995,
+     "dist_to_tau": 9.80000000000425e-05,
+     "position_gap": 0.008788999999999936
+    },
+    "near_tie": [
+     "top1_margin",
+     "dist_to_tau",
+     "position_gap"
+    ]
+   }
+  ],
+  "same": 7,
+  "n": 8,
+  "medians_over_all_commits": {
+   "top1_margin": 0.3501225,
+   "dist_to_tau": 0.07836950000000004,
+   "position_gap": 0.012939499999999937
+  },
+  "n_steps": {
+   "top1_margin": 814,
+   "dist_to_tau": 814,
+   "position_gap": 712
+  }
+ }
+}

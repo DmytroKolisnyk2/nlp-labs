@@ -1,0 +1,15 @@
+{
+ "readout": "R0",
+ "seed": 0,
+ "model": "Qwen/Qwen3-0.6B",
+ "gpu": {
+  "device": "NVIDIA GeForce RTX 4090",
+  "memory_gb": 23.5,
+  "capability": "8.9",
+  "driver": "595.112.07"
+ },
+ "git": null,
+ "total_params": 596049920,
+ "eval_seconds": 32.466505005955696,
+ "finished": "2026-12-10 17:08:01"
+}

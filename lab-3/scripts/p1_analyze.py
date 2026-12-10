@@ -71,6 +71,11 @@ def main():
         if he_par and hc:
             a, b = np.array([r["passed"] for r in he_par]), np.array([r["passed"] for r in hc])
             cmp[f"humaneval parent vs {c}"] = {**mcnemar(a, b), **paired_bootstrap(a, b, nb)}
+    h1, _ = load("humaneval", "threshold_1.0")
+    h9, _ = load("humaneval", "threshold_0.9")
+    if h1 and h9:
+        a, b = np.array([r["passed"] for r in h1]), np.array([r["passed"] for r in h9])
+        cmp["humaneval threshold_1.0 vs threshold_0.9"] = {**mcnemar(a, b), **paired_bootstrap(a, b, nb)}
     speed = read_json(ROOT / "results" / "part1" / "speed.json") if (ROOT / "results/part1/speed.json").exists() else None
     out = {"gsm8k": rows, "paired": cmp, "speed": speed, "published": PUBLISHED}
     write_json(ROOT / "results" / "part1" / "summary.json", out)

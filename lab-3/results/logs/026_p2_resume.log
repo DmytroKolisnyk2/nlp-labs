@@ -1,0 +1,117 @@
+  R1 step 0/634 loss 2.3464 lr 1.25e-05 1s
+  R1 step 50/634 loss 0.5625 lr 2.00e-04 31s
+  R1 step 100/634 loss 0.5069 lr 1.94e-04 61s
+  R1 step 150/634 loss 0.6542 lr 1.81e-04 92s
+  R1 step 200/634 loss 0.3927 lr 1.64e-04 124s
+  R1 step 250/634 loss 0.2817 lr 1.41e-04 154s
+  R1 step 300/634 loss 0.6392 lr 1.17e-04 185s
+  R1 step 350/634 loss 0.3889 lr 9.06e-05 217s
+  R1 step 400/634 loss 0.3048 lr 6.53e-05 249s
+  R1 step 450/634 loss 0.3083 lr 4.22e-05 278s
+  R1 step 500/634 loss 0.8004 lr 2.31e-05 308s
+  R1 step 550/634 loss 0.3522 lr 9.23e-06 339s
+  R1 step 600/634 loss 0.1152 lr 1.48e-06 368s
+  R1 step 633/634 loss 0.2255 lr 0.00e+00 389s
+gradient checks: {'first_step': 2, 'lora_B_and_heads_nonzero': True, 'lora_A_zero_at_first_step': True, 'lora_A_nonzero_next_step': False}
+R1_s0 val_banking: accuracy 0.9622 (n=767)
+R1_s0 val_td: accuracy 0.7333 (n=360)
+R1_s0 test_banking: accuracy 0.9416 (n=3080)
+R1_s0 test_banking_rev: accuracy 0.9471 (n=3080)
+R1_s0 test_td: accuracy 0.6875 (n=1200)
+R1_s0 test_ua: accuracy 0.7283 (n=1737)
+  R2 step 0/634 loss 1.7740 lr 1.25e-05 1s
+  R2 step 50/634 loss 0.8786 lr 2.00e-04 31s
+  R2 step 100/634 loss 0.4669 lr 1.94e-04 61s
+  R2 step 150/634 loss 0.4507 lr 1.81e-04 92s
+  R2 step 200/634 loss 0.7437 lr 1.64e-04 125s
+  R2 step 250/634 loss 0.2951 lr 1.41e-04 155s
+  R2 step 300/634 loss 0.5162 lr 1.17e-04 186s
+  R2 step 350/634 loss 0.3182 lr 9.06e-05 218s
+  R2 step 400/634 loss 0.3814 lr 6.53e-05 249s
+  R2 step 450/634 loss 0.3273 lr 4.22e-05 278s
+  R2 step 500/634 loss 1.1399 lr 2.31e-05 308s
+  R2 step 550/634 loss 0.2534 lr 9.23e-06 339s
+  R2 step 600/634 loss 0.0767 lr 1.48e-06 368s
+  R2 step 633/634 loss 0.1894 lr 0.00e+00 390s
+gradient checks: {'first_step': 1, 'lora_B_and_heads_nonzero': True, 'lora_A_zero_at_first_step': True, 'lora_A_nonzero_next_step': True}
+R2_s0 val_banking: accuracy 0.9661 (n=767)
+R2_s0 val_td: accuracy 0.7472 (n=360)
+R2_s0 test_banking: accuracy 0.9503 (n=3080)
+R2_s0 test_banking_rev: accuracy 0.9468 (n=3080)
+R2_s0 test_td: accuracy 0.7058 (n=1200)
+R2_s0 test_ua: accuracy 0.7490 (n=1737)
+  R3 step 0/634 loss 0.7453 lr 1.25e-05 1s
+  R3 step 50/634 loss 0.1923 lr 2.00e-04 32s
+  R3 step 100/634 loss 0.1934 lr 1.94e-04 63s
+  R3 step 150/634 loss 0.1818 lr 1.81e-04 96s
+  R3 step 200/634 loss 0.1400 lr 1.64e-04 129s
+  R3 step 250/634 loss 0.0800 lr 1.41e-04 160s
+  R3 step 300/634 loss 0.1184 lr 1.17e-04 192s
+  R3 step 350/634 loss 0.1120 lr 9.06e-05 224s
+  R3 step 400/634 loss 0.0724 lr 6.53e-05 256s
+  R3 step 450/634 loss 0.0583 lr 4.22e-05 285s
+  R3 step 500/634 loss 0.1901 lr 2.31e-05 317s
+  R3 step 550/634 loss 0.0878 lr 9.23e-06 348s
+  R3 step 600/634 loss 0.0369 lr 1.48e-06 378s
+  R3 step 633/634 loss 0.0503 lr 0.00e+00 400s
+gradient checks: {'first_step': 1, 'lora_B_and_heads_nonzero': True, 'lora_A_zero_at_first_step': True, 'lora_A_nonzero_next_step': True}
+R3_s0 val_banking: accuracy 0.9713 (n=767)
+R3_s0 val_td: accuracy 0.5889 (n=360)
+R3_s0 test_banking: accuracy 0.9519 (n=3080)
+R3_s0 test_banking_rev: accuracy 0.9523 (n=3080)
+R3_s0 test_td: accuracy 0.5942 (n=1200)
+R3_s0 test_ua: accuracy 0.8014 (n=1737)
+R0_s0: seen 0.625 held-out 0.543 TD 0.363/0.508 UA 0.779 flip 0.425 T {'choice': 2.1168577626584204, 'noul': 49.999715775016774}
+R1_s0: seen 0.968 held-out 0.847 TD 0.618/0.757 UA 0.728 flip 0.024 T {'choice': 1.3556655597839629, 'noul': 0.6157085533177518}
+R2_s0: seen 0.976 held-out 0.859 TD 0.650/0.762 UA 0.749 flip 0.018 T {'choice': 1.4662526844197876, 'noul': 0.5972285614777381}
+R3_s0: seen 0.979 held-out 0.857 TD 0.680/0.508 UA 0.801 flip 0.000 T {'choice': 0.7277616923046903, 'noul': 0.688727463677411}
+reliability diagram for R2_s0
+  R2 step 0/634 loss 2.2031 lr 1.25e-05 1s
+  R2 step 50/634 loss 0.3834 lr 2.00e-04 30s
+  R2 step 100/634 loss 0.4826 lr 1.94e-04 60s
+  R2 step 150/634 loss 0.2210 lr 1.81e-04 89s
+  R2 step 200/634 loss 0.4430 lr 1.64e-04 118s
+  R2 step 250/634 loss 0.3347 lr 1.41e-04 148s
+  R2 step 300/634 loss 0.2185 lr 1.17e-04 179s
+  R2 step 350/634 loss 0.6820 lr 9.06e-05 210s
+  R2 step 400/634 loss 0.2389 lr 6.53e-05 241s
+  R2 step 450/634 loss 1.0488 lr 4.22e-05 274s
+  R2 step 500/634 loss 0.3640 lr 2.31e-05 304s
+  R2 step 550/634 loss 0.0773 lr 9.23e-06 335s
+  R2 step 600/634 loss 0.2359 lr 1.48e-06 367s
+  R2 step 633/634 loss 0.1043 lr 0.00e+00 386s
+gradient checks: {'first_step': 2, 'lora_B_and_heads_nonzero': True, 'lora_A_zero_at_first_step': True, 'lora_A_nonzero_next_step': True}
+R2_s1 val_banking: accuracy 0.9648 (n=767)
+R2_s1 val_td: accuracy 0.7722 (n=360)
+R2_s1 test_banking: accuracy 0.9490 (n=3080)
+R2_s1 test_banking_rev: accuracy 0.9500 (n=3080)
+R2_s1 test_td: accuracy 0.7433 (n=1200)
+R2_s1 test_ua: accuracy 0.7375 (n=1737)
+  R3 step 0/634 loss 0.6269 lr 1.25e-05 1s
+  R3 step 50/634 loss 0.1445 lr 2.00e-04 31s
+  R3 step 100/634 loss 0.2207 lr 1.94e-04 62s
+  R3 step 150/634 loss 0.0827 lr 1.81e-04 92s
+  R3 step 200/634 loss 0.2182 lr 1.64e-04 122s
+  R3 step 250/634 loss 0.0895 lr 1.41e-04 152s
+  R3 step 300/634 loss 0.0715 lr 1.17e-04 184s
+  R3 step 350/634 loss 0.1628 lr 9.06e-05 216s
+  R3 step 400/634 loss 0.1100 lr 6.53e-05 248s
+  R3 step 450/634 loss 0.1818 lr 4.22e-05 281s
+  R3 step 500/634 loss 0.1134 lr 2.31e-05 312s
+  R3 step 550/634 loss 0.0580 lr 9.23e-06 344s
+  R3 step 600/634 loss 0.1137 lr 1.48e-06 377s
+  R3 step 633/634 loss 0.0357 lr 0.00e+00 396s
+gradient checks: {'first_step': 0, 'lora_B_and_heads_nonzero': True, 'lora_A_zero_at_first_step': True, 'lora_A_nonzero_next_step': True}
+R3_s1 val_banking: accuracy 0.9765 (n=767)
+R3_s1 val_td: accuracy 0.5750 (n=360)
+R3_s1 test_banking: accuracy 0.9529 (n=3080)
+R3_s1 test_banking_rev: accuracy 0.9526 (n=3080)
+R3_s1 test_td: accuracy 0.5892 (n=1200)
+R3_s1 test_ua: accuracy 0.7703 (n=1737)
+R0_s0: seen 0.625 held-out 0.543 TD 0.363/0.508 UA 0.779 flip 0.425 T {'choice': 2.1168577626584204, 'noul': 49.999715775016774}
+R1_s0: seen 0.968 held-out 0.847 TD 0.618/0.757 UA 0.728 flip 0.024 T {'choice': 1.3556655597839629, 'noul': 0.6157085533177518}
+R2_s0: seen 0.976 held-out 0.859 TD 0.650/0.762 UA 0.749 flip 0.018 T {'choice': 1.4662526844197876, 'noul': 0.5972285614777381}
+R2_s1: seen 0.975 held-out 0.857 TD 0.682/0.805 UA 0.737 flip 0.020 T {'choice': 1.877300068599647, 'noul': 0.7241292817495396}
+R3_s0: seen 0.979 held-out 0.857 TD 0.680/0.830 UA 0.801 flip 0.000 T {'choice': 0.7277616923046903, 'noul': 0.688727463677411}
+R3_s1: seen 0.979 held-out 0.860 TD 0.670/0.833 UA 0.770 flip 0.000 T {'choice': 0.7290859631830129, 'noul': 0.6549259752781154}
+reliability diagram for R2_s0

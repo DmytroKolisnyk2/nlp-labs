@@ -1,0 +1,86 @@
+{'train': {'n': 10143, 'choice': 8533, 'noul': 1610}, 'val_banking': {'n': 767, 'choice': 767, 'noul': 0}, 'val_td': {'n': 360, 'choice': 170, 'noul': 190}, 'test_banking': {'n': 3080, 'choice': 3080, 'noul': 0}, 'test_td': {'n': 1200, 'choice': 600, 'noul': 600}, 'test_ua': {'n': 1737, 'choice': 1737, 'noul': 0}, 'held_out_intents': ['automatic top up', 'balance not updated after bank transfer', 'beneficiary not allowed', 'card payment not recognised', 'declined cash withdrawal', 'exchange rate', 'failed transfer', 'get disposable virtual card', 'passcode forgotten', 'pending top up', 'pending transfer', 'receiving money', 'reverted card payment', 'top up reverted', 'topping up by card', 'transfer fee charged', 'transfer into account']}
+held-out names in training options: 0; BANKING77 train texts identical to a test text: 0
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/lab-3/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/lab-3
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_readouts.py::test_token_ids PASSED                            [ 14%]
+tests/test_readouts.py::test_r3_packed_equals_separate_calls PASSED      [ 28%]
+tests/test_readouts.py::test_r3_order_invariant PASSED                   [ 42%]
+tests/test_readouts.py::test_r1_block_is_bidirectional_and_state_causal PASSED [ 57%]
+tests/test_readouts.py::test_padding_does_not_change_scores PASSED       [ 71%]
+tests/test_readouts.py::test_no_held_out_intent_in_training_options PASSED [ 85%]
+tests/test_readouts.py::test_gradients_reach_every_trainable_weight PASSED [100%]
+
+======================== 7 passed in 312.88s (0:05:12) =========================
+R0_s0 val_banking: accuracy 0.6128 (n=767)
+R0_s0 val_td: accuracy 0.3611 (n=360)
+R0_s0 test_banking: accuracy 0.6065 (n=3080)
+R0_s0 test_banking_rev: accuracy 0.6000 (n=3080)
+R0_s0 test_td: accuracy 0.4358 (n=1200)
+R0_s0 test_ua: accuracy 0.7789 (n=1737)
+  R1 step 0/634 loss 2.3464 lr 1.25e-05 2s
+Traceback (most recent call last):
+  File "/workspace/lab-3/scripts/p2_run.py", line 79, in <module>
+    main()
+  File "/workspace/lab-3/scripts/p2_run.py", line 55, in main
+    heads, tr = train(args.readout, model, tok, recs, tc, seed)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/src/dlmdec/p2_train.py", line 81, in train
+    z, _ = scores(readout, backbone, lm_w, heads, b, ids, qt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/src/dlmdec/readouts.py", line 204, in scores
+    h = hidden(backbone, batch)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/src/dlmdec/readouts.py", line 191, in hidden
+    out = backbone(input_ids=batch.ids, position_ids=batch.pos, attention_mask=batch.mask, use_cache=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 458, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 83, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 278, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 84, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/peft/tuners/lora/layer.py", line 767, in forward
+    x = self._cast_input_dtype(x, lora_A.weight.dtype)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-3/.venv/lib/python3.12/site-packages/peft/tuners/tuners_utils.py", line 931, in _cast_input_dtype
+    return x.to(dtype=dtype)
+           ^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 120.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 85.75 MiB is free. Including non-PyTorch memory, this process has 23.43 GiB memory in use. Of the allocated memory 22.71 GiB is allocated by PyTorch, and 259.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

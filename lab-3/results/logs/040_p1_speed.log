@@ -1,0 +1,10 @@
+most accurate fixed-k configuration: low_confidence_k2 {'random_k4': 0.36, 'random_k2': 0.49333333333333335, 'random_k1': 0.5433333333333333, 'margin_k4': 0.48333333333333334, 'margin_k2': 0.6033333333333334, 'low_confidence_k4': 0.4866666666666667, 'low_confidence_k2': 0.6066666666666667}
+parent bs1: 91.2 tok/s, 1.003 calls/tok, 10.9 ms/call (165s)
+parent bs4: 279.3 tok/s, 0.322 calls/tok, 11.1 ms/call (59s)
+parent bs16: 880.5 tok/s, 0.100 calls/tok, 11.3 ms/call (23s)
+threshold_1.0 bs1: 78.2 tok/s, 1.007 calls/tok, 12.7 ms/call (184s)
+threshold_0.9 bs1: 204.7 tok/s, 0.380 calls/tok, 12.9 ms/call (69s)
+threshold_0.7 bs1: 263.9 tok/s, 0.300 calls/tok, 12.6 ms/call (54s)
+low_confidence_k2 bs1: 146.2 tok/s, 0.538 calls/tok, 12.7 ms/call (102s)
+threshold_0.9 bs4: 588.4 tok/s, 0.131 calls/tok, 12.9 ms/call (26s)
+threshold_0.9 bs16: 1624.1 tok/s, 0.038 calls/tok, 16.3 ms/call (12s)

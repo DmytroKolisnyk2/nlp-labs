@@ -1,0 +1,14 @@
+{"job": "010_setup", "returncode": 1, "seconds": 1097, "finished": "2026-12-10 16:41:17"}
+{"job": "020_p1_smoke_tests", "returncode": 0, "seconds": 792, "finished": "2026-12-10 16:54:29"}
+{"job": "025_p2", "returncode": 1, "seconds": 1175, "finished": "2026-12-10 17:14:04"}
+{"job": "030_p1_sweep", "returncode": -15, "seconds": 2939, "finished": "2026-12-10 18:03:03"}
+{"job": "026_p2_resume", "returncode": 1, "seconds": 4, "finished": "2026-12-10 18:03:07"}
+{"job": "027_local_env", "returncode": 0, "seconds": 0, "finished": "2026-12-10 18:03:07"}
+{"job": "031_p1_sweep_rest", "returncode": 1, "seconds": 6, "finished": "2026-12-10 18:03:13"}
+{"job": "040_p1_speed", "returncode": -15, "seconds": 52, "finished": "2026-12-10 18:04:05"}
+{"job": "026_p2_resume", "returncode": 0, "seconds": 2204, "finished": "2026-12-10 18:41:19"}
+{"job": "031_p1_sweep_rest", "returncode": 1, "seconds": 414, "finished": "2026-12-10 18:48:13"}
+{"job": "040_p1_speed", "returncode": 0, "seconds": 706, "finished": "2026-12-10 18:59:59"}
+{"job": "031_p1_sweep_rest", "returncode": 1, "seconds": 74, "finished": "2026-12-10 19:01:13"}
+{"job": "035_p2_rerun_R1", "returncode": 0, "seconds": 438, "finished": "2026-12-10 19:08:31"}
+{"job": "036_p1_humaneval", "returncode": 0, "seconds": 192, "finished": "2026-12-10 19:11:43"}

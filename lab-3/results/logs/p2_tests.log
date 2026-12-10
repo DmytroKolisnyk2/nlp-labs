@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/lab-3/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/lab-3
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_readouts.py::test_token_ids PASSED                            [ 14%]
+tests/test_readouts.py::test_r3_packed_equals_separate_calls PASSED      [ 28%]
+tests/test_readouts.py::test_r3_order_invariant PASSED                   [ 42%]
+tests/test_readouts.py::test_r1_block_is_bidirectional_and_state_causal PASSED [ 57%]
+tests/test_readouts.py::test_padding_does_not_change_scores PASSED       [ 71%]
+tests/test_readouts.py::test_no_held_out_intent_in_training_options PASSED [ 85%]
+tests/test_readouts.py::test_gradients_reach_every_trainable_weight PASSED [100%]
+
+======================== 7 passed in 312.88s (0:05:12) =========================

@@ -1,0 +1,560 @@
+{
+ "gsm8k": {
+  "parent": {
+   "config": "parent",
+   "n": 300,
+   "acc": 0.72,
+   "ci": [
+    0.6666550937163631,
+    0.7677817970846332
+   ],
+   "tokens_per_pass": 0.9965514367586618,
+   "mean_len": 305.55333333333334,
+   "cut_or_empty": 0.03333333333333333,
+   "boxed_share": 0.9533333333333334,
+   "seconds": 109.77055953489617,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "humaneval": 0.6036585365853658,
+   "humaneval_n": 164,
+   "humaneval_tokens_per_pass": 0.9932075293410408
+  },
+  "threshold_1.0": {
+   "config": "threshold_1.0",
+   "n": 300,
+   "acc": 0.65,
+   "ci": [
+    0.594438067475952,
+    0.7017689035247274
+   ],
+   "tokens_per_pass": 0.9920657624245075,
+   "mean_len": 292.7633333333333,
+   "cut_or_empty": 0.03,
+   "boxed_share": 0.9666666666666667,
+   "seconds": 149.78848022897728,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 46,
+    "b_only": 25,
+    "p": 0.01699465257343638,
+    "diff": -0.06999999999999995,
+    "lo": -0.12333333333333334,
+    "hi": -0.016666666666666666
+   },
+   "humaneval": 0.4146341463414634,
+   "humaneval_n": 164,
+   "humaneval_tokens_per_pass": 0.9889790038139226
+  },
+  "threshold_0.9": {
+   "config": "threshold_0.9",
+   "n": 300,
+   "acc": 0.6366666666666667,
+   "ci": [
+    0.5808305794961457,
+    0.68904688297114
+   ],
+   "tokens_per_pass": 2.7463779273304607,
+   "mean_len": 290.50333333333333,
+   "cut_or_empty": 0.02666666666666667,
+   "boxed_share": 0.9733333333333334,
+   "seconds": 62.807977333897725,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 48,
+    "b_only": 23,
+    "p": 0.004065116124638666,
+    "diff": -0.08333333333333326,
+    "lo": -0.13666666666666666,
+    "hi": -0.03
+   },
+   "humaneval": 0.4024390243902439,
+   "humaneval_n": 164,
+   "humaneval_tokens_per_pass": 2.1322519508315763
+  },
+  "threshold_0.8": {
+   "config": "threshold_0.8",
+   "n": 300,
+   "acc": 0.6233333333333333,
+   "ci": [
+    0.5672673858683439,
+    0.6762805680655479
+   ],
+   "tokens_per_pass": 3.176737791126785,
+   "mean_len": 290.0,
+   "cut_or_empty": 0.023333333333333334,
+   "boxed_share": 0.9666666666666667,
+   "seconds": 53.11566811311059,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 48,
+    "b_only": 19,
+    "p": 0.000521612756811516,
+    "diff": -0.09666666666666668,
+    "lo": -0.15,
+    "hi": -0.043333333333333335
+   }
+  },
+  "threshold_0.7": {
+   "config": "threshold_0.7",
+   "n": 300,
+   "acc": 0.6066666666666667,
+   "ci": [
+    0.5503742249074199,
+    0.6602618433597298
+   ],
+   "tokens_per_pass": 3.4992438007890763,
+   "mean_len": 288.48,
+   "cut_or_empty": 0.02,
+   "boxed_share": 0.9633333333333334,
+   "seconds": 47.17716679209843,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 56,
+    "b_only": 22,
+    "p": 0.00014948153872377523,
+    "diff": -0.11333333333333329,
+    "lo": -0.17,
+    "hi": -0.056666666666666664
+   }
+  },
+  "threshold_0.5": {
+   "config": "threshold_0.5",
+   "n": 300,
+   "acc": 0.5033333333333333,
+   "ci": [
+    0.44707091826263046,
+    0.559511458870718
+   ],
+   "tokens_per_pass": 4.126883076622926,
+   "mean_len": 293.04333333333335,
+   "cut_or_empty": 0.03666666666666667,
+   "boxed_share": 0.92,
+   "seconds": 41.1852772529237,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 80,
+    "b_only": 15,
+    "p": 6.8127817099494966e-12,
+    "diff": -0.21666666666666667,
+    "lo": -0.2733333333333333,
+    "hi": -0.15666666666666668
+   }
+  },
+  "low_confidence_k2": {
+   "config": "low_confidence_k2",
+   "n": 300,
+   "acc": 0.6066666666666667,
+   "ci": [
+    0.5503742249074199,
+    0.6602618433597298
+   ],
+   "tokens_per_pass": 1.854655982269369,
+   "mean_len": 289.87666666666667,
+   "cut_or_empty": 0.013333333333333334,
+   "boxed_share": 0.98,
+   "seconds": 77.73021834203973,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 57,
+    "b_only": 23,
+    "p": 0.0001831165641297511,
+    "diff": -0.11333333333333329,
+    "lo": -0.17,
+    "hi": -0.056666666666666664
+   }
+  },
+  "low_confidence_k4": {
+   "config": "low_confidence_k4",
+   "n": 300,
+   "acc": 0.4866666666666667,
+   "ci": [
+    0.43063348243848176,
+    0.5430370090281246
+   ],
+   "tokens_per_pass": 3.46304798572657,
+   "mean_len": 292.79333333333335,
+   "cut_or_empty": 0.06,
+   "boxed_share": 0.8833333333333333,
+   "seconds": 42.76562467799522,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 85,
+    "b_only": 15,
+    "p": 4.825421503937195e-13,
+    "diff": -0.23333333333333328,
+    "lo": -0.29333333333333333,
+    "hi": -0.17333333333333334
+   }
+  },
+  "margin_k2": {
+   "config": "margin_k2",
+   "n": 300,
+   "acc": 0.6033333333333334,
+   "ci": [
+    0.5470035716380164,
+    0.657050119495785
+   ],
+   "tokens_per_pass": 1.854704506995915,
+   "mean_len": 288.02,
+   "cut_or_empty": 0.02666666666666667,
+   "boxed_share": 0.95,
+   "seconds": 78.6024327990599,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 56,
+    "b_only": 21,
+    "p": 8.215921903007378e-05,
+    "diff": -0.11666666666666659,
+    "lo": -0.17333333333333334,
+    "hi": -0.06
+   }
+  },
+  "margin_k4": {
+   "config": "margin_k4",
+   "n": 300,
+   "acc": 0.48333333333333334,
+   "ci": [
+    0.4273534010031743,
+    0.5397347133300835
+   ],
+   "tokens_per_pass": 3.462101863642489,
+   "mean_len": 299.4166666666667,
+   "cut_or_empty": 0.07333333333333333,
+   "boxed_share": 0.88,
+   "seconds": 42.35029534995556,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 89,
+    "b_only": 18,
+    "p": 1.7809890783266106e-12,
+    "diff": -0.23666666666666664,
+    "lo": -0.3,
+    "hi": -0.17666666666666667
+   }
+  },
+  "random_k1": {
+   "config": "random_k1",
+   "n": 300,
+   "acc": 0.5433333333333333,
+   "ci": [
+    0.48677280884564667,
+    0.598798093887883
+   ],
+   "tokens_per_pass": 0.9864677918494249,
+   "mean_len": 295.8833333333333,
+   "cut_or_empty": 0.03,
+   "boxed_share": 0.9633333333333334,
+   "seconds": 146.52849308098666,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 73,
+    "b_only": 20,
+    "p": 2.9201448769714557e-08,
+    "diff": -0.17666666666666664,
+    "lo": -0.23666666666666666,
+    "hi": -0.11666666666666667
+   }
+  },
+  "random_k2": {
+   "config": "random_k2",
+   "n": 300,
+   "acc": 0.49333333333333335,
+   "ci": [
+    0.4372010534770382,
+    0.549634192256265
+   ],
+   "tokens_per_pass": 1.8471027681918684,
+   "mean_len": 293.96666666666664,
+   "cut_or_empty": 0.043333333333333335,
+   "boxed_share": 0.9333333333333333,
+   "seconds": 79.54410556191579,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 83,
+    "b_only": 15,
+    "p": 1.3988186908802743e-12,
+    "diff": -0.22666666666666663,
+    "lo": -0.2866666666666667,
+    "hi": -0.16666666666666666
+   }
+  },
+  "random_k4": {
+   "config": "random_k4",
+   "n": 300,
+   "acc": 0.36,
+   "ci": [
+    0.3077684186012506,
+    0.4157717417981154
+   ],
+   "tokens_per_pass": 3.454268704643394,
+   "mean_len": 302.65,
+   "cut_or_empty": 0.12666666666666668,
+   "boxed_share": 0.7866666666666666,
+   "seconds": 44.05946892499924,
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "vs_parent": {
+    "a_only": 120,
+    "b_only": 12,
+    "p": 1.4215758416907588e-23,
+    "diff": -0.36,
+    "lo": -0.42333333333333334,
+    "hi": -0.2966666666666667
+   }
+  }
+ },
+ "paired": {
+  "threshold_1.0 vs threshold_0.9": {
+   "a_only": 10,
+   "b_only": 6,
+   "p": 0.454498291015625,
+   "diff": -0.013333333333333308,
+   "lo": -0.04,
+   "hi": 0.013333333333333334
+  },
+  "threshold_1.0 vs threshold_0.8": {
+   "a_only": 18,
+   "b_only": 10,
+   "p": 0.1849333420395851,
+   "diff": -0.026666666666666727,
+   "lo": -0.06,
+   "hi": 0.006666666666666667
+  },
+  "threshold_1.0 vs threshold_0.7": {
+   "a_only": 27,
+   "b_only": 14,
+   "p": 0.05958388801809633,
+   "diff": -0.043333333333333335,
+   "lo": -0.08333333333333333,
+   "hi": -0.003250000000001213
+  },
+  "threshold_1.0 vs threshold_0.5": {
+   "a_only": 63,
+   "b_only": 19,
+   "p": 1.1467543245820195e-06,
+   "diff": -0.14666666666666672,
+   "lo": -0.20333333333333334,
+   "hi": -0.09
+  },
+  "low_confidence_k2 vs random_k2": {
+   "a_only": 56,
+   "b_only": 22,
+   "p": 0.00014948153872377523,
+   "diff": -0.11333333333333334,
+   "lo": -0.17,
+   "hi": -0.056666666666666664
+  },
+  "low_confidence_k4 vs random_k4": {
+   "a_only": 66,
+   "b_only": 28,
+   "p": 0.00011112062020663294,
+   "diff": -0.1266666666666667,
+   "lo": -0.18666666666666668,
+   "hi": -0.06333333333333334
+  },
+  "threshold_1.0 vs random_k1": {
+   "a_only": 49,
+   "b_only": 17,
+   "p": 0.0001014771231679886,
+   "diff": -0.10666666666666669,
+   "lo": -0.16,
+   "hi": -0.056666666666666664
+  },
+  "low_confidence_k2 vs margin_k2": {
+   "a_only": 23,
+   "b_only": 22,
+   "p": 1.0,
+   "diff": -0.0033333333333332993,
+   "lo": -0.04666666666666667,
+   "hi": 0.04
+  },
+  "low_confidence_k4 vs margin_k4": {
+   "a_only": 37,
+   "b_only": 36,
+   "p": 1.0,
+   "diff": -0.003333333333333355,
+   "lo": -0.06,
+   "hi": 0.05
+  },
+  "humaneval parent vs threshold_1.0": {
+   "a_only": 38,
+   "b_only": 7,
+   "p": 3.1213096463034162e-06,
+   "diff": -0.18902439024390244,
+   "lo": -0.2621951219512195,
+   "hi": -0.11585365853658537
+  },
+  "humaneval parent vs threshold_0.9": {
+   "a_only": 40,
+   "b_only": 7,
+   "p": 1.0709118214435875e-06,
+   "diff": -0.2012195121951219,
+   "lo": -0.27454268292682915,
+   "hi": -0.12804878048780488
+  },
+  "humaneval threshold_1.0 vs threshold_0.9": {
+   "a_only": 2,
+   "b_only": 0,
+   "p": 0.5,
+   "diff": -0.012195121951219468,
+   "lo": -0.03048780487804878,
+   "hi": 0.0
+  }
+ },
+ "speed": {
+  "gpu": {
+   "device": "NVIDIA GeForce RTX 4090",
+   "memory_gb": 23.5,
+   "capability": "8.9",
+   "driver": "595.112.07"
+  },
+  "git": null,
+  "dtype": "float16",
+  "use_block_cache": false,
+  "runs": [
+   {
+    "config": "parent",
+    "batch_size": 1,
+    "n": 48,
+    "answer_tokens": 14707,
+    "calls": 14754,
+    "seconds": 161.33900261623785,
+    "tokens_per_second": 91.15588767448985,
+    "calls_per_answer_token": 1.0031957571224588,
+    "seconds_per_call": 0.010935271968024797,
+    "mean_tokens_per_pass": 0.996569049848301,
+    "speedup": 1.0,
+    "calls_ratio": 1.0,
+    "time_per_call_ratio": 1.0
+   },
+   {
+    "config": "parent",
+    "batch_size": 4,
+    "n": 48,
+    "answer_tokens": 14998,
+    "calls": 4830,
+    "seconds": 53.69274679408409,
+    "tokens_per_second": 279.33009383033635,
+    "calls_per_answer_token": 0.32204293905854114,
+    "seconds_per_call": 0.011116510723412855,
+    "mean_tokens_per_pass": 0.9966445791259977,
+    "speedup": 1.0,
+    "calls_ratio": 1.0,
+    "time_per_call_ratio": 1.0
+   },
+   {
+    "config": "parent",
+    "batch_size": 16,
+    "n": 48,
+    "answer_tokens": 14964,
+    "calls": 1502,
+    "seconds": 16.995005424134433,
+    "tokens_per_second": 880.4939819995454,
+    "calls_per_answer_token": 0.10037423148890671,
+    "seconds_per_call": 0.011314917060009609,
+    "mean_tokens_per_pass": 0.9966407747709574,
+    "speedup": 1.0,
+    "calls_ratio": 1.0,
+    "time_per_call_ratio": 1.0
+   },
+   {
+    "config": "threshold_1.0",
+    "batch_size": 1,
+    "n": 48,
+    "answer_tokens": 14101,
+    "calls": 14202,
+    "seconds": 180.21319312253036,
+    "tokens_per_second": 78.24621358555288,
+    "calls_per_answer_token": 1.007162612580668,
+    "seconds_per_call": 0.012689282715288717,
+    "mean_tokens_per_pass": 0.9922313828547744,
+    "speedup": 0.8583780552383369,
+    "calls_ratio": 0.9960613555262492,
+    "time_per_call_ratio": 0.861772269826521
+   },
+   {
+    "config": "threshold_0.9",
+    "batch_size": 1,
+    "n": 48,
+    "answer_tokens": 13939,
+    "calls": 5292,
+    "seconds": 68.09359274338931,
+    "tokens_per_second": 204.70354755004806,
+    "calls_per_answer_token": 0.37965420761891094,
+    "seconds_per_call": 0.012867269981744011,
+    "mean_tokens_per_pass": 2.663961233857813,
+    "speedup": 2.245642632333608,
+    "calls_ratio": 2.6423933595105735,
+    "time_per_call_ratio": 0.8498517543767777
+   },
+   {
+    "config": "threshold_0.7",
+    "batch_size": 1,
+    "n": 48,
+    "answer_tokens": 14051,
+    "calls": 4217,
+    "seconds": 53.23975393571891,
+    "tokens_per_second": 263.91932646730527,
+    "calls_per_answer_token": 0.3001209878300477,
+    "seconds_per_call": 0.012625030575223834,
+    "mean_tokens_per_pass": 3.4073125039431194,
+    "speedup": 2.8952526622278025,
+    "calls_ratio": 3.3426377954298476,
+    "time_per_call_ratio": 0.8661580582216468
+   },
+   {
+    "config": "low_confidence_k2",
+    "batch_size": 1,
+    "n": 48,
+    "answer_tokens": 14617,
+    "calls": 7865,
+    "seconds": 99.97863666550256,
+    "tokens_per_second": 146.20123345854313,
+    "calls_per_answer_token": 0.5380721078196621,
+    "seconds_per_call": 0.012711841915512086,
+    "mean_tokens_per_pass": 1.8551550537396693,
+    "speedup": 1.6038594674281015,
+    "calls_ratio": 1.8644262405415104,
+    "time_per_call_ratio": 0.8602429168569691
+   },
+   {
+    "config": "threshold_0.9",
+    "batch_size": 4,
+    "n": 48,
+    "answer_tokens": 14029,
+    "calls": 1843,
+    "seconds": 23.842799208126962,
+    "tokens_per_second": 588.3956777700049,
+    "calls_per_answer_token": 0.13137073205502886,
+    "seconds_per_call": 0.012936950194317396,
+    "mean_tokens_per_pass": 2.663225221231446,
+    "speedup": 2.106452869798531,
+    "calls_ratio": 2.451405530142308,
+    "time_per_call_ratio": 0.8592837227042757
+   },
+   {
+    "config": "threshold_0.9",
+    "batch_size": 16,
+    "n": 48,
+    "answer_tokens": 14108,
+    "calls": 533,
+    "seconds": 8.686483344295993,
+    "tokens_per_second": 1624.1325103402244,
+    "calls_per_answer_token": 0.03777998298837539,
+    "seconds_per_call": 0.016297342109373347,
+    "mean_tokens_per_pass": 2.669788632222332,
+    "speedup": 1.8445696887693923,
+    "calls_ratio": 2.656809864625696,
+    "time_per_call_ratio": 0.694279900616548
+   }
+  ]
+ },
+ "published": {
+  "parent": {
+   "gsm8k": 57.0,
+   "humaneval": 42.1
+  },
+  "threshold_1.0": {
+   "gsm8k": 62.0,
+   "humaneval": 43.9
+  }
+ }
+}

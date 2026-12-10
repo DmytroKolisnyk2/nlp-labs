@@ -1,0 +1,153 @@
+{
+ "task": "gsm8k",
+ "config": "low_confidence_k4",
+ "model": "Efficient-Large-Model/Fast_dLLM_v2_1.5B",
+ "batch_size": 16,
+ "n": 300,
+ "accuracy": 0.4866666666666667,
+ "seconds": 42.76562467799522,
+ "load_seconds": 39.956406583078206,
+ "batches": [
+  {
+   "start": 0,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.8138784151524305,
+   "answer_tokens": 5122
+  },
+  {
+   "start": 16,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.3113466871436685,
+   "answer_tokens": 4341
+  },
+  {
+   "start": 32,
+   "size": 16,
+   "calls": 125,
+   "seconds": 2.071604282129556,
+   "answer_tokens": 4597
+  },
+  {
+   "start": 48,
+   "size": 16,
+   "calls": 135,
+   "seconds": 2.304124404909089,
+   "answer_tokens": 4953
+  },
+  {
+   "start": 64,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.4438250148668885,
+   "answer_tokens": 4775
+  },
+  {
+   "start": 80,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.4018531679175794,
+   "answer_tokens": 4991
+  },
+  {
+   "start": 96,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.286719406954944,
+   "answer_tokens": 4441
+  },
+  {
+   "start": 112,
+   "size": 16,
+   "calls": 123,
+   "seconds": 2.032862497959286,
+   "answer_tokens": 4312
+  },
+  {
+   "start": 128,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.3457103059627116,
+   "answer_tokens": 4816
+  },
+  {
+   "start": 144,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.4790788548998535,
+   "answer_tokens": 5086
+  },
+  {
+   "start": 160,
+   "size": 16,
+   "calls": 115,
+   "seconds": 1.92704275297001,
+   "answer_tokens": 4317
+  },
+  {
+   "start": 176,
+   "size": 16,
+   "calls": 108,
+   "seconds": 1.874325837008655,
+   "answer_tokens": 4430
+  },
+  {
+   "start": 192,
+   "size": 16,
+   "calls": 116,
+   "seconds": 1.9501788159832358,
+   "answer_tokens": 4491
+  },
+  {
+   "start": 208,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.3392782399896532,
+   "answer_tokens": 4707
+  },
+  {
+   "start": 224,
+   "size": 16,
+   "calls": 114,
+   "seconds": 1.8673375891521573,
+   "answer_tokens": 4139
+  },
+  {
+   "start": 240,
+   "size": 16,
+   "calls": 145,
+   "seconds": 2.366322685033083,
+   "answer_tokens": 4992
+  },
+  {
+   "start": 256,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.298707864014432,
+   "answer_tokens": 4597
+  },
+  {
+   "start": 272,
+   "size": 16,
+   "calls": 146,
+   "seconds": 2.465953798033297,
+   "answer_tokens": 4951
+  },
+  {
+   "start": 288,
+   "size": 12,
+   "calls": 146,
+   "seconds": 2.1776019299868494,
+   "answer_tokens": 3780
+  }
+ ],
+ "gpu": {
+  "device": "NVIDIA GeForce RTX 4090",
+  "memory_gb": 23.5,
+  "capability": "8.9",
+  "driver": "595.112.07"
+ },
+ "git": null,
+ "finished": "2026-12-10 17:58:30"
+}
