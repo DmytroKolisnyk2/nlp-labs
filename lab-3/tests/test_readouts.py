@@ -127,12 +127,14 @@ def test_gradients_reach_every_trainable_weight():
     pt.make_batch = lambda ro, t, i, chunk, dev, dt: (collate([_fake_seq(6, 4, ro) for _ in chunk],
                                                               [r["gold"] for r in chunk], 0), None)
     try:
-        for ro in ("R1", "R2", "R3"):
-            _, tr = train(ro, m, tok, recs, {"pointer_dim": 16, "lr": 1e-3, "head_lr": 1e-3, "weight_decay": 0.0,
-                                             "betas": [0.9, 0.999], "batch_size": 4, "warmup_frac": 0.1,
-                                             "grad_clip": 1.0, "log_every": 100}, seed=0, log=lambda *a: None)
-            g = tr["grad_checks"]
-            assert g["lora_B_and_heads_nonzero"] and g["lora_A_nonzero_next_step"], (ro, g)
+        for gc in (False, True):  # with and without gradient checkpointing
+            for ro in ("R1", "R2", "R3"):
+                _, tr = train(ro, m, tok, recs, {"pointer_dim": 16, "lr": 1e-3, "head_lr": 1e-3, "weight_decay": 0.0,
+                                                 "betas": [0.9, 0.999], "batch_size": 4, "warmup_frac": 0.1,
+                                                 "grad_clip": 1.0, "log_every": 100, "gradient_checkpointing": gc},
+                              seed=0, log=lambda *a: None)
+                g = tr["grad_checks"]
+                assert g["lora_B_and_heads_nonzero"] and g["lora_A_nonzero_next_step"], (ro, gc, g)
     finally:
         pt.make_batch = orig
 

@@ -70,6 +70,10 @@ def train(readout: str, model, tok, recs: list[dict], c: dict, seed: int, log=pr
         opt, lambda s: (s + 1) / warm if s < warm else 0.5 * (1 + math.cos(math.pi * (s - warm) / max(1, steps - warm))))
     scaler = torch.amp.GradScaler("cuda", enabled=dev.type == "cuda")
     model.train()
+    if c.get("gradient_checkpointing"):
+        # recompute each layer in the backward pass (no reentrant autograd, so the LoRA gradients reach every layer
+        # with frozen embeddings); same gradients, less activation memory
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     curve, checks, first_ok = [], {}, None
     named = [(n, p) for n, p in model.named_parameters() if p.requires_grad] + [(f"head.{n}", p) for n, p in
                                                                              heads.named_parameters() if any(p is q for q in hp)]
@@ -109,6 +113,8 @@ def train(readout: str, model, tok, recs: list[dict], c: dict, seed: int, log=pr
             log(f"  {readout} step {step}/{steps} loss {float(l):.4f} lr {sched.get_last_lr()[0]:.2e} "
                 f"{time.perf_counter() - t0:.0f}s")
     model.eval()
+    if c.get("gradient_checkpointing"):
+        model.gradient_checkpointing_disable()
     n_lora = sum(p.numel() for p in lora)
     n_head = sum(p.numel() for p in hp)
     return heads, {"steps": steps, "curve": curve, "grad_checks": checks, "seconds": time.perf_counter() - t0,

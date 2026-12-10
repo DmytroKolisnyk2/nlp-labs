@@ -60,5 +60,6 @@ part2:
     grad_clip: 1.0
     pointer_dim: 256
     log_every: 50
+    gradient_checkpointing: true # batch 16 of the longest Typed Decisions items does not fit in 24 GB without it
   eval_batch_size: 32
   ece_bins: 15
