@@ -90,8 +90,8 @@ def train(readout: str, model, tok, recs: list[dict], c: dict, seed: int, log=pr
         torch.nn.utils.clip_grad_norm_([p for g in params for p in g["params"]], c["grad_clip"])
         scale_before = scaler.get_scale()
         # gradient checks: at the first step the scaler does not skip, every lora_B and head weight has a finite
-        # non-zero gradient (lora_A is exactly zero there, because lora_B starts at zero); at the step after it,
-        # every lora_A does too
+        # non-zero gradient (lora_A is exactly zero there, because lora_B starts at zero); at the next step that the
+        # scaler does not skip either (the first applied update has changed lora_B by then), every lora_A does too
         finite = all(p.grad is None or torch.isfinite(p.grad).all() for _, p in named)
         if finite and first_ok is None:
             first_ok = step
@@ -101,7 +101,8 @@ def train(readout: str, model, tok, recs: list[dict], c: dict, seed: int, log=pr
                 for n, p in named if "lora_B" in n or n.startswith("head."))
             checks["lora_A_zero_at_first_step"] = all(
                 p.grad is None or float(p.grad.abs().max()) == 0 for n, p in named if "lora_A" in n)
-        elif first_ok is not None and step == first_ok + 1:
+        elif finite and first_ok is not None and "lora_A_nonzero_next_step" not in checks:
+            checks["next_step"] = step
             checks["lora_A_nonzero_next_step"] = all(
                 p.grad is not None and bool(torch.isfinite(p.grad).all()) and float(p.grad.abs().max()) > 0
                 for n, p in named if "lora_A" in n)
